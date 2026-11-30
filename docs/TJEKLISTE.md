@@ -2,8 +2,6 @@
 
 Opdateret 30. november 2026.
 
-
-
 ## Afklaret 22. november
 - ✅ Afspilleren: alle 10 punkter virker.
 - ✅ Google Docs (Safari og Chrome), Outlook, PDF og tekstfelter i Chrome, udklipsholderen. Slack ikke prøvet.
