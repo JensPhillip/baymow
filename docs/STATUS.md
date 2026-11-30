@@ -7,7 +7,8 @@ Sidst opdateret: 2026-11-30 af udfører (Claude Opus 5.5).
 
 - **AP-79 Skrivehjælp (idé I11, 30. november):** ⌃⌥L, knappen "Det, jeg skrev" eller menuen læser sætningen før
   markøren – uden at markere. Slås til under Oplæsning. Målt i TextEdit, Chrome og Word. Menuen viser ikke længere
-  tasterne, når de er slået fra. **Afventer bruger.**
+  tasterne, når de er slået fra. Afprøvet og godkendt af brugeren 30. november. Samme dag: hastighed og sprog står
+  altid øverst på siden Oplæsning (brugerens ønske).
 - **AP-78 (brugerens ønske 30. november):** afspilleren lukker selv 1,5 sekund efter, at teksten er læst færdig. Til som
   standard; kontakt under Visning. Bygget og testet (198 tests). Afprøvet og godkendt af brugeren 30. november.
 - **I9 fravalgt af brugeren 28. november:** målt (Sara alene 19/30, med engelsk stemme 18/30), og brugeren lyttede:

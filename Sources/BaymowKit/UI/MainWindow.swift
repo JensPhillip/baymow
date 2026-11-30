@@ -550,6 +550,67 @@ struct MainView: View {
     // MARK: Oplæsning
 
     @ViewBuilder private var readingPage: some View {
+        // Hastighed og sprog står altid øverst (brugerens ønske 30. november 2026); resten under.
+        Section {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Label("Hastighed", systemImage: "gauge.with.dots.needle.50percent").font(.headline)
+                    Spacer()
+                    Text(rateLabel(settings.rate))
+                        .font(.system(size: 22, weight: .semibold, design: .rounded).monospacedDigit())
+                        .accessibilityLabel("Hastighed \(String(format: "%.1f", settings.rate))")
+                }
+                HStack(spacing: 12) {
+                    Image(systemName: "tortoise.fill").font(.system(size: 20)).foregroundStyle(.secondary)
+                        .help("Langsomt").accessibilityHidden(true)
+                    Slider(value: $settings.rate, in: SettingsStore.rateRange, step: 0.1) { Text("Hastighed") }
+                        .labelsHidden()
+                    Image(systemName: "hare.fill").font(.system(size: 20)).foregroundStyle(.secondary)
+                        .help("Hurtigt").accessibilityHidden(true)
+                    Button {
+                        if let voice = catalog.voice(for: .danish) { model.playSample(voice, id: "rate") }
+                    } label: {
+                        Image(systemName: model.playing == "rate" ? "stop.circle.fill" : "play.circle.fill").font(.system(size: 26))
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Color.accentColor)
+                    .help(model.playing == "rate" ? "Stop" : "Hør hastigheden")
+                    .accessibilityLabel(model.playing == "rate" ? "Stop" : "Hør hastigheden")
+                }
+                HStack(spacing: 8) {
+                    ForEach([1.0, 1.5, 2.0, 2.5, 3.0], id: \.self) { preset in
+                        let chosen = abs(settings.rate - preset) < 0.05
+                        Button(rateLabel(preset)) { settings.rate = preset }
+                            .buttonStyle(ChipStyle(chosen: chosen))
+                            .accessibilityAddTraits(chosen ? .isSelected : [])
+                    }
+                }
+            }
+            .padding(.vertical, 6)
+        }
+
+        Section {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Sprog", systemImage: "character.bubble.fill").font(.headline)
+                Picker("Sprog", selection: $settings.forcedLanguage) {
+                    Text("🌐 Automatisk").tag(Language?.none)
+                    ForEach(Language.allCases) { Text($0.flagAndName).tag(Language?.some($0)) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .help("Automatisk: Baymow hører selv, om teksten er dansk eller engelsk.")
+            }
+            .padding(.vertical, 6)
+            if settings.forcedLanguage == nil {
+                Picker(selection: $settings.preferredLanguage) {
+                    ForEach(Language.allCases) { Text($0.flagAndName).tag($0) }
+                } label: {
+                    Label("Hvis Baymow er i tvivl", systemImage: "questionmark.circle")
+                }
+                .help("Bruges, når teksten er for kort til at sproget kan genkendes sikkert.")
+            }
+        }
+
         Section {
             HStack(spacing: 12) {
                 IconTile(symbol: MainPage.voices.symbol, color: MainPage.voices.color, size: 32)
@@ -622,66 +683,6 @@ struct MainView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             screenText.refreshPermission()
-        }
-
-        Section {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Label("Hastighed", systemImage: "gauge.with.dots.needle.50percent").font(.headline)
-                    Spacer()
-                    Text(rateLabel(settings.rate))
-                        .font(.system(size: 22, weight: .semibold, design: .rounded).monospacedDigit())
-                        .accessibilityLabel("Hastighed \(String(format: "%.1f", settings.rate))")
-                }
-                HStack(spacing: 12) {
-                    Image(systemName: "tortoise.fill").font(.system(size: 20)).foregroundStyle(.secondary)
-                        .help("Langsomt").accessibilityHidden(true)
-                    Slider(value: $settings.rate, in: SettingsStore.rateRange, step: 0.1) { Text("Hastighed") }
-                        .labelsHidden()
-                    Image(systemName: "hare.fill").font(.system(size: 20)).foregroundStyle(.secondary)
-                        .help("Hurtigt").accessibilityHidden(true)
-                    Button {
-                        if let voice = catalog.voice(for: .danish) { model.playSample(voice, id: "rate") }
-                    } label: {
-                        Image(systemName: model.playing == "rate" ? "stop.circle.fill" : "play.circle.fill").font(.system(size: 26))
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(Color.accentColor)
-                    .help(model.playing == "rate" ? "Stop" : "Hør hastigheden")
-                    .accessibilityLabel(model.playing == "rate" ? "Stop" : "Hør hastigheden")
-                }
-                HStack(spacing: 8) {
-                    ForEach([1.0, 1.5, 2.0, 2.5, 3.0], id: \.self) { preset in
-                        let chosen = abs(settings.rate - preset) < 0.05
-                        Button(rateLabel(preset)) { settings.rate = preset }
-                            .buttonStyle(ChipStyle(chosen: chosen))
-                            .accessibilityAddTraits(chosen ? .isSelected : [])
-                    }
-                }
-            }
-            .padding(.vertical, 6)
-        }
-
-        Section {
-            VStack(alignment: .leading, spacing: 10) {
-                Label("Sprog", systemImage: "character.bubble.fill").font(.headline)
-                Picker("Sprog", selection: $settings.forcedLanguage) {
-                    Text("🌐 Automatisk").tag(Language?.none)
-                    ForEach(Language.allCases) { Text($0.flagAndName).tag(Language?.some($0)) }
-                }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .help("Automatisk: Baymow hører selv, om teksten er dansk eller engelsk.")
-            }
-            .padding(.vertical, 6)
-            if settings.forcedLanguage == nil {
-                Picker(selection: $settings.preferredLanguage) {
-                    ForEach(Language.allCases) { Text($0.flagAndName).tag($0) }
-                } label: {
-                    Label("Hvis Baymow er i tvivl", systemImage: "questionmark.circle")
-                }
-                .help("Bruges, når teksten er for kort til at sproget kan genkendes sikkert.")
-            }
         }
     }
 
