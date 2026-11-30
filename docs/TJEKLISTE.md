@@ -2,10 +2,7 @@
 
 Opdateret 30. november 2026.
 
-## Test nu: Afspilleren lukker selv
-1. Markér et par sætninger, og tryk på genvejen. Lad Baymow læse til ende. Lidt efter "Færdig" skal afspilleren forsvinde.
-2. Tryk Stop midt i en oplæsning. Afspilleren skal blive stående.
-3. Slå "Luk afspilleren, når den er færdig" fra under Indstillinger → Visning, og læs igen. Afspilleren skal blive stående.
+
 
 ## Afklaret 22. november
 - ✅ Afspilleren: alle 10 punkter virker.
@@ -39,6 +36,9 @@ Opdateret 30. november 2026.
 ## Afklaret 26. november
 - ✅ Knapper på skærmen (knapbjælken) er godkendt: varianter, størrelse, tekst, tasterne til/fra og Start.
 - ✅ Den nye besked uden markering (nævner "Tekst fra skærmen") er godkendt.
+
+## Afklaret 30. november
+- ✅ Afspilleren lukker selv, når teksten er læst (AP-78).
 
 ## Besluttet
 - ✅ **AI-konto:** besluttet 23. november – begge, du vælger selv. **Standard:** ChatGPT.
