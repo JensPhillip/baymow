@@ -10,6 +10,12 @@ MainActor.assumeIsolated {
         exit(0)
     }
 
+    if let index = CommandLine.arguments.firstIndex(of: "--writing-probe"), CommandLine.arguments.count > index + 1 {
+        let expected = CommandLine.arguments[index + 1]
+        let code = MainActor.assumeIsolated { WritingHelpProbe.run(expected: expected) }
+        exit(code)
+    }
+
     if CommandLine.arguments.contains("--mail-probe") {
         let delay = CommandLine.arguments.firstIndex(of: "--mail-probe").flatMap {
             $0 + 1 < CommandLine.arguments.count ? Double(CommandLine.arguments[$0 + 1]) : nil } ?? 15

@@ -107,6 +107,7 @@ extension ActionBarButton {
     var featureName: String {
         switch self {
         case .read: return "oplæsning"
+        case .writing: return "Skrivehjælp (siden Oplæsning)"
         case .screenText: return "Læs tekst fra skærmen (siden Oplæsning)"
         case .spelling: return "stavehjælpen (siden Stavning)"
         case .mailReply: return "Mail-svar (siden Mail)"

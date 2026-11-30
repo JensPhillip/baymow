@@ -2,6 +2,14 @@
 
 Opdateret 30. november 2026.
 
+## Test nu: Skrivehjælp
+1. Åbn Baymow → Indstillinger → Oplæsning, og slå **Skrivehjælp** til.
+2. Skriv en sætning i fx Noter, Mail eller Word. Lad markøren stå lige efter den, og tryk ⌃⌥L. Baymow skal læse den sætning op.
+3. Skriv to sætninger, og tryk igen. Kun den sidste skal læses.
+4. Slår du knapperne til, er der nu en grøn knap "Det, jeg skrev". Prøv den også.
+5. Prøv gerne i Google Docs. Det er ikke sikkert, det virker dér.
+6. Slår du tasterne fra under Knapper, må menuen ved Baymow-ikonet øverst ikke længere vise tasterne.
+
 ## Afklaret 22. november
 - ✅ Afspilleren: alle 10 punkter virker.
 - ✅ Google Docs (Safari og Chrome), Outlook, PDF og tekstfelter i Chrome, udklipsholderen. Slack ikke prøvet.
@@ -44,5 +52,5 @@ Opdateret 30. november 2026.
 ## Senere (ikke nu)
 - [ ] **En testperson**, der aldrig har set Baymow, prøver velkomstvinduet uden hjælp (AP-41).
 - [ ] **Apple Developer Program** (koster et årligt gebyr), når du vil dele Baymow med andre (AP-52).
-- Idéer, der venter: I13 hent rigtige priser og forbrug, I14 fælles nøgle mod betaling for ikke-tekniske brugere, I10 ret selv et ord, I11 skrivehjælp,
+- Idéer, der venter: I13 hent rigtige priser og forbrug, I14 fælles nøgle mod betaling for ikke-tekniske brugere, I10 ret selv et ord,
   I5 hele filer, I17 mail i Outlook og Gmail.

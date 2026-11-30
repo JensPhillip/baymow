@@ -6,13 +6,14 @@ import BaymowCore
 
 /// En knap på bjælken. Gør det samme som funktionens genvej.
 enum ActionBarButton: String, CaseIterable, Identifiable {
-    case read, screenText, spelling, mailReply, sparring
+    case read, writing, screenText, spelling, mailReply, sparring
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
         case .read: return "Læs op"
+        case .writing: return "Det, jeg skrev"
         case .screenText: return "Fra skærmen"
         case .spelling: return "Ret stavning"
         case .mailReply: return "Svar på mail"
@@ -23,6 +24,7 @@ enum ActionBarButton: String, CaseIterable, Identifiable {
     var symbol: String {
         switch self {
         case .read: return "speaker.wave.2.fill"
+        case .writing: return "pencil.line"
         case .screenText: return "text.viewfinder"
         case .spelling: return "textformat.abc.dottedunderline"
         case .mailReply: return "envelope.fill"
@@ -33,6 +35,7 @@ enum ActionBarButton: String, CaseIterable, Identifiable {
     var color: Color {
         switch self {
         case .read: return .orange
+        case .writing: return .green
         case .screenText: return .cyan
         case .spelling: return .teal
         case .mailReply, .sparring: return .indigo
@@ -43,6 +46,7 @@ enum ActionBarButton: String, CaseIterable, Identifiable {
     var help: String {
         switch self {
         case .read: return "Markér tekst, og tryk her for at få den læst op."
+        case .writing: return "Skriv en sætning, og tryk her for at høre den. Du skal ikke markere noget."
         case .screenText: return "Træk en firkant om tekst, du ikke kan markere, for eksempel i et billede."
         case .spelling: return "Markér din egen tekst, og tryk her for at få stavningen rettet."
         case .mailReply: return "Skriv stikord øverst i dit svar i Apple Mail, og tryk her."

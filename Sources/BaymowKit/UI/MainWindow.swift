@@ -11,7 +11,7 @@ final class MainWindowModel: ObservableObject {
     @Published var shortcutError: (target: ShortcutTarget, text: String)?
     var isRecordingShortcut: Bool { recording != nil }
 
-    enum ShortcutTarget: Equatable { case read, screenText, spelling, mail, sparring }
+    enum ShortcutTarget: Equatable { case read, writing, screenText, spelling, mail, sparring }
     /// Siden, der vises i hovedvinduet.
     @Published var page: MainPage = .start {
         didSet { if page.isSetting { lastSettingsPage = page } }
@@ -229,7 +229,7 @@ enum MainPage: String, CaseIterable, Identifiable {
             guard spelling.isEnabled else { return read }
             return read + " Vil du have rettet din egen tekst, så markér den, og \(press("Ret stavning", spelling.shortcut))."
         case .reading:
-            return "Her vælger du stemme, og hvor hurtigt der bliver læst. Skildpadden er langsomt, og haren er hurtigt. Du kan også vælge sproget. Står den på automatisk, finder Baymow selv ud af, om teksten er dansk eller engelsk. Slår du tekst fra skærmen til, kan du trække en firkant om tekst, du ikke kan markere, for eksempel i et billede, og få den læst op."
+            return "Her vælger du stemme, og hvor hurtigt der bliver læst. Skildpadden er langsomt, og haren er hurtigt. Du kan også vælge sproget. Står den på automatisk, finder Baymow selv ud af, om teksten er dansk eller engelsk. Slår du tekst fra skærmen til, kan du trække en firkant om tekst, du ikke kan markere, for eksempel i et billede, og få den læst op. Slår du skrivehjælp til, kan du høre den sætning, du lige har skrevet, uden at markere den."
         case .display:
             return "Baymow kan vise dig, hvilket ord der bliver læst lige nu. Enten i et vindue med stor skrift, eller med et gult felt direkte i teksten. Du kan slå dem til og fra hver for sig."
         case .voices:
@@ -259,6 +259,7 @@ struct MainView: View {
     @ObservedObject var mail: MailReplySettings
     @ObservedObject var screenText: ScreenTextSettings
     @ObservedObject var controls: ActionBarSettings
+    @ObservedObject var writing: WritingHelpSettings
     /// Sat af AppShell, hvis den valgte genvej ikke kunne registreres.
     let shortcutRegistrationFailed: Bool
 
@@ -294,6 +295,7 @@ struct MainView: View {
     private var availableButtons: Set<ActionBarButton> {
         var buttons: Set<ActionBarButton> = [.read]
         if screenText.isEnabled { buttons.insert(.screenText) }
+        if writing.isEnabled { buttons.insert(.writing) }
         if spelling.isEnabled { buttons.insert(.spelling) }
         if mail.isEnabled { buttons.insert(.mailReply) }
         if mail.sparringEnabled { buttons.insert(.sparring) }
@@ -310,7 +312,8 @@ struct MainView: View {
             || ((mail.isEnabled || mail.sparringEnabled) && !ai.savedKeys.contains(mail.provider))
         case .ai: return (spelling.cloudEnabled && !ai.savedKeys.contains(spelling.cloudProvider))
             || ((mail.isEnabled || mail.sparringEnabled) && !ai.savedKeys.contains(mail.provider))
-        case .reading: return screenText.isEnabled && (!screenText.hasPermission || screenText.shortcutFailed)
+        case .reading: return (screenText.isEnabled && (!screenText.hasPermission || screenText.shortcutFailed))
+            || (writing.isEnabled && writing.shortcutFailed)
         case .display: return false
         case .buttons: return false
         }
@@ -366,7 +369,7 @@ struct MainView: View {
         // tasterne – kun det, der er slået til.
         if controls.isEnabled { buttonsGuide }
 
-        let several = spelling.isEnabled || mail.isEnabled || screenText.isEnabled || mail.sparringEnabled || controls.isEnabled
+        let several = spelling.isEnabled || mail.isEnabled || screenText.isEnabled || writing.isEnabled || mail.sparringEnabled || controls.isEnabled
         Section(several ? "Læs op" : "Sådan gør du") {
             HStack(alignment: .top, spacing: 0) {
                 HowToStep(number: 1, title: "Markér") { symbol("character.cursor.ibeam", .blue) }
@@ -376,6 +379,19 @@ struct MainView: View {
                 HowToStep(number: 3, title: "Lyt") { symbol("speaker.wave.3.fill", .blue) }
             }
             .padding(.vertical, 10)
+        }
+
+        if writing.isEnabled {
+            Section("Hør det, du har skrevet") {
+                HStack(alignment: .top, spacing: 0) {
+                    HowToStep(number: 1, title: "Skriv") { symbol("pencil.line", .green) }
+                    arrow
+                    HowToStep(number: 2, title: "Tryk") { trigger(.writing, keys: writing.shortcut) }
+                    arrow
+                    HowToStep(number: 3, title: "Lyt") { symbol("speaker.wave.3.fill", .green) }
+                }
+                .padding(.vertical, 10)
+            }
         }
 
         if screenText.isEnabled {
@@ -584,6 +600,26 @@ struct MainView: View {
             }
         }
         .onAppear { screenText.refreshPermission() }
+
+        Section {
+            OptionRow(symbol: "pencil.line", color: .green, title: "Skrivehjælp: hør det, du har skrevet",
+                      subtitle: "Læser sætningen lige før markøren. Du skal ikke markere noget.",
+                      help: "Skriv en sætning, og tryk \(writing.shortcut.displayString). Baymow læser den sætning højt, der står lige før markøren. Når du hører din tekst, er det lettere at høre, om et ord mangler eller er stavet forkert. Har du markeret noget, læses det markerede. Teksten bliver på din Mac.",
+                      isOn: $writing.isEnabled)
+            if writing.isEnabled {
+                HStack(spacing: 10) {
+                    Image(systemName: "keyboard").foregroundStyle(.secondary).frame(width: 20)
+                    Text("Skriv, og tryk")
+                    KeyCaps(shortcut: writing.shortcut, size: 26)
+                    Text("med markøren lige efter sætningen").foregroundStyle(.secondary)
+                }
+                .accessibilityElement(children: .combine)
+                if writing.shortcutFailed {
+                    Label("Tasterne \(writing.shortcut.displayString) bruges af et andet program.",
+                          systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                }
+            }
+        }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             screenText.refreshPermission()
         }
@@ -746,6 +782,18 @@ struct MainView: View {
             }
         }
         Section {
+            shortcutEditor(.writing, title: "Det, jeg skrev", symbol: "pencil.line", color: .green,
+                           shortcut: writing.shortcut, failed: writing.isEnabled && writing.shortcutFailed) { new in
+                if let taken = taken(new, except: .writing) { return taken }
+                writing.shortcut = new
+                return nil
+            }
+            if !writing.isEnabled {
+                Label("Skrivehjælpen er slået fra. Slå den til på siden Oplæsning.", systemImage: "info.circle")
+                    .foregroundStyle(.secondary)
+            }
+        }
+        Section {
             shortcutEditor(.screenText, title: "Tekst fra skærmen", symbol: "text.viewfinder", color: .cyan,
                            shortcut: screenText.shortcut, failed: screenText.isEnabled && screenText.shortcutFailed) { new in
                 if let taken = taken(new, except: .screenText) { return taken }
@@ -801,6 +849,7 @@ struct MainView: View {
         if target != .spelling, shortcut == spelling.shortcut { return "De taster bruges allerede til at rette stavning." }
         if target != .mail, shortcut == mail.shortcut { return "De taster bruges allerede til mail-svar." }
         if target != .sparring, shortcut == mail.sparringShortcut { return "De taster bruges allerede til sparring om mail." }
+        if target != .writing, shortcut == writing.shortcut { return "De taster bruges allerede til skrivehjælpen." }
         if target != .screenText, shortcut == screenText.shortcut { return "De taster bruges allerede til tekst fra skærmen." }
         return nil
     }

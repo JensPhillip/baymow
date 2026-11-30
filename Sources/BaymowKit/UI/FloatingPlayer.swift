@@ -234,7 +234,13 @@ public final class NoticePresenter {
         case .noSelection, .unsupported, .tooLong:
             break
         }
-        let view = NoticeView(message: notice.message, actionTitle: actionTitle) { [weak self] in
+        show(message: notice.message, actionTitle: actionTitle, action: action, below: anchor)
+    }
+
+    /// En besked uden for kernens faste beskeder (fx fra skrivehjælpen).
+    func show(message: String, actionTitle: String? = nil, action: (() -> Void)? = nil, below anchor: NSRect? = nil) {
+        dismiss()
+        let view = NoticeView(message: message, actionTitle: actionTitle) { [weak self] in
             action?()
             self?.dismiss()
         } onClose: { [weak self] in self?.dismiss() }

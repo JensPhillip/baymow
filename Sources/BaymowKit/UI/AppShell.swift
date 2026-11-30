@@ -70,6 +70,28 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
     private var screenTextMenuItem: NSMenuItem?
 
+    // Skrivehjælp (AP-79, idé I11): læs sætningen før markøren.
+    private let writingSettings = WritingHelpSettings()
+    private let writingShortcut = GlobalShortcutManager()
+    private lazy var writing = WritingHelpController(
+        settings: writingSettings, capture: capture,
+        read: { [weak self] text, appName, bundleID in
+            guard let self else { return nil }
+            self.notices.dismiss()
+            if let notice = self.sessions.start(text: text, sourceAppName: appName ?? "Skrivehjælp", sourceBundleID: bundleID,
+                                                triggeredAt: Date()) {
+                return notice
+            }
+            self.player.show()
+            return nil
+        },
+        notify: { [weak self] message in
+            guard let self else { return }
+            self.notices.show(message: message, below: self.player.frame)
+        },
+        notifyNotice: { [weak self] notice in self?.present(notice) })
+    private var writingMenuItem: NSMenuItem?
+
     // Knapbjælken (AP-77) og om tastaturgenvejene virker.
     private let controls = ActionBarSettings()
     private lazy var actionBar = ActionBarController(
@@ -130,7 +152,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }.store(in: &cancellables)
         mailSettings.$shortcut.removeDuplicates().dropFirst().sink { [weak self] shortcut in
             guard let self else { return }
-            self.mailMenuItem?.title = "Svar på mail (\(shortcut.displayString))"
+            self.mailMenuItem?.title = menuTitle("Svar på mail", shortcut)
             if self.mailSettings.isEnabled { self.setMailEnabled(true, shortcut: shortcut) }
         }.store(in: &cancellables)
         screenTextShortcut.onTrigger = { [weak self] in self?.screenText.run() }
@@ -139,8 +161,17 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }.store(in: &cancellables)
         screenTextSettings.$shortcut.removeDuplicates().dropFirst().sink { [weak self] shortcut in
             guard let self else { return }
-            self.screenTextMenuItem?.title = "Læs tekst fra skærmen (\(shortcut.displayString))"
+            self.screenTextMenuItem?.title = menuTitle("Læs tekst fra skærmen", shortcut)
             if self.screenTextSettings.isEnabled { self.setScreenTextEnabled(true, shortcut: shortcut) }
+        }.store(in: &cancellables)
+        writingShortcut.onTrigger = { [weak self] in self?.writing.run() }
+        writingSettings.$isEnabled.removeDuplicates().sink { [weak self] enabled in
+            self?.setWritingEnabled(enabled)
+        }.store(in: &cancellables)
+        writingSettings.$shortcut.removeDuplicates().dropFirst().sink { [weak self] shortcut in
+            guard let self else { return }
+            self.writingMenuItem?.title = self.menuTitle("Læs det, jeg skrev", shortcut)
+            if self.writingSettings.isEnabled { self.setWritingEnabled(true, shortcut: shortcut) }
         }.store(in: &cancellables)
         sparringShortcut.onTrigger = { [weak self] in self?.sparring.run() }
         mailSettings.$sparringEnabled.removeDuplicates().sink { [weak self] enabled in
@@ -148,13 +179,13 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }.store(in: &cancellables)
         mailSettings.$sparringShortcut.removeDuplicates().dropFirst().sink { [weak self] shortcut in
             guard let self else { return }
-            self.sparringMenuItem?.title = "Sparring om mail (\(shortcut.displayString))"
+            self.sparringMenuItem?.title = menuTitle("Sparring om mail", shortcut)
             if self.mailSettings.sparringEnabled { self.setSparringEnabled(true, shortcut: shortcut) }
         }.store(in: &cancellables)
         // Ny stavegenvej: registrér den igen og ret menuen. Siderne læser selv den samme værdi.
         spellingSettings.$shortcut.removeDuplicates().dropFirst().sink { [weak self] shortcut in
             guard let self else { return }
-            self.spellingMenuItem?.title = "Ret stavning (\(shortcut.displayString))"
+            self.spellingMenuItem?.title = menuTitle("Ret stavning", shortcut)
             if self.spellingSettings.isEnabled { self.setSpellingEnabled(true, shortcut: shortcut) }
         }.store(in: &cancellables)
 
@@ -321,6 +352,22 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     @objc private func screenTextFromMenu() { screenText.run() }
 
+    /// Genvejen til skrivehjælpen er kun registreret, når brugeren har slået den til.
+    private func setWritingEnabled(_ enabled: Bool, shortcut: Shortcut? = nil) {
+        writingMenuItem?.isHidden = !enabled
+        actionBar.refresh()
+        guard enabled, controls.keysActive else {
+            writingShortcut.unregister()
+            writingSettings.shortcutFailed = false
+            return
+        }
+        let ok = writingShortcut.register(shortcut ?? writingSettings.shortcut)
+        if !ok { diagnostics.record(.hotkeyRegistrationFailed) }
+        writingSettings.shortcutFailed = !ok
+    }
+
+    @objc private func writingFromMenu() { writing.run() }
+
     /// Læser et ord eller den rettede tekst op med den valgte stemme for sproget.
     private func speakSpelling(_ text: String, language: Language, done: @escaping @MainActor () -> Void) {
         spellingVoices.forEach { $0.stop() }
@@ -342,7 +389,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func registerShortcut(_ shortcut: Shortcut) {
-        readMenuItem?.title = "Læs markeret tekst (\(shortcut.displayString))"
+        readMenuItem?.title = menuTitle("Læs markeret tekst", shortcut)
         guard controls.keysActive else {
             shortcuts.unregister()
             if shortcutRegistrationFailed { shortcutRegistrationFailed = false; refreshMainWindowContent() }
@@ -356,6 +403,20 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
     }
 
+    /// Menupunktets titel: tasterne står kun i parentes, når de virker.
+    private func menuTitle(_ title: String, _ shortcut: Shortcut) -> String {
+        controls.keysActive ? "\(title) (\(shortcut.displayString))" : title
+    }
+
+    private func refreshMenuTitles() {
+        readMenuItem?.title = menuTitle("Læs markeret tekst", settings.shortcut)
+        writingMenuItem?.title = menuTitle("Læs det, jeg skrev", writingSettings.shortcut)
+        screenTextMenuItem?.title = menuTitle("Læs tekst fra skærmen", screenTextSettings.shortcut)
+        spellingMenuItem?.title = menuTitle("Ret stavning", spellingSettings.shortcut)
+        mailMenuItem?.title = menuTitle("Svar på mail", mailSettings.shortcut)
+        sparringMenuItem?.title = menuTitle("Sparring om mail", mailSettings.sparringShortcut)
+    }
+
     /// Tasterne til eller fra: alle genveje registreres igen (eller fjernes).
     private func applyKeys() {
         registerShortcut(settings.shortcut)
@@ -363,12 +424,15 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         setMailEnabled(mailSettings.isEnabled)
         setSparringEnabled(mailSettings.sparringEnabled)
         setScreenTextEnabled(screenTextSettings.isEnabled)
+        setWritingEnabled(writingSettings.isEnabled)
+        refreshMenuTitles()
     }
 
     /// Knapperne, der kan vises: læs op altid, resten når funktionen er slået til.
     private func availableButtons() -> Set<ActionBarButton> {
         var buttons: Set<ActionBarButton> = [.read]
         if screenTextSettings.isEnabled { buttons.insert(.screenText) }
+        if writingSettings.isEnabled { buttons.insert(.writing) }
         if spellingSettings.isEnabled { buttons.insert(.spelling) }
         if mailSettings.isEnabled { buttons.insert(.mailReply) }
         if mailSettings.sparringEnabled { buttons.insert(.sparring) }
@@ -380,6 +444,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         switch button {
         case .read: readSelection()
         case .screenText: screenText.run()
+        case .writing: writing.run()
         case .spelling: spelling.run()
         case .mailReply: mailReply.run()
         case .sparring: sparring.run()
@@ -416,7 +481,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         mainWindow?.contentView = NSHostingView(rootView: MainView(
             model: windowModel, settings: settings, catalog: catalog, downloader: downloader,
             spelling: spellingSettings, ai: spellingSettings.ai, mail: mailSettings, screenText: screenTextSettings,
-            controls: controls, shortcutRegistrationFailed: shortcutRegistrationFailed
+            controls: controls, writing: writingSettings, shortcutRegistrationFailed: shortcutRegistrationFailed
         ))
     }
 
@@ -435,30 +500,36 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         read.target = self
         menu.addItem(read)
         readMenuItem = read
-        let screenItem = NSMenuItem(title: "Læs tekst fra skærmen (\(screenTextSettings.shortcut.displayString))",
+        let screenItem = NSMenuItem(title: menuTitle("Læs tekst fra skærmen", screenTextSettings.shortcut),
                                     action: #selector(screenTextFromMenu), keyEquivalent: "")
         screenItem.target = self
         screenItem.isHidden = !screenTextSettings.isEnabled
         menu.addItem(screenItem)
         screenTextMenuItem = screenItem
-        let spell = NSMenuItem(title: "Ret stavning (\(spellingSettings.shortcut.displayString))",
+        let spell = NSMenuItem(title: menuTitle("Ret stavning", spellingSettings.shortcut),
                                action: #selector(spellCheckFromMenu), keyEquivalent: "")
         spell.target = self
         spell.isHidden = !spellingSettings.isEnabled
         menu.addItem(spell)
         spellingMenuItem = spell
-        let mailItem = NSMenuItem(title: "Svar på mail (\(mailSettings.shortcut.displayString))",
+        let mailItem = NSMenuItem(title: menuTitle("Svar på mail", mailSettings.shortcut),
                                   action: #selector(mailReplyFromMenu), keyEquivalent: "")
         mailItem.target = self
         mailItem.isHidden = !mailSettings.isEnabled
         menu.addItem(mailItem)
         mailMenuItem = mailItem
-        let sparringItem = NSMenuItem(title: "Sparring om mail (\(mailSettings.sparringShortcut.displayString))",
+        let sparringItem = NSMenuItem(title: menuTitle("Sparring om mail", mailSettings.sparringShortcut),
                                       action: #selector(sparringFromMenu), keyEquivalent: "")
         sparringItem.target = self
         sparringItem.isHidden = !mailSettings.sparringEnabled
         menu.addItem(sparringItem)
         sparringMenuItem = sparringItem
+        let writingItem = NSMenuItem(title: menuTitle("Læs det, jeg skrev", writingSettings.shortcut),
+                                     action: #selector(writingFromMenu), keyEquivalent: "")
+        writingItem.target = self
+        writingItem.isHidden = !writingSettings.isEnabled
+        menu.insertItem(writingItem, at: 1)
+        writingMenuItem = writingItem
         menu.addItem(.separator())
         let open = NSMenuItem(title: "Åbn Baymow", action: #selector(showMainWindow), keyEquivalent: "")
         open.target = self
