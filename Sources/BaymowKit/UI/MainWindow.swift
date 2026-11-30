@@ -649,6 +649,8 @@ struct MainView: View {
         }
     }
 
+    @AppStorage(PlayerAutoClose.key) private var closePlayerWhenDone = true
+
     // MARK: Visning
 
     @ViewBuilder private var displayPage: some View {
@@ -661,6 +663,10 @@ struct MainView: View {
                       subtitle: "Der, hvor du har markeret.",
                       help: "Et gennemsigtigt gult felt følger ordet, der læses, i det program, du læser i. Virker i fx Noter, TextEdit, Safari og Mail. I Chrome, Word og Claude-appen kan det ikke lade sig gøre – brug vinduet dér.",
                       isOn: $settings.highlightInPlace)
+            OptionRow(symbol: "rectangle.badge.xmark", color: .orange, title: "Luk afspilleren, når den er færdig",
+                      subtitle: "Den forsvinder, når teksten er læst.",
+                      help: "Når Baymow har læst hele teksten, forsvinder den lille afspiller med knapperne af sig selv. Slå fra, hvis du vil have den stående, så du kan starte forfra.",
+                      isOn: $closePlayerWhenDone)
         }
         Section {
             AppSupportRow(symbol: "checkmark.circle.fill", color: .green, apps: "Noter · TextEdit · Safari · Mail",

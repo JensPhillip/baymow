@@ -1,6 +1,11 @@
 # Tjekliste: det, du skal teste eller beslutte
 
-Opdateret 26. november 2026.
+Opdateret 30. november 2026.
+
+## Test nu: Afspilleren lukker selv
+1. Markér et par sætninger, og tryk på genvejen. Lad Baymow læse til ende. Lidt efter "Færdig" skal afspilleren forsvinde.
+2. Tryk Stop midt i en oplæsning. Afspilleren skal blive stående.
+3. Slå "Luk afspilleren, når den er færdig" fra under Indstillinger → Visning, og læs igen. Afspilleren skal blive stående.
 
 ## Afklaret 22. november
 - ✅ Afspilleren: alle 10 punkter virker.

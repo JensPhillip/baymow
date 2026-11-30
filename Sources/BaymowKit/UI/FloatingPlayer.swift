@@ -1,6 +1,20 @@
 import AppKit
 import SwiftUI
+import Combine
 import BaymowCore
+
+/// Luk afspilleren, når oplæsningen er færdig. Til som standard (brugerens valg 30. november 2026).
+enum PlayerAutoClose {
+    static let key = "closePlayerWhenDone"
+    static let delay: TimeInterval = 1.5
+
+    static func isEnabled(_ defaults: UserDefaults = .standard) -> Bool { defaults.object(forKey: key) as? Bool ?? true }
+
+    /// Kun når teksten er læst til ende – ikke ved stop eller fejl.
+    static func shouldClose(after state: ReadingSessionManager.State, defaults: UserDefaults = .standard) -> Bool {
+        state == .finished && isEnabled(defaults)
+    }
+}
 
 /// Lille flytbar afspiller, der ligger oven på andre vinduer uden at tage fokus fra dem.
 @MainActor
@@ -8,10 +22,30 @@ public final class FloatingPlayer: NSObject, NSWindowDelegate {
     private let sessions: ReadingSessionManager
     private let settings: SettingsStore
     private var panel: NSPanel?
+    private let defaults: UserDefaults
+    private var stateWatch: AnyCancellable?
+    private var pendingClose: DispatchWorkItem?
 
-    public init(sessions: ReadingSessionManager, settings: SettingsStore) {
+    public init(sessions: ReadingSessionManager, settings: SettingsStore, defaults: UserDefaults = .standard) {
         self.sessions = sessions
         self.settings = settings
+        self.defaults = defaults
+        super.init()
+        // Brugerens ønske 30. november 2026: afspilleren forsvinder, når oplæsningen er færdig (kan slås fra under Visning).
+        stateWatch = sessions.$state.removeDuplicates().sink { [weak self] state in self?.stateChanged(state) }
+    }
+
+    private func stateChanged(_ state: ReadingSessionManager.State) {
+        pendingClose?.cancel()
+        pendingClose = nil
+        guard PlayerAutoClose.shouldClose(after: state, defaults: defaults), panel?.isVisible == true else { return }
+        // Et øjeblik, så "Færdig" kan ses. Starter oplæsningen igen imens, lukkes der ikke.
+        let work = DispatchWorkItem { [weak self] in
+            guard let self, self.sessions.state == .finished else { return }
+            self.close()
+        }
+        pendingClose = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + PlayerAutoClose.delay, execute: work)
     }
 
     public var frame: NSRect? { panel?.isVisible == true ? panel?.frame : nil }

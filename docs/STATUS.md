@@ -1,10 +1,12 @@
 # Status
 
 Opdateres af den, der sidst har arbejdet på projektet. Kort og faktuelt.
-Sidst opdateret: 2026-11-28 af udfører (Claude Opus 5.5).
+Sidst opdateret: 2026-11-30 af udfører (Claude Opus 5.5).
 
 ## Lige nu
 
+- **AP-78 (brugerens ønske 30. november):** afspilleren lukker selv 1,5 sekund efter, at teksten er læst færdig. Til som
+  standard; kontakt under Visning. Bygget og testet (198 tests). **Afventer bruger.**
 - **I9 fravalgt af brugeren 28. november:** målt (Sara alene 19/30, med engelsk stemme 18/30), og brugeren lyttede:
   "det er bedre uden". Sara læser alt, som før. Kernen er ikke ændret.
 - **AP-72 og AP-73 afprøvet og godkendt af brugeren 24. november** (én gang hilsen over signaturen). Valgfelter som "[passer / passer ikke]" vises nu som knapper i
