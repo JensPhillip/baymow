@@ -37,6 +37,7 @@ public enum ScreenshotTool {
 
         let suite = "dk.jpmag.baymow.render.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!
+        let demoExam = ExamModeSettings(defaults: defaults)
         let demoAI = AIServices(defaults: defaults)
         let demoControls = ActionBarSettings(defaults: defaults)
         defer { defaults.removePersistentDomain(forName: suite) }
@@ -68,7 +69,7 @@ public enum ScreenshotTool {
             model.page = page
             shoot("hovedvindue-\(page.rawValue)", size: NSSize(width: 780, height: 600),
                   MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
-                           spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults), screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), shortcutRegistrationFailed: false))
+                           spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults), screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), exam: demoExam, shortcutRegistrationFailed: false))
         }
         // Siden Stavning med "Bedre hjælp via internet" slået til (AP-64).
         defaults.set(true, forKey: "spellingCloudEnabled")
@@ -82,7 +83,7 @@ public enum ScreenshotTool {
         model.page = .spelling
         shoot("hovedvindue-spelling-internet", size: NSSize(width: 780, height: 1250),
               MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
-                       spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults), screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), shortcutRegistrationFailed: false))
+                       spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults), screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), exam: demoExam, shortcutRegistrationFailed: false))
         defaults.set(false, forKey: "spellingCloudEnabled")
         defaults.set(false, forKey: "spellingHelpEnabled")
         // Start, Oplæsning og Genveje med stavehjælpen og tekst fra skærmen slået til.
@@ -92,7 +93,7 @@ public enum ScreenshotTool {
             model.page = page
             shoot("hovedvindue-\(page.rawValue)-stavning", size: NSSize(width: 780, height: 1000),
                   MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
-                           spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults), screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), shortcutRegistrationFailed: false))
+                           spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults), screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), exam: demoExam, shortcutRegistrationFailed: false))
         }
         defaults.set(false, forKey: "spellingHelpEnabled")
         defaults.set(false, forKey: "screenTextEnabled")
@@ -146,24 +147,24 @@ public enum ScreenshotTool {
         shoot("hovedvindue-buttons-til", size: NSSize(width: 780, height: 1000),
               MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
                        spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults),
-                       screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), shortcutRegistrationFailed: false))
+                       screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), exam: demoExam, shortcutRegistrationFailed: false))
         // Startsiden med knapper og taster, og med kun knapper (tasterne slået fra); Genveje uden taster;
         // Knapper med små knapper uden tekst.
         model.page = .start
         shoot("hovedvindue-start-knapper", size: NSSize(width: 780, height: 760),
               MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
                        spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults),
-                       screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), shortcutRegistrationFailed: false))
+                       screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), exam: demoExam, shortcutRegistrationFailed: false))
         demoControls.keysEnabled = false
         shoot("hovedvindue-start-kun-knapper", size: NSSize(width: 780, height: 760),
               MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
                        spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults),
-                       screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), shortcutRegistrationFailed: false))
+                       screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), exam: demoExam, shortcutRegistrationFailed: false))
         model.page = .shortcut
         shoot("hovedvindue-shortcut-uden-taster", size: NSSize(width: 780, height: 600),
               MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
                        spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults),
-                       screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), shortcutRegistrationFailed: false))
+                       screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), exam: demoExam, shortcutRegistrationFailed: false))
         demoControls.keysEnabled = true
         demoControls.size = .small
         demoControls.showLabels = false
@@ -171,7 +172,7 @@ public enum ScreenshotTool {
         shoot("hovedvindue-buttons-smaa", size: NSSize(width: 780, height: 1250),
               MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
                        spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults),
-                       screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), shortcutRegistrationFailed: false))
+                       screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), exam: demoExam, shortcutRegistrationFailed: false))
         demoControls.size = .medium
         // Skrivehjælpen slået til (AP-79): siden Oplæsning og Start med knapper og taster.
         let demoWriting = WritingHelpSettings(defaults: defaults)
@@ -182,10 +183,23 @@ public enum ScreenshotTool {
             shoot("hovedvindue-\(page.rawValue)-skrivehjaelp", size: NSSize(width: 780, height: 1300),
                   MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
                            spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults),
-                           screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: demoWriting,
+                           screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: demoWriting, exam: demoExam,
                            shortcutRegistrationFailed: false))
         }
         demoWriting.isEnabled = false
+        // Eksamenstilstand slået til med én undtagelse (AP-80): siden Eksamen og feltet på Start.
+        demoExam.isOn = true
+        demoExam.allowed = [.voiceDownload]
+        for page in [MainPage.exam, .start] {
+            model.page = page
+            shoot("hovedvindue-\(page.rawValue)-eksamen", size: NSSize(width: 780, height: 1000),
+                  MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
+                           spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults),
+                           screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: demoWriting, exam: demoExam,
+                           shortcutRegistrationFailed: false))
+        }
+        demoExam.isOn = false
+        demoExam.allowed = []
         demoControls.showLabels = true
         demoControls.isEnabled = false
         // Velkomsten ved trinnet "Knapper på skærmen?".
@@ -227,7 +241,7 @@ public enum ScreenshotTool {
         shoot("hovedvindue-mail", size: NSSize(width: 780, height: 1250),
               MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
                        spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults), screenText: ScreenTextSettings(defaults: defaults), controls: demoControls,
-                       writing: WritingHelpSettings(defaults: defaults), shortcutRegistrationFailed: false))
+                       writing: WritingHelpSettings(defaults: defaults), exam: demoExam, shortcutRegistrationFailed: false))
         defaults.set(false, forKey: "mailReplyEnabled")
         defaults.set(false, forKey: "mailSparringEnabled")
         model.page = .start
@@ -256,7 +270,7 @@ public enum ScreenshotTool {
         shoot("hovedvindue-ai", size: NSSize(width: 780, height: 1000),
               MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
                        spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults), screenText: ScreenTextSettings(defaults: defaults), controls: demoControls,
-                       writing: WritingHelpSettings(defaults: defaults), shortcutRegistrationFailed: false))
+                       writing: WritingHelpSettings(defaults: defaults), exam: demoExam, shortcutRegistrationFailed: false))
         defaults.set(false, forKey: "spellingCloudEnabled")
         defaults.set(false, forKey: "mailReplyEnabled")
         model.page = .start

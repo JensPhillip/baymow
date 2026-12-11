@@ -1,6 +1,15 @@
 # Tjekliste: det, du skal teste eller beslutte
 
-Opdateret 30. november 2026.
+Opdateret 11. december 2026.
+
+## Test nu: Eksamenstilstand
+1. Åbn Baymow → Indstillinger → **Eksamen**, og slå **Eksamenstilstand** til. Start skal vise et rødt felt øverst.
+2. Prøv **Ret stavning** på din egen tekst. Den skal stadig rette, men kun med Macens almindelige stavekontrol, og
+   skrive, at eksamenstilstand er slået til.
+3. Prøv **Svar på mail** og **Sparring**. Der skal komme en besked om, at de er spærret.
+4. Prøv at hente en stemme under Stemmer. Det skal være spærret.
+5. Slå én funktion til under "Tillad under eksamen", og prøv den igen. Nu skal den virke.
+6. Slå eksamenstilstand fra. Der skal komme en advarsel, før den slås fra.
 
 ## Afklaret 22. november
 - ✅ Afspilleren: alle 10 punkter virker.

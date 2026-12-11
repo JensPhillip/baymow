@@ -72,6 +72,8 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     // Skrivehjælp (AP-79, idé I11): læs sætningen før markøren.
     private let writingSettings = WritingHelpSettings()
+    /// Eksamenstilstand (AP-80). Spærren selv er `ExamGate`; denne holder siden Eksamen opdateret.
+    private let examSettings = ExamModeSettings()
     private let writingShortcut = GlobalShortcutManager()
     private lazy var writing = WritingHelpController(
         settings: writingSettings, capture: capture,
@@ -146,7 +148,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         spellingSettings.$isEnabled.removeDuplicates().sink { [weak self] enabled in
             self?.setSpellingEnabled(enabled)
         }.store(in: &cancellables)
-        mailShortcut.onTrigger = { [weak self] in self?.mailReply.run() }
+        mailShortcut.onTrigger = { [weak self] in self?.runMailReply() }
         mailSettings.$isEnabled.removeDuplicates().sink { [weak self] enabled in
             self?.setMailEnabled(enabled)
         }.store(in: &cancellables)
@@ -173,7 +175,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
             self.writingMenuItem?.title = self.menuTitle("Læs det, jeg skrev", shortcut)
             if self.writingSettings.isEnabled { self.setWritingEnabled(true, shortcut: shortcut) }
         }.store(in: &cancellables)
-        sparringShortcut.onTrigger = { [weak self] in self?.sparring.run() }
+        sparringShortcut.onTrigger = { [weak self] in self?.runSparring() }
         mailSettings.$sparringEnabled.removeDuplicates().sink { [weak self] enabled in
             self?.setSparringEnabled(enabled)
         }.store(in: &cancellables)
@@ -306,7 +308,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         mailSettings.shortcutFailed = !ok
     }
 
-    @objc private func mailReplyFromMenu() { mailReply.run() }
+    @objc private func mailReplyFromMenu() { runMailReply() }
 
     /// Sparringens genvej er kun registreret, når brugeren har slået den til.
     private func setSparringEnabled(_ enabled: Bool, shortcut: Shortcut? = nil) {
@@ -328,7 +330,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         mailSettings.sparringShortcutFailed = !ok
     }
 
-    @objc private func sparringFromMenu() { sparring.run() }
+    @objc private func sparringFromMenu() { runSparring() }
 
     /// Genvejen til tekst fra skærmen er kun registreret, når brugeren har slået den til.
     private func setScreenTextEnabled(_ enabled: Bool, shortcut: Shortcut? = nil) {
@@ -351,6 +353,17 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     @objc private func screenTextFromMenu() { screenText.run() }
+
+    /// Mail-svar og sparring bruger AI via internet: eksamenstilstand spærrer dem, før der læses noget (AP-80).
+    private func runMailReply() {
+        guard ExamGate.permits(.mailReply) else { notices.show(message: ExamGate.blockedMessage(.mailReply)); return }
+        mailReply.run()
+    }
+
+    private func runSparring() {
+        guard ExamGate.permits(.sparring) else { notices.show(message: ExamGate.blockedMessage(.sparring)); return }
+        sparring.run()
+    }
 
     /// Genvejen til skrivehjælpen er kun registreret, når brugeren har slået den til.
     private func setWritingEnabled(_ enabled: Bool, shortcut: Shortcut? = nil) {
@@ -446,8 +459,8 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         case .screenText: screenText.run()
         case .writing: writing.run()
         case .spelling: spelling.run()
-        case .mailReply: mailReply.run()
-        case .sparring: sparring.run()
+        case .mailReply: runMailReply()
+        case .sparring: runSparring()
         }
     }
 
@@ -481,7 +494,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         mainWindow?.contentView = NSHostingView(rootView: MainView(
             model: windowModel, settings: settings, catalog: catalog, downloader: downloader,
             spelling: spellingSettings, ai: spellingSettings.ai, mail: mailSettings, screenText: screenTextSettings,
-            controls: controls, writing: writingSettings, shortcutRegistrationFailed: shortcutRegistrationFailed
+            controls: controls, writing: writingSettings, exam: examSettings, shortcutRegistrationFailed: shortcutRegistrationFailed
         ))
     }
 

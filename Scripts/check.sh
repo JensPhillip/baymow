@@ -3,7 +3,8 @@
 #
 #   1. Bygger og kører alle tests (herunder kernekontrakten).
 #   2. Privatliv: ingen udskrift eller logning i app-koden, ingen filskrivning i kernen.
-#   3. Netværk: kun filer på Scripts/network-allowlist.txt må bruge netværk.
+#   3. Netværk: kun filer på Scripts/network-allowlist.txt må bruge netværk, og al AI og alt internet skal
+#      spørge eksamenstilstand (ExamGate.permits).
 #   4. Kerne: ændringer i kernen kræver en begrundelse i docs/KERNEAENDRINGER.md.
 #
 # Reglerne står i docs/PROJEKTPLAN.md afsnit 3.
@@ -60,6 +61,11 @@ hits=$(grep -rlE 'URLSession|URLRequest|NWConnection|NWPathMonitor|CFNetwork|WKW
 bad=""
 for file in $hits; do echo "$allow" | grep -qx "$file" || bad="$bad $file"; done
 if [ -z "$bad" ]; then ok "netværk bruges kun i godkendte filer"; else fail "netværk i filer, der ikke står på Scripts/network-allowlist.txt:$bad"; fi
+# Eksamenstilstand (AP-80): hver fil, der bruger netværk eller en sprogmodel, skal spørge ExamGate.
+ai_hits=$( (grep -rlE 'URLSession|URLRequest|NWConnection|WKWebView|FoundationModels|LanguageModelSession|SystemLanguageModel' Sources || true) | sort -u)
+unguarded=""
+for file in $ai_hits; do grep -q 'ExamGate\.permits' "$file" || unguarded="$unguarded $file"; done
+if [ -z "$unguarded" ]; then ok "al AI og alt internet går gennem eksamenstilstand (ExamGate)"; else fail "AI eller internet uden ExamGate.permits (eksamenstilstand):$unguarded"; fi
 
 echo "4. Kerne"
 if git rev-parse --git-dir >/dev/null 2>&1; then

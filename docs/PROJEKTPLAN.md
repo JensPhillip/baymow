@@ -455,6 +455,8 @@ intet under Kerne, må pakken ikke ændre kernefiler.
 | AP-77 | Knapbjælke: knapper på skærmen som alternativ til genvejene; velkomsten spørger "med eller uden knapper"; siden Knapper | 6 | Udfører + bruger | MVP | Færdig (afprøvet af brugeren 26. november 2026) |
 | AP-78 | Afspilleren lukker selv, når teksten er læst (til som standard; kontakt under Visning) | 6 | Udfører + bruger | MVP | Færdig (afprøvet af brugeren 30. november 2026) |
 | AP-79 | Skrivehjælp: hør sætningen før markøren (idé I11); egen genvej ⌃⌥L, knap og menupunkt; slået fra som standard | 6 | Udfører + bruger | MVP | Færdig (afprøvet af brugeren 30. november 2026) |
+| AP-80 | Eksamenstilstand: spærrer al AI og alt internet (også fremtidige funktioner), undtagelser pr. funktion | 6 | Udfører + bruger | MVP | Afventer bruger |
+| AP-81 | Word: oplæsningen stopper ved sideskift | 6 | Udfører | MVP | I gang |
 | AP-52 | Developer ID, notarisering og DMG | 5 | Udfører + bruger | AP-50, B9 | Forberedt: DMG og README; afventer certifikat, app-id og kodearkiv |
 
 ### Fase 0 – Grundlag

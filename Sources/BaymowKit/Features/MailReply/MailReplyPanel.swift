@@ -177,6 +177,7 @@ struct MailReplyPanelView: View {
             case .offline: return "Intet internet. Prøv igen, når du er på nettet."
             case .badKey, .noKey: return "Nøglen til \(provider.title) virker ikke. Se siden Mail i Baymow."
             case .failed: return "\(provider.title) svarede ikke. Prøv igen om lidt."
+            case .blockedByExam: return "Eksamenstilstand er slået til, så der sendes intet til \(provider.title). Den kan slås fra under Indstillinger → Eksamen."
             }
         }
     }

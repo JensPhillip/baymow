@@ -205,6 +205,7 @@ struct SpellingPanelView: View {
         case .badKey: return "Nøglen til \(provider.title) virker ikke. Rettet af Macens egen hjælp. Se siden Stavning i Baymow."
         case .noKey: return "Der mangler en nøgle til \(provider.title). Rettet af Macens egen hjælp. Se siden Stavning i Baymow."
         case .failed: return "\(provider.title) svarede ikke. Rettet af Macens egen hjælp, som finder færre fejl."
+        case .blockedByExam: return "Eksamenstilstand er slået til, så der sendes intet til \(provider.title). Rettet af Macens egen stavekontrol."
         }
     }
 

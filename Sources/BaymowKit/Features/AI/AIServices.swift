@@ -37,12 +37,13 @@ final class AIServices: ObservableObject {
     }
 
     /// Forbindelsen til et firma for en funktion; `nil`, hvis der ikke er en nøgle. Tokens tælles på funktionen.
-    func corrector(_ provider: CloudProvider, feature: AIFeature, level: SpellingLevel = .standard) -> CloudSpellingCorrector? {
+    func corrector(_ provider: CloudProvider, feature: AIFeature, level: SpellingLevel = .standard,
+                   exam: ExamFeature? = nil) -> CloudSpellingCorrector? {
         guard let key = CloudKeyStore.key(for: provider) else { return nil }
         let usage = usage
         return CloudSpellingCorrector(provider: provider, key: key, level: level, onUsage: { input, output in
             Task { @MainActor in usage.addTokens(provider, feature: feature, input: input, output: output) }
-        })
+        }, examFeature: exam ?? (feature == .mail ? .mailReply : .spellingCloud))
     }
 
     /// Brugeren trykker "Prøv": sender en fast testsætning (aldrig brugerens tekst) og viser, om nøglen virker.

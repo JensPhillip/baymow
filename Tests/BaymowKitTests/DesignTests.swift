@@ -52,7 +52,7 @@ final class DesignTests: XCTestCase {
 
     /// AP-73: Genveje, Knapper (AP-77), Stemmer og AI og nøgler ligger under "Indstillinger" nederst; resten øverst.
     func testSettingsPagesAreGroupedAtTheBottom() {
-        XCTAssertEqual(MainPage.settingsPages, [.shortcut, .buttons, .voices, .ai])
+        XCTAssertEqual(MainPage.settingsPages, [.shortcut, .buttons, .voices, .ai, .exam])
         XCTAssertEqual(MainPage.mainPages, [.start, .reading, .display, .spelling, .mail])
         XCTAssertEqual(Set(MainPage.mainPages + MainPage.settingsPages), Set(MainPage.allCases))
     }

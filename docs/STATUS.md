@@ -1,10 +1,15 @@
 # Status
 
 Opdateres af den, der sidst har arbejdet på projektet. Kort og faktuelt.
-Sidst opdateret: 2026-11-30 af udfører (Claude Opus 5.5).
+Sidst opdateret: 2026-12-11 af udfører (Claude Opus 5.5).
 
 ## Lige nu
 
+- **AP-80 Eksamenstilstand (brugerens ønske 11. december):** siden Eksamen under Indstillinger spærrer al AI og alt
+  internet; enkelte funktioner kan tillades. Slås fra med en advarsel (ingen kode – brugerens valg). Håndhævet for
+  fremtidige funktioner af `check.sh`. **Afventer bruger.**
+- **AP-81 Word stopper ved sideskift:** i gang. Sara læser forbi sideskift-tegnet (målt); mistanken er, at Word kun
+  giver teksten frem til sideskiftet.
 - **AP-79 Skrivehjælp (idé I11, 30. november):** ⌃⌥L, knappen "Det, jeg skrev" eller menuen læser sætningen før
   markøren – uden at markere. Slås til under Oplæsning. Målt i TextEdit, Chrome og Word. Menuen viser ikke længere
   tasterne, når de er slået fra. Afprøvet og godkendt af brugeren 30. november. Samme dag: hastighed og sprog står

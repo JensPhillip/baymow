@@ -62,7 +62,7 @@ public struct VoiceStore: Sendable {
 @MainActor
 public final class ModelDownloader: NSObject, ObservableObject {
     public enum DownloadError: LocalizedError, Equatable {
-        case http(Int), checksumMismatch, extractionFailed, notEnoughSpace(neededMB: Int)
+        case http(Int), checksumMismatch, extractionFailed, notEnoughSpace(neededMB: Int), blockedByExam
 
         public var errorDescription: String? {
             switch self {
@@ -70,6 +70,7 @@ public final class ModelDownloader: NSObject, ObservableObject {
             case .checksumMismatch: return "Den hentede fil var ikke den forventede og er blevet slettet. Prøv igen."
             case .extractionFailed: return "Stemmen kunne ikke pakkes ud. Prøv igen."
             case .notEnoughSpace(let needed): return "Der er ikke plads nok på din Mac. Stemmen kræver ca. \(needed) MB ledig plads."
+            case .blockedByExam: return ExamGate.blockedMessage(.voiceDownload)
             }
         }
     }
@@ -186,6 +187,7 @@ public final class ModelDownloader: NSObject, ObservableObject {
     // MARK: - Rigtig netværksadgang og diskplads
 
     private static let urlSessionFetch: Fetcher = { url, onProgress in
+        guard ExamGate.permits(.voiceDownload) else { throw DownloadError.blockedByExam }
         let delegate = ProgressDelegate(onProgress: onProgress)
         let (file, response) = try await URLSession.shared.download(from: url, delegate: delegate)
         if let http = response as? HTTPURLResponse, http.statusCode != 200 {

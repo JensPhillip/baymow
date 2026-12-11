@@ -124,6 +124,8 @@ enum AppleSpellingModel {
     /// `nil`, hvis modellen ikke kan bruges. Så klarer Macens stavekontrol det alene.
     static func makeCorrector(level: SpellingLevel = .standard) -> SpellingCorrector? {
         #if canImport(FoundationModels)
+        // Eksamenstilstand (AP-80): uden lov retter Macens almindelige stavekontrol alene.
+        guard ExamGate.permits(.localAI) else { return nil }
         if #available(macOS 26, *), status() == .ready { return AppleSpellingCorrector(level: level) }
         #endif
         return nil

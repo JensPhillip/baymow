@@ -56,6 +56,8 @@ MVP'en: genvej → markeret tekst → session → stemme.
 - Intet netværk uden et bevidst tryk fra brugeren. Kun filer på `Scripts/network-allowlist.txt` må
   bruge netværk. Cloud-stemmer er et tilvalg, aldrig en stille fallback.
 - Efter `stop()` eller et nyt `speak()` må en motor ikke sende flere events fra det forrige kald.
+- Eksamenstilstand gælder for altid: al AI og alt internet (også i nye funktioner) skal spørge
+  `ExamGate.permits(...)` lige før kaldet og have sin egen `ExamFeature`. `check.sh` afviser ellers.
 - Al dansk tekst går gennem `DanishTextNormalizer`, før den når en stemmemotor.
 - Blokerende arbejde (Accessibility, syntese, download) må ikke køre på hovedtråden.
 - Brugerfladen er på dansk og følger designprincipperne i planens afsnit 3 (billede før ord, flag, "Hør"-knapper).

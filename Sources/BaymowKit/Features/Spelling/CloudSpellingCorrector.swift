@@ -28,6 +28,8 @@ enum CloudSpellingError: Error, Equatable {
     case badKey
     case offline
     case failed
+    /// Eksamenstilstand spærrer funktionen (AP-80).
+    case blockedByExam
 }
 
 /// Brugerens API-nøgler i Macens nøglering. Nøglen vises aldrig igen, når den er gemt.
@@ -74,6 +76,8 @@ struct CloudSpellingCorrector: SpellingCorrector {
     var level: SpellingLevel = .standard
     /// Får tokens fra hvert svar (til forbruget på siden Stavning). `nil` i stavetesten.
     var onUsage: (@Sendable (_ input: Int, _ output: Int) -> Void)?
+    /// Funktionen, der sender – eksamenstilstand spørges før hvert kald.
+    var examFeature: ExamFeature = .spellingCloud
     var source: SpellingSource { .cloud(provider) }
 
     private static let session: URLSession = {
@@ -113,6 +117,7 @@ struct CloudSpellingCorrector: SpellingCorrector {
     /// Sender én opgave og returnerer svaret. Bruges også af mail-svar (AP-71), så al netværkstrafik til firmaerne
     /// ligger i denne ene fil.
     func send(instructions: String, prompt: String, maxTokens: Int) async throws -> String {
+        guard ExamGate.permits(examFeature) else { throw CloudSpellingError.blockedByExam }
         let request = Self.request(provider: provider, key: key, instructions: instructions, prompt: prompt, maxTokens: maxTokens)
         let data: Data
         let response: URLResponse

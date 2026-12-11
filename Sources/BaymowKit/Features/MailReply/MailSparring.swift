@@ -357,7 +357,7 @@ final class MailSparringController {
         let ai = ai
         let model = MailSparringModel(
             mail: mail?.text ?? "", subject: mail?.subject, provider: provider, name: settings.yourName,
-            corrector: ai.corrector(provider, feature: .mail),
+            corrector: ai.corrector(provider, feature: .mail, exam: .sparring),
             onAsked: { ai.usage.addCheck(provider, feature: .mail) },
             speak: speak, stop: stopSpeaking)
         show(model)

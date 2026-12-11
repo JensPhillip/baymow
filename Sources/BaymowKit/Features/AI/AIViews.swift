@@ -108,6 +108,7 @@ struct KeyRow: View {
         case .offline: return "Intet internet lige nu."
         case .noKey: return "Der er ingen nøgle gemt."
         case .failed: return "\(provider.title) svarede ikke. Tjek, at der er penge på kontoen hos \(provider.company)."
+        case .blockedByExam: return "Eksamenstilstand er slået til. Der sendes intet til \(provider.company)."
         }
     }
 
