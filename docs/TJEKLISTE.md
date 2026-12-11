@@ -2,6 +2,9 @@
 
 Opdateret 11. december 2026.
 
+## Test nu: Word og sideskift
+1. Markér en tekst i Word, der går hen over et sideskift, og tryk ⌃⌥S. Baymow skal læse videre efter sideskiftet.
+
 ## Test nu: Eksamenstilstand
 1. Åbn Baymow → Indstillinger → **Eksamen**, og slå **Eksamenstilstand** til. Start skal vise et rødt felt øverst.
 2. Prøv **Ret stavning** på din egen tekst. Den skal stadig rette, men kun med Macens almindelige stavekontrol, og

@@ -212,3 +212,13 @@ Hvorfor: Beskeden vises af kernen, når der ikke er markeret noget. Den var blev
 Beskeden nævner ikke tasterne, fordi genvejen kan skiftes og funktionen er slået fra som standard.
 Kontrakt: Ingen tests ændret.
 Godkendt af: brugeren (bad om oprydningen 2026-11-24).
+
+## 2026-12-11 · AP-81 · Word: markering over sideskift hentes hel
+Hvad: `TextCaptureService.selectionSpansSeveralPages` finder Words layoutområde over den fokuserede tekstblok og tæller
+sider (tekstblokke) med markeret tekst. Er der mere end én, springer indfangningen Tilgængelighed over og henter
+markeringen med kopiering (den eksisterende reserve, der gendanner udklipsholderen).
+Hvorfor: Brugerens melding 11. december: oplæsningen i Word stopper ved sideskift, selvom alt er markeret. Målt i et eget
+testdokument med to sider: Word har én `AXTextArea` pr. side, og den fokuserede side gav kun sin egen del (53 af 101
+tegn). Med rettelsen: kopiering, 101 tegn. En markering på én side hentes stadig med Tilgængelighed (målt: 12 tegn).
+Kontrakt: Ingen tests ændret. Måleværktøjet `--capture-probe` skriver kun metode og antal tegn.
+Godkendt af: brugeren (meldte fejlen og gav lov til at undersøge Word 2026-12-11).

@@ -115,6 +115,9 @@ public final class TextCaptureService: Sendable {
         }
         if err == .success, let focusedRef, CFGetTypeID(focusedRef) == AXUIElementGetTypeID() {
             result.foundFocusedElement = true
+            // Word har én tekstblok pr. side og melder kun markeringen på markørens side. Går markeringen over
+            // flere sider, hentes den hele med kopiering i stedet (AP-81).
+            if selectionSpansSeveralPages(focusedRef as! AXUIElement) { return result }
             if let hit = selection(in: focusedRef as! AXUIElement, pid: pid) {
                 result.text = hit.text
                 result.method = hit.method
@@ -139,6 +142,40 @@ public final class TextCaptureService: Sendable {
             }
         }
         return result
+    }
+
+    /// Sandt, hvis elementet er én side i et layoutområde (Word), og der også er markeret tekst på en anden side.
+    static func selectionSpansSeveralPages(_ element: AXUIElement) -> Bool {
+        func attribute(_ element: AXUIElement, _ name: String) -> CFTypeRef? {
+            var value: CFTypeRef?
+            return AXUIElementCopyAttributeValue(element, name as CFString, &value) == .success ? value : nil
+        }
+        // Find layoutområdet (dokumentets sider) et par led over den fokuserede side.
+        var current = element
+        var layout: AXUIElement?
+        for _ in 0..<6 {
+            guard let parent = attribute(current, kAXParentAttribute), CFGetTypeID(parent) == AXUIElementGetTypeID() else { break }
+            current = parent as! AXUIElement
+            if attribute(current, kAXRoleAttribute) as? String == "AXLayoutArea" { layout = current; break }
+        }
+        guard let layout else { return false }
+        // Tæl sider (tekstblokke) med markeret tekst; stop ved den anden.
+        var queue = [layout]
+        var visited = 0
+        var pagesWithSelection = 0
+        while !queue.isEmpty, visited < 400 {
+            let next = queue.removeFirst()
+            visited += 1
+            if attribute(next, kAXRoleAttribute) as? String == kAXTextAreaRole as String {
+                if let text = attribute(next, kAXSelectedTextAttribute) as? String, !text.isEmpty {
+                    pagesWithSelection += 1
+                    if pagesWithSelection > 1 { return true }
+                }
+                continue
+            }
+            queue.append(contentsOf: (attribute(next, kAXChildrenAttribute) as? [AXUIElement]) ?? [])
+        }
+        return false
     }
 
     private static func selection(in element: AXUIElement, pid: pid_t)

@@ -16,6 +16,11 @@ MainActor.assumeIsolated {
         exit(code)
     }
 
+    if CommandLine.arguments.contains("--capture-probe") {
+        let code = MainActor.assumeIsolated { CaptureProbe.run() }
+        exit(code)
+    }
+
     if CommandLine.arguments.contains("--mail-probe") {
         let delay = CommandLine.arguments.firstIndex(of: "--mail-probe").flatMap {
             $0 + 1 < CommandLine.arguments.count ? Double(CommandLine.arguments[$0 + 1]) : nil } ?? 15
