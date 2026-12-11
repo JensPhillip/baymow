@@ -2,18 +2,6 @@
 
 Opdateret 11. december 2026.
 
-## Test nu: Word og sideskift
-1. Markér en tekst i Word, der går hen over et sideskift, og tryk ⌃⌥S. Baymow skal læse videre efter sideskiftet.
-
-## Test nu: Eksamenstilstand
-1. Åbn Baymow → Indstillinger → **Eksamen**, og slå **Eksamenstilstand** til. Start skal vise et rødt felt øverst.
-2. Prøv **Ret stavning** på din egen tekst. Den skal stadig rette, men kun med Macens almindelige stavekontrol, og
-   skrive, at eksamenstilstand er slået til.
-3. Prøv **Svar på mail** og **Sparring**. Der skal komme en besked om, at de er spærret.
-4. Prøv at hente en stemme under Stemmer. Det skal være spærret.
-5. Slå én funktion til under "Tillad under eksamen", og prøv den igen. Nu skal den virke.
-6. Slå eksamenstilstand fra. Der skal komme en advarsel, før den slås fra.
-
 ## Afklaret 22. november
 - ✅ Afspilleren: alle 10 punkter virker.
 - ✅ Google Docs (Safari og Chrome), Outlook, PDF og tekstfelter i Chrome, udklipsholderen. Slack ikke prøvet.
@@ -50,6 +38,10 @@ Opdateret 11. december 2026.
 ## Afklaret 30. november
 - ✅ Afspilleren lukker selv, når teksten er læst (AP-78).
 - ✅ Skrivehjælp virker (AP-79). Hastighed og sprog står nu øverst på siden Oplæsning.
+
+## Afklaret 11. december
+- ✅ Eksamenstilstand virker (AP-80).
+- ✅ Word læser videre efter sideskift (AP-81).
 
 ## Besluttet
 - ✅ **AI-konto:** besluttet 23. november – begge, du vælger selv. **Standard:** ChatGPT.
