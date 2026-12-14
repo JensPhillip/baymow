@@ -1,6 +1,13 @@
 # Tjekliste: det, du skal teste eller beslutte
 
-Opdateret 11. december 2026.
+Opdateret 14. december 2026.
+
+## Test nu: Åbn, når Macen starter (AP-82)
+- [ ] Åbn Baymow → **Start**. Nederst står "Åbn, når Macen starter". Den er slået fra.
+- [ ] Slå den til. Kommer der en orange besked, så tryk "Åbn Systemindstillinger", og slå Baymow til dér.
+- [ ] Tjek: Systemindstillinger → Generelt → Log ind-emner. Baymow står på listen.
+- [ ] Genstart Macen (eller log ud og ind). Baymow-ikonet står i menulinjen, uden at et vindue åbner. Prøv ⌃⌥S.
+- [ ] Slå kontakten fra igen. Baymow forsvinder fra listen i Systemindstillinger.
 
 ## Afklaret 22. november
 - ✅ Afspilleren: alle 10 punkter virker.

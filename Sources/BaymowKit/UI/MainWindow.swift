@@ -474,6 +474,9 @@ struct MainView: View {
             }
         }
 
+        // Åbn ved opstart (AP-82). Slået fra som standard; macOS husker valget.
+        LaunchAtLoginSection()
+
         // Selvstændig knap nederst på siden (brugerens ønske), uden for boksene.
         Section {} footer: {
             HStack {

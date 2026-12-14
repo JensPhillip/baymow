@@ -1,10 +1,13 @@
 # Status
 
 Opdateres af den, der sidst har arbejdet på projektet. Kort og faktuelt.
-Sidst opdateret: 2026-12-11 af udfører (Claude Opus 5.5).
+Sidst opdateret: 2026-12-14 af udfører (Claude Fable 5.2).
 
 ## Lige nu
 
+- **AP-82 Åbn ved opstart (brugerens ønske 14. december):** kontakten "Åbn, når Macen starter" nederst på Start. Slået
+  fra som standard. Bruger macOS' egne log ind-emner, så valget også kan ses og ændres i Systemindstillinger. Ved
+  opstart lægger Baymow sig i menulinjen uden vindue. Bygget og testet (217 tests) – afventer brugerens afprøvning.
 - **AP-80 Eksamenstilstand (brugerens ønske 11. december):** siden Eksamen under Indstillinger spærrer al AI og alt
   internet; enkelte funktioner kan tillades. Slås fra med en advarsel (ingen kode – brugerens valg). Håndhævet for
   fremtidige funktioner af `check.sh`. Afprøvet og godkendt af brugeren 11. december.
