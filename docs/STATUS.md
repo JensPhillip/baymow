@@ -5,11 +5,14 @@ Sidst opdateret: 2026-12-17 af udfører (Claude Opus 5.5).
 
 ## Lige nu
 
+- **AP-85 Siden Funktioner (17. december):** ny side lige under Start: de tre valg fra velkomsten (studie, arbejde,
+  bare læse op) og en kontakt for hver del; "Læs op" står altid som slået til. Stavning og Mail forsvinder fra
+  sidebjælken, når de er slået fra (men bliver stående, mens man er på siden). Knappen "Vælg funktioner" på Start.
+  Bygget og testet (231 tests) – afventer brugerens afprøvning.
 - **AP-84 "Hvad skal du bruge Baymow til?" (brugerens ønske 17. december):** nyt trin 3 i velkomsten. Studie og skole
   (tekst fra skærmen, skrivehjælp, stavning – ingen mail), Arbejde (skrivehjælp, stavning, mail-svar, sparring) eller
   Bare læse op. Valget forvælger; kontakter lader brugeren rette til, før "Videre". Brugere, der allerede har
   gennemført velkomsten, spørges ikke, og deres valg røres ikke. Bygget og testet (228 tests) – afventer afprøvning.
-  Næste skridt i samme retning: siden "Funktioner" og at skjule sider for det, der er slået fra.
 - **AP-83 Gør det let at bidrage (brugerens ønske 17. december):** ny forside på GitHub (alle funktioner, hvad der
   bruger internet, kort engelsk afsnit), "Sådan hjælper du" (`CONTRIBUTING.md`, med og uden kode, gode første opgaver)
   og skemaer på GitHub til fejl (også "et ord læses forkert") og idéer. Apple-medlemskabet venter (på sigt); derefter

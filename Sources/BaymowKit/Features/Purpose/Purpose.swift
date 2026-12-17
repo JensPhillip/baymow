@@ -176,9 +176,12 @@ struct PurposeStepView: View {
     @ObservedObject var writing: WritingHelpSettings
     @ObservedObject var screenText: ScreenTextSettings
     @ObservedObject var mail: MailReplySettings
+    /// På siden Funktioner (AP-85): listen står altid fremme, oplæsningen står øverst, og der er ingen "Videre".
+    let onFeaturesPage: Bool
 
-    init(purposes: PurposeSettings) {
+    init(purposes: PurposeSettings, onFeaturesPage: Bool = false) {
         self.purposes = purposes
+        self.onFeaturesPage = onFeaturesPage
         spelling = purposes.spelling
         writing = purposes.writing
         screenText = purposes.screenText
@@ -194,11 +197,14 @@ struct PurposeStepView: View {
             }
             .fixedSize(horizontal: false, vertical: true)
 
-            if purposes.purpose != nil {
+            if onFeaturesPage || purposes.purpose != nil {
                 VStack(alignment: .leading, spacing: 6) {
-                    Label("Det får du", systemImage: "checklist").font(.headline)
+                    Label(onFeaturesPage ? "Det bruger du" : "Det får du", systemImage: "checklist").font(.headline)
+                    if onFeaturesPage { readingRow }
                     ForEach(PurposeFeature.allCases) { feature in row(feature) }
                 }
+            }
+            if !onFeaturesPage && purposes.purpose != nil {
                 Button { purposes.confirm() } label: { Label("Videre", systemImage: "arrow.right") }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
@@ -226,6 +232,21 @@ struct PurposeStepView: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
+    /// Oplæsningen kan ikke slås fra – den er Baymow.
+    private var readingRow: some View {
+        HStack(spacing: 10) {
+            IconTile(symbol: ActionBarButton.read.symbol, color: ActionBarButton.read.color, size: 26)
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Læs op")
+                Text("Altid slået til.").font(.callout).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Image(systemName: "checkmark.circle.fill").font(.title2).foregroundStyle(.green)
+                .accessibilityLabel("Altid slået til")
+        }
+        .help(ActionBarButton.read.help)
+    }
+
     private func row(_ feature: PurposeFeature) -> some View {
         Toggle(isOn: Binding(get: { purposes.isOn(feature) }, set: { purposes.set(feature, $0) })) {
             HStack(spacing: 10) {
@@ -244,5 +265,20 @@ struct PurposeStepView: View {
         }
         .toggleStyle(.switch)
         .help(feature.button.help)
+    }
+}
+
+/// Siden Funktioner i hovedvinduet (AP-85): vælg hurtigt efter formål, eller slå hver del til og fra.
+struct FeaturesPage: View {
+    let purposes: PurposeSettings
+
+    var body: some View {
+        Section {
+            PurposeStepView(purposes: purposes, onFeaturesPage: true)
+                .padding(.vertical, 6)
+        } footer: {
+            Label("Stavning og Mail står i listen til venstre, når de er slået til.", systemImage: "sidebar.left")
+                .font(.callout).foregroundStyle(.secondary)
+        }
     }
 }

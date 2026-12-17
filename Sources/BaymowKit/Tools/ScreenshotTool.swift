@@ -67,9 +67,13 @@ public enum ScreenshotTool {
 
         for page in MainPage.allCases {
             model.page = page
-            shoot("hovedvindue-\(page.rawValue)", size: NSSize(width: 780, height: 600),
+            let pageSpelling = SpellingSettings(defaults: defaults, ai: demoAI), pageMail = MailReplySettings(defaults: defaults)
+            let pageScreenText = ScreenTextSettings(defaults: defaults), pageWriting = WritingHelpSettings(defaults: defaults)
+            shoot("hovedvindue-\(page.rawValue)", size: NSSize(width: 780, height: page == .features ? 820 : 600),
                   MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
-                           spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults), screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), exam: demoExam, shortcutRegistrationFailed: false))
+                           spelling: pageSpelling, ai: demoAI, mail: pageMail, screenText: pageScreenText, controls: demoControls, writing: pageWriting, exam: demoExam, shortcutRegistrationFailed: false,
+                           purposes: PurposeSettings(defaults: defaults, spelling: pageSpelling, writing: pageWriting,
+                                                     screenText: pageScreenText, mail: pageMail, alreadySetUp: true)))
         }
         // Siden Stavning med "Bedre hjælp via internet" slået til (AP-64).
         defaults.set(true, forKey: "spellingCloudEnabled")

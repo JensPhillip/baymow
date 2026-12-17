@@ -499,7 +499,8 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         mainWindow?.contentView = NSHostingView(rootView: MainView(
             model: windowModel, settings: settings, catalog: catalog, downloader: downloader,
             spelling: spellingSettings, ai: spellingSettings.ai, mail: mailSettings, screenText: screenTextSettings,
-            controls: controls, writing: writingSettings, exam: examSettings, shortcutRegistrationFailed: shortcutRegistrationFailed
+            controls: controls, writing: writingSettings, exam: examSettings, shortcutRegistrationFailed: shortcutRegistrationFailed,
+            purposes: purposes
         ))
     }
 

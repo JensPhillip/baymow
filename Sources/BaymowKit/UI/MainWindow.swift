@@ -134,7 +134,7 @@ final class MainWindowModel: ObservableObject {
 
 /// Siderne i hovedvinduet: én ting pr. side, hver med sit ikon (designprincip 4).
 enum MainPage: String, CaseIterable, Identifiable {
-    case start, reading, display, voices, spelling, mail, ai, shortcut, buttons, exam
+    case start, features, reading, display, voices, spelling, mail, ai, shortcut, buttons, exam
     var id: String { rawValue }
 
     /// Siderne under "Indstillinger" nederst i sidebjælken (brugerens ønske 23. november 2026).
@@ -142,6 +142,17 @@ enum MainPage: String, CaseIterable, Identifiable {
     /// Siderne øverst i sidebjælken.
     static let mainPages: [MainPage] = allCases.filter { !$0.isSetting }
     var isSetting: Bool { Self.settingsPages.contains(self) }
+
+    /// Siderne øverst i sidebjælken, uden de funktioner, der er slået fra (AP-85).
+    static func visibleMainPages(spelling: Bool, mail: Bool, current: MainPage) -> [MainPage] {
+        mainPages.filter { page in
+            switch page {
+            case .spelling: return spelling || current == .spelling
+            case .mail: return mail || current == .mail
+            default: return true
+            }
+        }
+    }
 
     var title: String {
         switch self {
@@ -155,6 +166,7 @@ enum MainPage: String, CaseIterable, Identifiable {
         case .shortcut: return "Genveje"
         case .buttons: return "Knapper"
         case .exam: return "Eksamen"
+        case .features: return "Funktioner"
         }
     }
 
@@ -170,6 +182,7 @@ enum MainPage: String, CaseIterable, Identifiable {
         case .shortcut: return "keyboard.fill"
         case .buttons: return "hand.tap.fill"
         case .exam: return "graduationcap.fill"
+        case .features: return "square.grid.2x2.fill"
         }
     }
 
@@ -185,6 +198,7 @@ enum MainPage: String, CaseIterable, Identifiable {
         case .shortcut: return .gray
         case .buttons: return .mint
         case .exam: return .red
+        case .features: return .cyan
         }
     }
 
@@ -201,6 +215,7 @@ enum MainPage: String, CaseIterable, Identifiable {
         case .shortcut: return "Tasterne, der starter Baymow."
         case .buttons: return "Knapper på skærmen i stedet for tasterne."
         case .exam: return "Ingen AI og intet internet."
+        case .features: return "Vælg det, du vil bruge."
         }
     }
 
@@ -251,6 +266,8 @@ enum MainPage: String, CaseIterable, Identifiable {
             return "Her kan du få knapper på skærmen, så du kan bruge Baymow med musen. Et lille Baymow logo står på skærmen. Hold musen over det, så kommer knapperne frem. Du kan også vælge, at knapperne skal stå fast i siden af skærmen, altid være synlige eller komme frem, når du klikker. Vælg selv, hvilke knapper du vil have. Bruger du kun knapperne, kan du slå tasterne fra."
         case .exam:
             return "Eksamenstilstand spærrer al kunstig intelligens og alt internet i Baymow. Oplæsning, tekst fra skærmen, skrivehjælp og Macens almindelige stavekontrol virker stadig. Vil du bruge en bestemt funktion under eksamen, kan du tillade den her. Alt andet er spærret."
+        case .features:
+            return "Her vælger du, hvad Baymow skal kunne. Oplæsning er altid slået til. Tryk på studie og skole, arbejde eller bare læse op for at vælge hurtigt, eller slå hver del til og fra. Det, du slår fra, forsvinder fra listen til venstre, så Baymow bliver enkel."
         }
     }
 }
@@ -269,10 +286,12 @@ struct MainView: View {
     @ObservedObject var exam: ExamModeSettings
     /// Sat af AppShell, hvis den valgte genvej ikke kunne registreres.
     let shortcutRegistrationFailed: Bool
+    /// Siden Funktioner (AP-85). Nil i værktøjer, der ikke viser den.
+    var purposes: PurposeSettings? = nil
 
     var body: some View {
         NavigationSplitView {
-            MainSidebar(model: model, needsAttention: needsAttention)
+            MainSidebar(model: model, pages: sidebarPages, needsAttention: needsAttention)
             .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 240)
         } detail: {
             VStack(alignment: .leading, spacing: 0) {
@@ -296,6 +315,13 @@ struct MainView: View {
         .frame(minWidth: 720, minHeight: 560)
         .onAppear { model.startPolling() }
         .onDisappear { model.stopPolling() }
+    }
+
+    /// Siderne i sidebjælken (AP-85): Stavning og Mail står der kun, når de er slået til – eller mens man står på dem,
+    /// så siden ikke forsvinder under en, der lige har slået funktionen fra.
+    private var sidebarPages: [MainPage] {
+        MainPage.visibleMainPages(spelling: spelling.isEnabled, mail: mail.isEnabled || mail.sparringEnabled,
+                                  current: model.page)
     }
 
     /// Knapperne, der kan vælges: kun funktioner, der er slået til.
@@ -324,6 +350,7 @@ struct MainView: View {
         case .display: return false
         case .buttons: return false
         case .exam: return false
+        case .features: return false
         }
     }
 
@@ -340,6 +367,7 @@ struct MainView: View {
         case .buttons:
             ActionBarSettingsPage(controls: controls, available: availableButtons, openShortcuts: { model.page = .shortcut })
         case .exam: ExamModeSettingsPage(exam: exam)
+        case .features: if let purposes { FeaturesPage(purposes: purposes) }
         }
     }
 
@@ -481,6 +509,9 @@ struct MainView: View {
         Section {} footer: {
             HStack {
                 Spacer()
+                Button { model.page = .features } label: { Label("Vælg funktioner", systemImage: "square.grid.2x2") }
+                    .controlSize(.large)
+                    .help("Åbner siden Funktioner")
                 Button { model.page = .buttons } label: { Label("Skift knapper", systemImage: "hand.tap") }
                     .controlSize(.large)
                     .help("Åbner Indstillinger → Knapper")
@@ -918,10 +949,11 @@ struct MainView: View {
 /// Sidebjælken: siderne med farvede ikoner. Et orange mærke viser, hvor noget mangler.
 struct MainSidebar: View {
     @ObservedObject var model: MainWindowModel
+    var pages: [MainPage] = MainPage.mainPages
     let needsAttention: (MainPage) -> Bool
 
     var body: some View {
-        List(MainPage.mainPages, selection: Binding(get: { model.page.isSetting ? nil : model.page },
+        List(pages, selection: Binding(get: { model.page.isSetting ? nil : model.page },
                                                     set: { if let page = $0 { model.page = page } })) { page in
             HStack(spacing: 10) {
                 IconTile(symbol: page.symbol, color: page.color, size: 26)

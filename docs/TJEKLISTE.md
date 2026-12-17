@@ -2,6 +2,14 @@
 
 Opdateret 17. december 2026.
 
+## Test nu: Siden Funktioner (AP-85)
+- [ ] Åbn Baymow. Lige under Start står **Funktioner**. Tryk "Hør".
+- [ ] Står kontakterne, som du har dem nu (og "Læs op" med et grønt flueben)?
+- [ ] Slå **Ret stavning** fra: siden Stavning forsvinder fra listen til venstre. Slå den til igen: den kommer tilbage.
+- [ ] Gå til siden **Mail**, og slå både mail-svar og sparring fra dér: siden bliver stående, til du går et andet sted hen.
+- [ ] På Start: knappen **Vælg funktioner** fører til siden.
+- [ ] Sæt kontakterne tilbage, som du vil have dem.
+
 ## Test nu: "Hvad skal du bruge Baymow til?" (AP-84)
 Du har allerede været igennem velkomsten, så den skal startes forfra. **Bemærk:** dit valg i trinnet ændrer dine
 funktioner. Lige nu har du slået til: tekst fra skærmen, stavning, mail-svar og sparring (skrivehjælp er fra). Du kan

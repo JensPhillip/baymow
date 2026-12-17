@@ -103,6 +103,27 @@ final class PurposeTests: XCTestCase {
                                               hasChosenPurpose: true, hasChosenControls: false, hasRead: false), .controls)
     }
 
+    // MARK: AP-85 – siden Funktioner og skjulte sider
+
+    func testSpellingAndMailPagesAreHiddenWhenOff() {
+        XCTAssertEqual(MainPage.visibleMainPages(spelling: false, mail: false, current: .start),
+                       [.start, .features, .reading, .display])
+        XCTAssertEqual(MainPage.visibleMainPages(spelling: true, mail: true, current: .start), MainPage.mainPages)
+        XCTAssertEqual(MainPage.visibleMainPages(spelling: true, mail: false, current: .start),
+                       [.start, .features, .reading, .display, .spelling])
+    }
+
+    func testPageStaysWhileYouAreOnIt() {
+        // Slår man mail fra på siden Mail, forsvinder siden ikke under en.
+        XCTAssertTrue(MainPage.visibleMainPages(spelling: false, mail: false, current: .mail).contains(.mail))
+        XCTAssertTrue(MainPage.visibleMainPages(spelling: false, mail: false, current: .spelling).contains(.spelling))
+    }
+
+    func testFeaturesPageIsAMainPage() {
+        XCTAssertFalse(MainPage.features.isSetting)
+        XCTAssertEqual(MainPage.mainPages.prefix(2), [.start, .features])
+    }
+
     func testExplanationIsPlainDanish() {
         XCTAssertEqual(DanishTextNormalizer.normalize(PurposeSettings.explanation), PurposeSettings.explanation)
     }
