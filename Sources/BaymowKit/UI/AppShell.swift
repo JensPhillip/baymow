@@ -104,7 +104,12 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         stopSpeaking: { [weak self] in self?.spellingVoices.forEach { $0.stop() } })
 
     private lazy var onboarding = OnboardingWindowController(
-        model: OnboardingModel(settings: settings, catalog: catalog, sampleEngine: AppleSpeechEngine(), controls: controls))
+        model: OnboardingModel(settings: settings, catalog: catalog, sampleEngine: AppleSpeechEngine(), controls: controls,
+                               purposes: purposes))
+    /// Hvad skal du bruge Baymow til? (AP-84). Har brugeren gennemført velkomsten før, ændres intet.
+    private lazy var purposes = PurposeSettings(spelling: spellingSettings, writing: writingSettings,
+                                                screenText: screenTextSettings, mail: mailSettings,
+                                                alreadySetUp: settings.hasCompletedOnboarding)
 
     private var statusItem: NSStatusItem?
     private var readMenuItem: NSMenuItem?

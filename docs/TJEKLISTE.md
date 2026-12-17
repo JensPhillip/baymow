@@ -2,6 +2,21 @@
 
 Opdateret 17. december 2026.
 
+## Test nu: "Hvad skal du bruge Baymow til?" (AP-84)
+Du har allerede været igennem velkomsten, så den skal startes forfra. **Bemærk:** dit valg i trinnet ændrer dine
+funktioner. Lige nu har du slået til: tekst fra skærmen, stavning, mail-svar og sparring (skrivehjælp er fra). Du kan
+sætte dem tilbage med kontakterne i trinnet, før du trykker "Videre".
+- [ ] Kør kommandoen nedenfor i Terminal (den får Baymow til at vise velkomsten igen), og åbn Baymow.
+
+  ```bash
+  defaults write dk.jpmag.baymow hasCompletedOnboarding -bool false && killall Baymow; open -a Baymow
+  ```
+- [ ] Trin 3 hedder "Hvad skal du bruge Baymow til?". Tryk "Hør" – passer forklaringen?
+- [ ] Tryk på **Studie og skole**: tekst fra skærmen, "Hør det, du skrev" og stavning slås til; mail er fra.
+- [ ] Tryk på **Arbejde**: mail kommer med, tekst fra skærmen går fra. Tryk på **Bare læse op**: alt går fra.
+- [ ] Slå selv en kontakt til eller fra, og tryk **Videre**. Passer vinduet på din skærm, eller bliver det for højt?
+- [ ] Åbn Baymow bagefter: står funktionerne, som du valgte dem?
+
 ## Læs igennem: siderne til hjælpere (AP-83)
 - [ ] Forsiden på GitHub: https://github.com/JensPhillip/baymow – passer beskrivelsen af Baymow?
 - [ ] "Sådan hjælper du": tryk på CONTRIBUTING.md på forsiden. Er listen "Gode første opgaver" de rigtige opgaver?

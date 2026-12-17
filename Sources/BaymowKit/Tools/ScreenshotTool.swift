@@ -207,6 +207,18 @@ public enum ScreenshotTool {
         let welcomeControls = OnboardingModel(settings: settings, catalog: catalog, sampleEngine: engines[0], controls: controlsDemo)
         welcomeControls.showControlsStepForPreview()
         shoot("velkomst-knapper", size: nil, OnboardingView(model: welcomeControls, settings: settings) {})
+        // Velkomsten ved trinnet "Hvad skal du bruge Baymow til?" (AP-84): før valget og med "Studie og skole" valgt.
+        let purposeDemo = PurposeSettings(defaults: defaults, spelling: SpellingSettings(defaults: defaults, ai: demoAI),
+                                          writing: WritingHelpSettings(defaults: defaults),
+                                          screenText: ScreenTextSettings(defaults: defaults),
+                                          mail: MailReplySettings(defaults: defaults), alreadySetUp: false)
+        let welcomePurpose = OnboardingModel(settings: settings, catalog: catalog, sampleEngine: engines[0],
+                                             controls: ActionBarSettings(defaults: defaults), purposes: purposeDemo)
+        welcomePurpose.showPurposeStepForPreview()
+        shoot("velkomst-formaal", size: nil, OnboardingView(model: welcomePurpose, settings: settings) {})
+        purposeDemo.choose(.study)
+        shoot("velkomst-formaal-studie", size: nil, OnboardingView(model: welcomePurpose, settings: settings) {})
+        purposeDemo.choose(.readOnly)
 
         _ = sessions.start(text: demoText, sourceAppName: "Safari")
         shoot("afspiller", size: nil, PlayerView(sessions: sessions, settings: settings) {})

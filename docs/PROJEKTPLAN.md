@@ -459,6 +459,7 @@ intet under Kerne, må pakken ikke ændre kernefiler.
 | AP-81 | Word: oplæsningen stopper ved sideskift (markering over flere sider hentes med kopiering) | 6 | Udfører + bruger | MVP | Færdig (afprøvet af brugeren 11. december 2026) |
 | AP-82 | Åbn Baymow, når Macen starter: kontakt nederst på Start (macOS' egne log ind-emner); slået fra som standard | 6 | Udfører + bruger | MVP | Afventer bruger (afprøvning) |
 | AP-83 | Gør det let at bidrage: ny forside (README), "Sådan hjælper du" (CONTRIBUTING), skemaer til fejl og idéer, skabelon til ændringer | 6 | Udfører + bruger | – | Afventer bruger (gennemlæsning) |
+| AP-84 | "Hvad skal du bruge Baymow til?" i velkomsten: Studie og skole / Arbejde / Bare læse op forvælger funktionerne; kontakter til at rette til; intet ændres uden valg | 6 | Udfører + bruger | AP-41 | Afventer bruger (afprøvning) |
 | AP-52 | Developer ID, notarisering og DMG | 5 | Udfører + bruger | AP-50, B9 | Forberedt: DMG og README; afventer certifikat, app-id og kodearkiv |
 
 ### Fase 0 – Grundlag

@@ -3,18 +3,20 @@ import SwiftUI
 import Combine
 import BaymowCore
 
-/// Førstegangsopsætningen (AP-41): fire trin fra første start til første oplæsning, uden tekniske ord.
-/// Trinnet "controls" (AP-77) spørger: med eller uden knapper på skærmen?
+/// Førstegangsopsætningen (AP-41): fem trin fra første start til første oplæsning, uden tekniske ord.
+/// Trinnet "purpose" (AP-84) spørger: hvad skal du bruge Baymow til? Trinnet "controls" (AP-77) spørger: med eller
+/// uden knapper på skærmen?
 enum OnboardingStep: Int, CaseIterable, Comparable {
-    case permission, voice, controls, tryIt, done
+    case permission, voice, purpose, controls, tryIt, done
 
     static func < (a: OnboardingStep, b: OnboardingStep) -> Bool { a.rawValue < b.rawValue }
 
     /// Det trin, brugeren er nået til. Trin, der allerede er klaret (fx adgang givet tidligere), springes over.
-    static func current(hasPermission: Bool, hasMainVoice: Bool, skippedVoice: Bool, hasChosenControls: Bool = true,
-                        hasRead: Bool) -> OnboardingStep {
+    static func current(hasPermission: Bool, hasMainVoice: Bool, skippedVoice: Bool, hasChosenPurpose: Bool = true,
+                        hasChosenControls: Bool = true, hasRead: Bool) -> OnboardingStep {
         if !hasPermission { return .permission }
         if !hasMainVoice && !skippedVoice { return .voice }
+        if !hasChosenPurpose { return .purpose }
         if !hasChosenControls { return .controls }
         if !hasRead { return .tryIt }
         return .done
@@ -32,8 +34,12 @@ final class OnboardingModel: ObservableObject {
 
     var step: OnboardingStep {
         OnboardingStep.current(hasPermission: hasPermission, hasMainVoice: hasMainVoice, skippedVoice: skippedVoice,
+                               hasChosenPurpose: purposes?.hasChosen ?? true,
                                hasChosenControls: controls?.hasChosen ?? true, hasRead: hasRead)
     }
+
+    /// Hvad skal du bruge Baymow til? (AP-84). Nil i værktøjer uden funktionerne.
+    let purposes: PurposeSettings?
 
     /// Knapper eller ej (AP-77). Nil i værktøjer uden knapbjælke.
     let controls: ActionBarSettings?
@@ -58,9 +64,11 @@ final class OnboardingModel: ObservableObject {
     /// Eksempelteksten i trin 3. Kort, almindelig dansk – ingen tal eller forkortelser.
     static let sampleText = "Velkommen til Baymow. Når du markerer en tekst og trykker på genvejen, bliver teksten læst højt for dig. Det virker i næsten alle programmer på din Mac."
 
-    init(settings: SettingsStore, catalog: VoiceCatalog, sampleEngine: SpeechEngine, controls: ActionBarSettings? = nil) {
+    init(settings: SettingsStore, catalog: VoiceCatalog, sampleEngine: SpeechEngine, controls: ActionBarSettings? = nil,
+         purposes: PurposeSettings? = nil) {
         self.settings = settings
         self.controls = controls
+        self.purposes = purposes
         self.catalog = catalog
         self.sampleEngine = sampleEngine
         hasMainVoice = !VoiceLibrary.needsMainVoiceGuide(installed: catalog.voices)
@@ -68,6 +76,8 @@ final class OnboardingModel: ObservableObject {
             guard self?.isPreview == false else { return }
             self?.hasMainVoice = !VoiceLibrary.needsMainVoiceGuide(installed: voices)
         }.store(in: &cancellables)
+        // Klares trinnet, skal vinduet gå videre til næste trin.
+        purposes?.$hasChosen.dropFirst().sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &cancellables)
     }
 
     /// Kaldes, når vinduet vises: adgangen tjekkes jævnligt, så trin 1 klares af sig selv.
@@ -89,6 +99,12 @@ final class OnboardingModel: ObservableObject {
 
     /// Til skærmbilleder: trin 1 og 2 står som klaret, og intet tjekkes.
     private var isPreview = false
+    func showPurposeStepForPreview() {
+        isPreview = true
+        hasPermission = true
+        hasMainVoice = true
+    }
+
     func showControlsStepForPreview() {
         isPreview = true
         hasPermission = true
@@ -147,8 +163,10 @@ final class OnboardingModel: ObservableObject {
             return "Første trin. Baymow skal have lov til at se den tekst, du markerer. Tryk på knappen Giv lov. Find Baymow på listen, og slå kontakten til."
         case .voice:
             return "Andet trin. Hent den gode danske stemme, Sara forbedret. Den er gratis. Tryk på knappen, og følg de fire trin på skærmen."
+        case .purpose:
+            return "Tredje trin. " + PurposeSettings.explanation
         case .controls:
-            return "Tredje trin. Vil du have knapper på skærmen? Med knapper står der et lille Baymow logo på skærmen. Hold musen over det, og tryk på en knap. Tasterne på tastaturet virker også. Uden knapper bruger du kun tasterne. Du kan altid skifte under Indstillinger."
+            return (purposes == nil ? "Tredje trin." : "Fjerde trin.") + " Vil du have knapper på skærmen? Med knapper står der et lille Baymow logo på skærmen. Hold musen over det, og tryk på en knap. Tasterne på tastaturet virker også. Uden knapper bruger du kun tasterne. Du kan altid skifte under Indstillinger."
         case .tryIt:
             let button = controls?.isEnabled == true ? " Eller hold musen over Baymow logoet, og tryk på Læs op." : ""
             return "Sidste trin. Markér teksten i feltet med musen. Tryk så på \(shortcut.spokenKeys) på samme tid.\(button)"
@@ -177,7 +195,7 @@ struct OnboardingView: View {
                 IconTile(symbol: "speaker.wave.2.fill", color: .blue, size: 52)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Velkommen til Baymow").font(.largeTitle.weight(.semibold))
-                    Text("Fire små trin, så læser Baymow for dig.")
+                    Text(model.purposes == nil ? "Fire små trin, så læser Baymow for dig." : "Fem små trin, så læser Baymow for dig.")
                         .font(.title3).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -221,13 +239,19 @@ struct OnboardingView: View {
                     }
                 }
             }
-            StepCard(number: 3, symbol: "hand.tap.fill", title: "Knapper på skærmen?",
+            if let purposes = model.purposes {
+                StepCard(number: 3, symbol: "square.grid.2x2.fill", title: "Hvad skal du bruge Baymow til?",
+                         state: state(for: .purpose)) {
+                    PurposeStepView(purposes: purposes)
+                }
+            }
+            StepCard(number: stepNumber(3), symbol: "hand.tap.fill", title: "Knapper på skærmen?",
                      state: state(for: .controls)) {
                 ControlPreferenceCards(choice: model.controlChoice) { model.choose($0) }
                 Label("Du kan altid skifte under Indstillinger → Knapper.", systemImage: "gearshape")
                     .font(.callout).foregroundStyle(.secondary)
             }
-            StepCard(number: 4, symbol: "hand.point.up.left.fill", title: "Prøv det",
+            StepCard(number: stepNumber(4), symbol: "hand.point.up.left.fill", title: "Prøv det",
                      state: state(for: .tryIt)) {
                 HStack(spacing: 12) {
                     Label("Markér teksten", systemImage: "character.cursor.ibeam")
@@ -267,6 +291,9 @@ struct OnboardingView: View {
         .onAppear { model.startWatching() }
         .onDisappear { model.stopWatching() }
     }
+
+    /// Trinnene efter "Hvad skal du bruge Baymow til?" rykker ét nummer, når det trin er med.
+    private func stepNumber(_ number: Int) -> Int { model.purposes == nil ? number : number + 1 }
 
     private func state(for step: OnboardingStep) -> StepCard<EmptyView>.State {
         if step == .voice && model.skippedVoice && !model.hasMainVoice { return .skipped }
