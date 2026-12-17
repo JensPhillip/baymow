@@ -1,28 +1,53 @@
 # Baymow
 
-Baymow læser markeret tekst højt – i næsten alle programmer på din Mac. Den er lavet til mennesker med
-ordblindhed og andre, der har lettere ved at lytte end at læse.
+Baymow læser tekst højt på din Mac. Den er lavet til mennesker med ordblindhed og til alle, der har lettere ved at
+lytte end at læse.
 
-Markér en tekst, tryk **⌃⌥S** (Control, Option og S), og teksten bliver læst op. Oplæsningen fortsætter,
-selv om du skifter program, og en lille afspiller lader dig sætte på pause, skifte hastighed og starte forfra.
+**Markér → tryk ⌃⌥S → lyt.** Det virker i næsten alle programmer: Safari, Chrome, Mail, Word, Noter, PDF'er og
+mange flere. En lille afspiller lader dig sætte på pause, skifte hastighed og starte forfra.
+
+> Baymow er under udvikling og kan endnu ikke hentes som en færdig app. Du kan bygge den selv (se nedenfor) eller
+> [hjælpe med at gøre den bedre](CONTRIBUTING.md).
+
+## Det, Baymow kan
+
+Oplæsningen er altid slået til. Resten vælger du selv – alt er slået fra, indtil du slår det til.
+
+| Funktion | Sådan | Bruger internet? |
+|---|---|---|
+| 🔊 **Læs op** – markeret tekst, dansk og engelsk | ⌃⌥S | Nej |
+| 👁️ **Følg med** – vindue med stor skrift, eller et gult felt i teksten | Visning | Nej |
+| 📷 **Tekst fra skærmen** – træk en firkant om tekst i billeder og PDF'er | ⌃⌥T | Nej |
+| ✏️ **Skrivehjælp** – hør den sætning, du lige har skrevet | ⌃⌥L | Nej |
+| 🔤 **Stavehjælp** – ret din egen tekst | ⌃⌥R | Kun hvis du vælger det |
+| ✉️ **Mail-svar og sparring** – forslag til svar i Apple Mail | ⌃⌥M, ⌃⌥K | Ja, med din egen nøgle |
+| 🎓 **Eksamenstilstand** – spærrer al AI og alt internet | Indstillinger | – |
+| 🖱️ **Knapper på skærmen** – brug Baymow med musen i stedet for tasterne | Indstillinger | Nej |
+| ⏻ **Åbn, når Macen starter** | Start | Nej |
+
+Alle tasterne kan skiftes.
 
 ## Det, Baymow lover
 
-- **Rigtig oplæsning før flot stemme.** Tal, datoer, beløb, forkortelser og webadresser skrives om, så de
-  læses, som man siger dem ("kl. 14.30" → "klokken fjorten tredive").
-- **Alt sker på din Mac.** Den markerede tekst sendes ingen steder hen og gemmes ikke – heller ikke i logfiler.
-  Baymow bruger kun internettet, når du selv trykker "Hent" for at hente en stemme.
-- **Dansk og engelsk.** Sproget genkendes af sig selv. Den anbefalede danske stemme er Apples Sara (forbedret).
+- **Rigtig oplæsning før flot stemme.** Tal, datoer, beløb, forkortelser og webadresser bliver læst, som man siger
+  dem ("kl. 14.30" → "klokken fjorten tredive"). Oplæsningen kontrolleres med 36 faste testsætninger.
+- **Din tekst bliver på din Mac.** Den tekst, du får læst op, sendes ingen steder hen og gemmes ikke – heller ikke i
+  logfiler.
+- **Intet internet uden dit valg.** Baymow bruger kun internettet, når du selv trykker "Hent" på en stemme, eller når
+  du selv har slået hjælp via internet til (stavning eller mail) med din egen nøgle til ChatGPT eller Claude. Så står
+  det tydeligt, hvad der sendes.
+- **Eksamen er eksamen.** Med eksamenstilstand slået til bruger Baymow hverken AI eller internet.
 
 ## Krav
 
 - macOS 14 eller nyere på en Mac med Apple Silicon (M1 eller nyere).
-- Tilladelse under Systemindstillinger → Anonymitet & sikkerhed → Tilgængelighed, så Baymow kan se det, du
-  markerer. Baymow guider dig, første gang du starter den.
+- Lov under Systemindstillinger → Anonymitet & sikkerhed → Tilgængelighed, så Baymow kan se det, du markerer.
+  Baymow viser dig vejen, første gang du starter den.
+- Den bedste danske stemme er Apples **Sara (forbedret)**. Den er gratis, og Baymow hjælper dig med at hente den.
 
 ## Byg selv
 
-Kræver Xcode.
+Kræver Xcode. Kør disse tre kommandoer i Terminal fra projektets mappe:
 
 ```bash
 ./Scripts/fetch-vendor.sh
@@ -37,15 +62,27 @@ Kræver Xcode.
 ```
 
 `fetch-vendor.sh` henter de færdigbyggede biblioteker (ca. 90 MB) og kontrollerer deres fingeraftryk.
-`check.sh` bygger, kører alle tests og kontrollerer privatlivs- og netværksreglerne. `build-app.sh --install`
-lægger appen i Programmer. En installationsfil laves med `./Scripts/make-dmg.sh`.
+`check.sh` bygger, kører alle tests og kontrollerer reglerne for privatliv og internet – den skal slutte med
+"ALT GRØNT". `build-app.sh --install` lægger appen i Programmer.
 
-## Til udviklere og AI-assistenter
+## Vil du hjælpe?
 
-Projektplanen, reglerne og status står i `docs/`. Start med `CLAUDE.md` og `docs/PROJEKTPLAN.md` afsnit 1–4.
-Kernen (`Sources/BaymowCore`) er MVP'en og ændres kun med vilje – se `docs/KERNEAENDRINGER.md`.
+Du behøver ikke kunne programmere. Afprøvning, idéer og fejlmeldinger er lige så vigtige som kode.
+Læs [Sådan hjælper du](CONTRIBUTING.md).
+
+- [Meld en fejl](https://github.com/JensPhillip/baymow/issues/new?template=fejl.yml)
+- [Foreslå en idé](https://github.com/JensPhillip/baymow/issues/new?template=ide.yml)
+
+## In English
+
+Baymow is a free, open-source macOS app that reads selected text aloud, made for people with dyslexia. It focuses
+on Danish (with English support): correct pronunciation of numbers, dates and abbreviations comes before a pretty
+voice, and the text you read never leaves your Mac. Extra features (spelling help, writing help, OCR, mail replies)
+are opt-in. The app, the code comments and the project documents are in Danish, but contributions in English are
+welcome – see [CONTRIBUTING.md](CONTRIBUTING.md#in-english).
 
 ## Licens
 
-Baymow er fri software under **GNU General Public License version 3 eller senere** (`LICENSE`).
-Baymow bygger på andre frie projekter; de og deres licenser står i `docs/LICENSER.md` og under "Om Baymow" i appen.
+Baymow er fri software under **GNU General Public License version 3 eller senere** ([LICENSE](LICENSE)).
+Baymow bygger på andre frie projekter; de og deres licenser står i [docs/LICENSER.md](docs/LICENSER.md) og under
+"Om Baymow" i appen.

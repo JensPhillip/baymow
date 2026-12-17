@@ -1,10 +1,14 @@
 # Status
 
 Opdateres af den, der sidst har arbejdet på projektet. Kort og faktuelt.
-Sidst opdateret: 2026-12-14 af udfører (Claude Fable 5.2).
+Sidst opdateret: 2026-12-17 af udfører (Claude Opus 5.5).
 
 ## Lige nu
 
+- **AP-83 Gør det let at bidrage (brugerens ønske 17. december):** ny forside på GitHub (alle funktioner, hvad der
+  bruger internet, kort engelsk afsnit), "Sådan hjælper du" (`CONTRIBUTING.md`, med og uden kode, gode første opgaver)
+  og skemaer på GitHub til fejl (også "et ord læses forkert") og idéer. Apple-medlemskabet venter (på sigt); derefter
+  evt. hjemmeside, Windows senere. Afventer brugerens gennemlæsning.
 - **AP-82 Åbn ved opstart (brugerens ønske 14. december):** kontakten "Åbn, når Macen starter" nederst på Start. Slået
   fra som standard. Bruger macOS' egne log ind-emner, så valget også kan ses og ændres i Systemindstillinger. Ved
   opstart lægger Baymow sig i menulinjen uden vindue. Bygget og testet (217 tests) – afventer brugerens afprøvning.

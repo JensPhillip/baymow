@@ -1,6 +1,11 @@
 # Tjekliste: det, du skal teste eller beslutte
 
-Opdateret 14. december 2026.
+Opdateret 17. december 2026.
+
+## Læs igennem: siderne til hjælpere (AP-83)
+- [ ] Forsiden på GitHub: https://github.com/JensPhillip/baymow – passer beskrivelsen af Baymow?
+- [ ] "Sådan hjælper du": tryk på CONTRIBUTING.md på forsiden. Er listen "Gode første opgaver" de rigtige opgaver?
+- [ ] Skemaerne: tryk på Issues → New issue. Prøv "Meld en fejl" og "Foreslå en idé" (du behøver ikke sende dem).
 
 ## Test nu: Åbn, når Macen starter (AP-82)
 - [ ] Åbn Baymow → **Start**. Nederst står "Åbn, når Macen starter". Den er slået fra.

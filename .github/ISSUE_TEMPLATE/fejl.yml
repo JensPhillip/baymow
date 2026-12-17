@@ -1,0 +1,68 @@
+name: 🐞 Meld en fejl
+description: Noget virker ikke, eller et ord bliver læst forkert.
+labels: ["fejl"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tak, fordi du melder en fejl. Stavefejl er helt i orden – skriv, som du plejer.
+
+        **Skriv aldrig den tekst, du fik læst op, hvis den er privat.** Skriv i stedet et lignende eksempel.
+  - type: dropdown
+    id: slags
+    attributes:
+      label: Hvad slags fejl?
+      options:
+        - Et ord eller tal læses forkert
+        - Baymow læser ikke det, jeg har markeret
+        - Afspilleren, vinduet eller knapperne opfører sig forkert
+        - Stavehjælp eller skrivehjælp
+        - Mail-svar eller sparring
+        - Tekst fra skærmen
+        - Andet
+    validations:
+      required: true
+  - type: input
+    id: program
+    attributes:
+      label: I hvilket program?
+      placeholder: "Fx Word, Safari, Chrome, Mail, en PDF i Preview"
+  - type: textarea
+    id: hvad
+    attributes:
+      label: Hvad gjorde du, og hvad skete der?
+      placeholder: |
+        Fx: Jeg markerede et afsnit i Word og trykkede ⌃⌥S. Baymow stoppede efter første side.
+    validations:
+      required: true
+  - type: textarea
+    id: forventet
+    attributes:
+      label: Hvad havde du ventet?
+      placeholder: "Fx: At den læste hele afsnittet."
+  - type: textarea
+    id: udtale
+    attributes:
+      label: Kun hvis et ord læses forkert
+      description: Hvad stod der, hvad sagde stemmen, og hvordan skulle det lyde?
+      placeholder: |
+        Der stod: kl. 7.05
+        Stemmen sagde: "kl punktum syv punktum nul fem"
+        Det skulle lyde: "klokken syv nul fem"
+  - type: input
+    id: stemme
+    attributes:
+      label: Hvilken stemme?
+      description: Står under Oplæsning eller Stemmer i Baymow. Spring over, hvis du ikke ved det.
+      placeholder: "Fx Sara (forbedret)"
+  - type: input
+    id: mac
+    attributes:
+      label: Din Mac
+      description: Under Apple-menuen (øverst til venstre) → Om denne Mac. Spring over, hvis du ikke ved det.
+      placeholder: "Fx MacBook Air M2, macOS 15"
+  - type: markdown
+    attributes:
+      value: |
+        **Logfil (valgfri):** Du må gerne trække Baymows logfil ind i feltet ovenfor. Den indeholder ikke din tekst.
+        Find den i Finder: tryk ⇧⌘G, og skriv `~/Library/Logs/Baymow/`.

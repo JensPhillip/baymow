@@ -458,6 +458,7 @@ intet under Kerne, må pakken ikke ændre kernefiler.
 | AP-80 | Eksamenstilstand: spærrer al AI og alt internet (også fremtidige funktioner), undtagelser pr. funktion | 6 | Udfører + bruger | MVP | Færdig (afprøvet af brugeren 11. december 2026) |
 | AP-81 | Word: oplæsningen stopper ved sideskift (markering over flere sider hentes med kopiering) | 6 | Udfører + bruger | MVP | Færdig (afprøvet af brugeren 11. december 2026) |
 | AP-82 | Åbn Baymow, når Macen starter: kontakt nederst på Start (macOS' egne log ind-emner); slået fra som standard | 6 | Udfører + bruger | MVP | Afventer bruger (afprøvning) |
+| AP-83 | Gør det let at bidrage: ny forside (README), "Sådan hjælper du" (CONTRIBUTING), skemaer til fejl og idéer, skabelon til ændringer | 6 | Udfører + bruger | – | Afventer bruger (gennemlæsning) |
 | AP-52 | Developer ID, notarisering og DMG | 5 | Udfører + bruger | AP-50, B9 | Forberedt: DMG og README; afventer certifikat, app-id og kodearkiv |
 
 ### Fase 0 – Grundlag

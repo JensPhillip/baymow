@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 Sådan hjælper du
+    url: https://github.com/JensPhillip/baymow/blob/main/CONTRIBUTING.md
+    about: Læs, hvordan du kan hjælpe – med eller uden at programmere.

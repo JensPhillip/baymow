@@ -1,0 +1,40 @@
+name: 💡 Foreslå en idé
+description: Noget, du gerne vil kunne med Baymow.
+labels: ["idé"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tak for din idé. Fortæl gerne, hvad du vil kunne, og hvorfor. Du behøver ikke vide, hvordan det skal bygges.
+        Stavefejl er helt i orden.
+  - type: textarea
+    id: hvad
+    attributes:
+      label: Hvad vil du gerne kunne?
+      placeholder: "Fx: Få læst en hel PDF op uden at markere det hele først."
+    validations:
+      required: true
+  - type: textarea
+    id: hvorfor
+    attributes:
+      label: Hvorfor? Hvornår ville du bruge det?
+      placeholder: "Fx: Når jeg skal læse lange tekster til mit studie."
+  - type: dropdown
+    id: hvem
+    attributes:
+      label: Hvem er du? (valgfri)
+      description: Det hjælper os med at forstå, hvem idéen er til.
+      options:
+        - Studerende eller elev
+        - Jeg bruger Baymow på arbejdet
+        - Jeg bruger Baymow privat
+        - Lærer, vejleder eller pårørende
+        - Udvikler
+        - Andet
+  - type: checkboxes
+    id: hjaelpe
+    attributes:
+      label: Vil du være med?
+      options:
+        - label: Jeg vil gerne prøve idéen af, når den er klar
+        - label: Jeg vil gerne selv bygge den (vi aftaler det her, før du går i gang)
