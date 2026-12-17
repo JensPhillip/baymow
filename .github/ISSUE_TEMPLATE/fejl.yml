@@ -1,6 +1,6 @@
 name: 🐞 Meld en fejl
 description: Noget virker ikke, eller et ord bliver læst forkert.
-labels: ["fejl"]
+labels: ["bug"]
 body:
   - type: markdown
     attributes:

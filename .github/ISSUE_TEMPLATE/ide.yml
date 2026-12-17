@@ -1,6 +1,6 @@
 name: 💡 Foreslå en idé
 description: Noget, du gerne vil kunne med Baymow.
-labels: ["idé"]
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
