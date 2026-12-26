@@ -355,6 +355,39 @@ Vurdering:
   afspiller som Piper. Afspilningsdelen i `PiperSpeechEngine` skal dog først trækkes ud til en
   fælles komponent.
 
+#### Kontrolleret 26. december 2026 på udbydernes egne sider
+
+Tallene her gælder frem for tabellen ovenfor. Regnet med 900 tegn i minuttet. 30 min. om dagen i 22 dage er 594.000 tegn.
+
+| Tjeneste | Dansk | Pr. 1 mio. tegn | Pr. times lytning | 30 min. om dagen, pr. måned |
+|---|---|---|---|---|
+| ElevenLabs Flash v2.5 / v4 Turbo | Ja | 40 USD | 2,16 USD | 24 USD |
+| ElevenLabs v4 / v3 / Multilingual v2 | Ja | 80 USD | 4,32 USD | 48 USD |
+| Google Chirp 3 HD | Ja (da-DK) | 30 USD, 1 mio. gratis pr. måned | 1,62 USD | 0 USD inden for det gratis |
+| Azure neural (Christel, Jeppe) | Ja | 15 USD, 0,5 mio. gratis pr. måned (HD: 22 USD) | 0,81 USD | ca. 1,40 USD efter det gratis |
+
+- **ElevenLabs med egen nøgle:** gratisplanen giver 10.000 point, ca. 22 min. med de hurtige stemmer eller 11 min. med de bedste. Den må kun
+  bruges privat og kræver, at ElevenLabs nævnes. Starter (6 USD) giver ca. 67 min., Creator (22 USD) ca. 4,5 time. Man skal være 18 år.
+- **ElevenLabs videresolgt af Baymow:** forbudt på Free, Starter, Creator og Pro (OEM-vilkår 2B). Kræver mindst Scale: 299 USD om måneden.
+  Vilkårene nævner ikke apps, hvor hver bruger indsætter sin egen nøgle. Det er ikke afklaret.
+- **Tekst til træning:** ElevenLabs må som udgangspunkt bruge indsendt tekst til at forbedre deres tjeneste. Det kan slås fra under "Data use".
+  Nul-opbevaring findes kun på Enterprise.
+- **OpenAI:** gpt-4o-mini-tts, tts-1 og tts-1-hd lukker 6. januar 2027. Afløseren er en samtalemodel, som ifølge OpenAI ikke altid siger teksten
+  ord for ord. Den nøgle, folk har til stavehjælp, kan derfor ikke genbruges til oplæsning.
+- **Google og Microsoft gemmer ikke teksten** ifølge deres egne sider (Google: logger ingen tekst eller lyd; Microsoft: gemmer ikke tekst ved
+  almindelig oplæsning). Begge kræver et betalingskort for at oprette en konto, også til det gratis.
+- **Kan høres uden konto:** Google har 35 danske lydprøver (30 af dem Chirp 3 HD) på siden
+  [Supported voices](https://docs.cloud.google.com/text-to-speech/docs/list-voices-and-types). Microsoft har Christel, Jeppe, Grant og Harper i
+  [Voice Gallery](https://speech.microsoft.com/portal/voicegallery), når sproget sættes til Danish (Denmark).
+- **Ikke afklaret:** om Google kan bruges med en almindelig nøgle (siden om adgang nævner det ikke), og hvordan stemmerne læser dansk.
+
+Kilder: [ElevenLabs API-priser](https://elevenlabs.io/pricing/api), [planer](https://elevenlabs.io/pricing), [vilkår (EU)](https://elevenlabs.io/terms-of-use-eu),
+[OEM-vilkår](https://elevenlabs.io/oem-terms), [Google-priser](https://cloud.google.com/text-to-speech/pricing),
+[Google Chirp 3 HD](https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd), [Azures prisliste](https://prices.azure.com/api/retail/prices),
+[OpenAI, lukkede modeller](https://developers.openai.com/api/docs/deprecations).
+
+#### Ældre kilder (efterår 2026)
+
 Kilder: [ElevenLabs-priser (modelslab)](https://modelslab.com/elevenlabs-api-pricing),
 [ElevenLabs-priser (oakgen)](https://oakgen.ai/blog/elevenlabs-pricing-limits-cost),
 [ElevenLabs sprog](https://elevenlabs.io/docs/help-center/other/what-languages-do-you-support),

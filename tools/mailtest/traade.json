@@ -90,7 +90,7 @@
   "navn": "opfølgning på egen mail",
   "stikord": "rykker venligt for svar",
   "signatur": "\n\nVenlig hilsen\nJens\n",
-  "traad": "Den 18. nov. 2026 kl. 09.00 skrev Jens Phillip Magnussen <jens@eksempel.dk>:\n\nHej Mette\n\nHar du haft mulighed for at kigge på tilbuddet, jeg sendte i sidste uge?\n\nVenlig hilsen\nJens",
+  "traad": "Den 18. nov. 2026 kl. 09.00 skrev Jens Peter Eksempel <jens@eksempel.dk>:\n\nHej Mette\n\nHar du haft mulighed for at kigge på tilbuddet, jeg sendte i sidste uge?\n\nVenlig hilsen\nJens",
   "maa_ikke_indeholde": [
    "Hej Jens",
    "Kære Jens"
@@ -114,7 +114,7 @@
  {
   "navn": "engelsk – passer tidspunktet? (brugerens afprøvning 24. nov.)",
   "stikord": "",
-  "signatur": "\n\nMed venlig hilsen.\nJens Phillip Magnussen\nEksempel ApS\n",
+  "signatur": "\n\nMed venlig hilsen.\nJens Peter Eksempel\nEksempel ApS\n",
   "traad": "Den 23. nov. 2026 kl. 11.07 skrev Anna Berg <anna@example.com>:\n\nHi Jens,\n\nI do hope the review will be completed by Friday, and we will be able to present the results.\n\nWill 13:00 work for you and Peter?\n\nThanks,\nAnna",
   "maa_ikke_indeholde": [
    "Med venlig hilsen"

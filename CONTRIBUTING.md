@@ -13,7 +13,7 @@ Der er to måder at hjælpe på. Du behøver ikke kunne programmere.
 ## 1. Uden at programmere
 
 ### Prøv Baymow, og fortæl, hvad du oplever
-Det er det vigtigste af alt. Er noget svært at finde? Læses noget forkert? Mangler du noget? Skriv det.
+Det er det vigtigste af alt. Du kan [hente en prøveudgave](docs/HENT.md) uden at programmere. Er noget svært at finde? Læses noget forkert? Mangler du noget? Skriv det.
 
 ### Meld en fejl
 Brug skemaet [Meld en fejl](https://github.com/JensPhillip/baymow/issues/new?template=fejl.yml). Skriv:
@@ -121,15 +121,17 @@ Bruger du en AI-assistent til at kode, så lad den læse [CLAUDE.md](CLAUDE.md) 
 
 ### Gode første opgaver
 
-| Opgave | Størrelse | Rører kernen? |
-|---|---|---|
-| Velkomsten spørger, om Baymow skal åbne, når Macen starter (kontakten findes i `Features/LaunchAtLogin/`) | Lille | Nej |
-| Mail-svar genkender også opfølgning på e-mailadresse, ikke kun navn (`Features/MailReply/`) | Lille | Nej |
-| Afprøv Baymow i Slack, Pages og Numbers, og skriv resultatet | Lille | Nej |
-| Læs en hel fil (PDF, Word, EPUB) ved at trække den hen på afspilleren – idé I5 i planen | Stor | Nej |
-| Egne udtaleord: ret selv et ord, der læses forkert, og Baymow husker det – idé I10 i planen | Mellem | Ja, lidt |
+Opgaverne ligger på GitHub. Hver af dem viser, hvad der sker i dag, hvad der skal ske, og hvor du begynder.
 
-Skriv i et idé-skema, at du tager en opgave, så to ikke laver det samme.
+- [Små opgaver med kode](https://github.com/JensPhillip/baymow/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): lær Baymow
+  at læse "10 min.", "s. 14", "5. jan." og "2 dl" rigtigt, eller gør velkomsten bedre.
+- [Opgaver uden kode](https://github.com/JensPhillip/baymow/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22): find ord, der læses
+  forkert, prøv Baymow i et nyt program, eller tegn et logo.
+
+Skriv en kommentar på opgaven, hvis du tager den, så to ikke laver det samme.
+
+Vil du bygge noget større? "Læs en hel fil" (idé I5) og "egne udtaleord" (idé I10) står i
+[planen](docs/PROJEKTPLAN.md). Skriv en idé først, så vi kan aftale det.
 
 ---
 

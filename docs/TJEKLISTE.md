@@ -57,13 +57,22 @@ defaults write dk.jpmag.baymow hasCompletedOnboarding -bool false && killall Bay
 
   > Det koster 236 kr. Hun kom senere. Husk pas, penge osv. Vi ses i morgen.
 
-## Test nu: Hør nye stemmer (AP-88)
-- [ ] Åbn siden i Chrome, så du hører den gode Sara:
+## Test nu: Klar til bidragydere (AP-94)
+- [x] Se det hele på én side, før noget bliver offentligt (ja den 27. december):
+
+  ```bash
+  open ~/baymow/build/deling/se-det-hele.html
+  ```
+- [ ] Log ind som test på din Mac, eller lån en anden, og følg `docs/HENT.md` med filen `build/deling/Baymow-0.1.0.dmg`. Passer trinnene?
+
+## Afgjort: Hør nye stemmer (AP-88)
+Ingen af de 11 er bedre end Sara (26. december). Næste: lyt til Googles og Microsofts danske stemmer på deres egne sider.
+- [x] Åbn siden i Chrome, så du hører den gode Sara:
 
   ```bash
   open -a "Google Chrome" ~/baymow/tools/lytteprove/nye-stemmer.html
   ```
-- [ ] Er en af de 11 klart bedre end Sara? Skriv nummeret. Er ingen bedre, stopper vi der.
+- [x] Er en af de 11 klart bedre end Sara? Nej.
 
 ## Test nu: Hjemmesiden (AP-86)
 Hjemmesiden er ikke slået til på nettet. Det sker først, når du siger ja. Sæt lyden til.

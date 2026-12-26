@@ -37,7 +37,7 @@ public enum MailTest {
             let whole = item.stikord + item.signatur + "\n" + item.traad
             let parts = MailThread.split(whole: whole, notes: item.stikord)
             let started = Date()
-            let name = "Jens Phillip Magnussen"
+            let name = "Jens Peter Eksempel"
             let followUp = MailThread.latestIsFromUser(thread: parts.thread, name: name)
             let answer = SpellTest.runBlocking {
                 (try? await model.send(instructions: MailReplyPrompt.instructions(tone: MailReplySettings.standardTone,
@@ -109,7 +109,7 @@ public enum SparringTest {
             print("Brug --cloud openai|claude og sæt BAYMOW_TEST_KEY"); return 1
         }
         let model = CloudSpellingCorrector(provider: provider, key: key)
-        let name = "Jens Phillip Magnussen"
+        let name = "Jens Peter Eksempel"
         let unknown = "Hvad er afsenderens telefonnummer?"
         var rows: [[String: Any]] = []
         var asked = 0, passed = 0

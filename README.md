@@ -1,18 +1,23 @@
 # Baymow
 
 Baymow læser tekst højt på din Mac. Den er lavet til mennesker med ordblindhed og til alle, der har lettere ved at
-lytte end at læse.
+lytte end at læse. Den er gratis, og alle må se og ændre koden.
+
+![Kort film uden lyd: En tekst bliver markeret, man trykker på tasterne kontrol, alternativ og S, og Baymow læser teksten op. Det ord, der læses, bliver gult.](docs/billeder/baymow.gif)
 
 **Markér → tryk ⌃⌥S → lyt.** Det virker i næsten alle programmer: Safari, Chrome, Mail, Word, Noter, PDF'er og
 mange flere. En lille afspiller lader dig sætte på pause, skifte hastighed og starte forfra.
 
-> Baymow er under udvikling og kan endnu ikke hentes som en færdig app. Du kan bygge den selv (se nedenfor) eller
-> [hjælpe med at gøre den bedre](CONTRIBUTING.md).
+> Baymow er under udvikling. Du kan [hente en prøveudgave](docs/HENT.md) eller bygge den selv.
+> **Vi mangler folk, der vil finde ord, den læser forkert.** Du behøver ikke kunne programmere:
+> [Sådan hjælper du](CONTRIBUTING.md).
 
 ## Det, Baymow kan
 
 Du får kun det, du har brug for. Første gang spørger Baymow: "Hvad skal du bruge Baymow til?" – Skole, Studie, Arbejde
 eller Bare læse op. Du kan vælge flere og skifte når som helst. Det, der ikke passer, ser du ikke.
+
+<img src="docs/billeder/velkomst.png" width="520" alt="Baymows velkomst med spørgsmålet Hvad skal du bruge Baymow til? og fire valg: Skole, Studie, Arbejde og Bare læse op.">
 
 Oplæsningen er altid slået til. Resten kan slås til og fra.
 
@@ -81,7 +86,7 @@ Læs [Sådan hjælper du](CONTRIBUTING.md).
 Baymow is a free, open-source macOS app that reads selected text aloud, made for people with dyslexia. It focuses
 on Danish (with English support): correct pronunciation of numbers, dates and abbreviations comes before a pretty
 voice, and the text you read never leaves your Mac. Extra features (spelling help, writing help, OCR, mail replies)
-are opt-in. The app, the code comments and the project documents are in Danish, but contributions in English are
+are opt-in. A test build is available ([how to open it, in Danish](docs/HENT.md); not notarized by Apple). The app, the code comments and the project documents are in Danish, but contributions in English are
 welcome – see [CONTRIBUTING.md](CONTRIBUTING.md#in-english).
 
 ## Licens

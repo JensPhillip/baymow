@@ -386,6 +386,7 @@ Spørg ikke om navne, småstrukturer og andre valg, der er nemme at lave om.
 | B7 | Baymows danske hovedstemme er **Apple Sara (Enhanced)** (`com.apple.voice.enhanced.da-DK.Sara`) | Truffet af brugeren 17. november 2026 efter lytning (AP-19). Engelsk: Apples bedste installerede stemme |
 | B8 | Baymow er **open source under GPL-3.0-or-later**, med mulighed for at tjene penge senere; koden skal kunne gennemskues udefra | Truffet af brugeren 17.–18. november 2026. Licens bekræftet 18. november. Se `docs/LICENSER.md` |
 | B9 | Appen hedder **Baymow**. App-id: **`dk.jpmag.baymow`** (underdomænet baymow.jpmag.dk, som brugeren ejer) – til afprøvning, mens produktet modnes; kan skiftes til et eget domæne senere | Navn truffet 16. november; app-id truffet af brugeren 21. november 2026. Indstillinger flyttes automatisk fra `dk.baymow.app` |
+| B10 | Baymow er **først og fremmest gratis og åbent**, og andre skal kunne bidrage. At tjene mange penge er ikke et mål | Truffet af brugeren 26. december 2026. Brugeren overvejer bedre stemmer fra en udbyder, betalt af den enkelte (egen nøgle eller et lille beløb). De skal være et alternativ for dem, der ønsker det, og ikke erstatte Sara. Efter lytning 26. december er brugerens rækkefølge ElevenLabs, Google, Microsoft. Bygges ikke nu, se I18; se TEKNISK-VURDERING, "Kontrolleret 26. december 2026" |
 
 ---
 
@@ -468,11 +469,12 @@ intet under Kerne, må pakken ikke ændre kernefiler.
 | AP-85 | Siden Funktioner (vælg efter formål eller slå hver del til/fra); Stavning og Mail skjules i sidebjælken, når de er slået fra | 6 | Udfører + bruger | AP-84 | Afløst af AP-87 (afprøves dér) |
 | AP-86 | Hjemmeside i `site/`: hvid side, der læser sig selv højt, 3D-plade, syv funktioner man kan prøve, og et afsnit hvor man hører stemmerne; ingen biblioteker, cookies eller kald til andre værter | 6 | Udfører + bruger | AP-83 | Afventer bruger (gennemsyn og ja til udgivelse) |
 | AP-87 | Kun det, du skal bruge: fire valg (Skole, Studie, Arbejde, Bare læse op), man kan vælge flere; resten skjules i hele appen; samme valg på hjemmesiden; eksamen vises i menulinjen | 6 | Udfører + bruger | AP-85, AP-86 | Afventer bruger (afprøvning) |
-| AP-88 | Bedre stemmer: brugeren lytter til 11 nye danske stemmer på `tools/lytteprove/nye-stemmer.html`; kun en, der er klart bedre end Sara, går videre til stemmeporten | 6 | Bruger, så udfører | – | Afventer bruger (lytning) |
+| AP-88 | Bedre stemmer: brugeren lytter til 11 nye danske stemmer på `tools/lytteprove/nye-stemmer.html`; kun en, der er klart bedre end Sara, går videre til stemmeporten | 6 | Bruger, så udfører | – | Færdig (brugeren lyttede 26. december 2026: ingen er bedre end Sara; ingen hentes) |
 | AP-89 | Klar til de første testere: vej til kontakt uden GitHub, licenstekster i appen, én side til skole og arbejdsplads, kort testplan med samtykke; 3–5 voksne prøver på brugerens egen Mac | 6 | Udfører + bruger | AP-87 | Afventer bruger (siderne i `docs/testere/` og licensteksterne er klar; gennemlæsning, valg af kontakt og selve testene mangler) |
 | AP-90 | Er Baymow bedre end Macens egen oplæsning? Samme stemme med og uden Baymows tekstforberedelse | 6 | Udfører | – | Færdig (målt 26. december 2026): ens på almindelig tekst, omkring halvt så mange fejl på svær tekst, og en talfejl, som er rettet i AP-92 |
 | AP-92 | Tydelige tal: Sara og Magnus får tal fra 21 til 99 som cifre i stedet for ét langt ord; ordenstal på samme måde. Uden om kernen; Piper uberørt | 6 | Udfører + bruger | AP-90 | Færdig (godkendt af brugeren 26. december 2026) |
 | AP-93 | Pausen bliver, når en sætning slutter med "kr.", "osv." og lignende. Kerneændring med brugerens ja | 6 | Udfører + bruger | AP-92 | Færdig (godkendt af brugeren 26. december 2026) |
+| AP-94 | Klar til bidragydere: film og billede på forsiden, prøveudgave uden ejerens navn og mail, 8 små opgaver, vejledning til at hente. Udgives først efter brugerens ja | 6 | Udfører + bruger | AP-89 | Afventer bruger (brugeren sagde ja til at udgive 27. december 2026; vejledningen mangler at blive prøvet på en anden Mac) |
 | AP-91 | Flere end Mac: prøv Chromebooks og Edges egen oplæsning, før der vælges mellem en side med tekst, en udvidelse til browseren og en Windows-app | 6 | Bruger, så udfører | AP-89 | Ikke startet |
 | AP-52 | Developer ID, notarisering og DMG | 5 | Udfører + bruger | AP-50, B9 | Forberedt: DMG og README; afventer certifikat, app-id og kodearkiv |
 
@@ -792,7 +794,7 @@ Forbuddet gælder programmer, der *tilbyder* AI. En skole kan derfor sige nej ti
 Skriv aldrig, at Baymow er godkendt til prøver. Siger skolerne nej, er næste skridt en udgave helt uden AI.
 
 **Stemmer (AP-88).** Apple har ingen bedre dansk stemme end Sara (Enhanced) på macOS 26, og apps må ikke bruge Siris.
-1. Nu: brugeren lytter. Supertonic 3 (stemme 1–10; Baymows bibliotek kan allerede køre den; 129 MB; udviklingen er stoppet;
+1. Brugeren lyttede 26. december: ingen af de 11 er bedre end Sara, så ingen hentes. Supertonic 3 (stemme 1–10; Baymows bibliotek kan allerede køre den; 129 MB; udviklingen er stoppet;
    licens med forbud, der skal følge med) og tiny-voca-da (stemme 11; 9 MB; Apache-2.0; forsøgsudgave). Kitten TTS 2 Mini
    (Apache-2.0, tre danske stemmer) er nummer tre, men har ingen færdige lydprøver.
 2. Kun for en, brugeren synes er klart bedre: hent den med brugerens ja, og kør stemmeporten. Hold øje med punktummer: den
@@ -802,7 +804,7 @@ Skriv aldrig, at Baymow er godkendt til prøver. Siger skolerne nej, er næste s
 
 **Udrulning (AP-89 og AP-91).**
 1. Først 3–5 voksne på brugerens egen Mac. Så skal ingen forbi Apples advarsel. Del ikke en fil endnu: filen
-   viser brugerens mailadresse. (Licensteksterne er på plads siden AP-89.)
+   fra `make-dmg.sh` viser brugerens mailadresse. Brug `make-dmg.sh --deling` (AP-94). (Licensteksterne er på plads siden AP-89.)
 2. Mindst 51 af 98 kommuner bruger Googles skoleløsning med Chrome. Men Chromebook og Edge kan allerede læse op gratis. En
    udvidelse skal altså være bedre end noget, der følger med. Prøv dem på en lånt maskine, før der bygges.
 3. Windows har kun én dansk stemme på selve computeren (Helle). En Windows-app giver først mening med en egen stemme.
@@ -839,6 +841,7 @@ Rækkefølgen er arkitektens bud på nytten for en ordblind bruger.
 | I15 | **Mail-svar** (brugerens idé 23. november 2026, drøftes før der bygges). Hele mailkorrespondancen er kontekst; brugeren har et udkast, stikord eller intet og får et forslag til svar, der sættes direkte ind i mailprogrammet. Må ikke svare på det, den ikke ved, medmindre det er klart angivet. Tone: en defineret tone, menneskelig og formel; senere evt. lære brugerens egen tone. Alle mailprogrammer, først Apple Mail | Hurtigere og tryggere mails for ordblinde | `Features/MailReply/`; kræver hjælp via internet (hele tråden sendes til firmaet – skal stå tydeligt hver gang) | Nej, hvis den bruger den eksisterende indfangning og indsættelse |
 | I16 | **Proaktiv mail-hjælp med app på telefonen** (brugerens idé 23. november 2026 – venter, til mail-svar og sparring virker godt). Størst gevinst, hvis man også kan bruge det fra telefonen og svare på farten. Skal kende brugerens kontekst (hvem man er, hvad man laver) for bedre udkast, og skal kunne stille spørgsmål og gøre det let at forstå, hvad der spørges om, og hvad der skal svares på | Svar på farten, lettere arbejdsdag | Kræver en telefon-app og sandsynligvis en server eller login på mailkontoen (se I14 og AP-71-vurderingen); mails sendes løbende til AI – bryder "intet netværk uden et tryk" og kræver brugerens bevidste valg | Ja: ny app, konti, server |
 | I17 | **Mail-svar og sparring i Outlook og Gmail** – *parkeret af brugeren 24. november 2026; nævnes kun, når brugeren beder om forslag til forbedringer* | Mail-hjælpen i flere mailprogrammer end Apple Mail | `Features/MailReply/`: ny læser pr. program (Gmail kører i browseren); start med en prøve som `--mail-probe` | Nej |
+| I18 | **Stemmer via internettet med egen nøgle** (brugerens idé 26. december 2026 – *mulig videreudvikling; nu holder vi os til kernen*). Et ekstra valg ved siden af Sara for dem, der ønsker en bedre stemme. Brugerens rækkefølge efter lytning: ElevenLabs, Google, Microsoft. Priser og vilkår står i TEKNISK-VURDERING, "Kontrolleret 26. december 2026" | En flottere stemme for dem, der selv vil betale for den | Ny `SynthesisBackend` med `requiresNetwork = true`; se AP-13 og AP-14. Slået fra som standard, sky-ikon, forbrug vises, spærret under eksamen, vises ikke for skoleelever (18 år), og måles med stemmetesten først | Nej |
 
 Fælles for alle: slået fra som standard eller uden virkning, før brugeren tager dem i brug; de må ikke gøre
 genvejen langsommere; og kernekontrakten skal bestå uændret, medmindre idéen udtrykkeligt ændrer den.

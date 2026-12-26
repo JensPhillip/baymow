@@ -11,7 +11,8 @@ Sidst opdateret: 2026-12-26 af udfører (Claude Opus 5.6).
   Arbejde, men er slået fra fra start. Eksamenstilstand vises øverst i menulinjen, når den er til. Hjemmesiden har samme valg.
   Bygget og testet (246 tests) – afventer brugerens afprøvning.
 - **AP-88 Bedre stemmer:** lytteside med 11 nye danske stemmer ved siden af Sara (`tools/lytteprove/nye-stemmer.html`).
-  Intet er hentet eller bygget ind. Afventer brugerens lytning.
+  Brugeren lyttede 26. december: ingen er bedre end Sara. Intet er hentet. Brugeren overvejer nu stemmer via internettet som et
+  alternativ ved siden af Sara (ElevenLabs, Google eller Microsoft) med egen nøgle. Noteret som mulig videreudvikling (I18); nu holder vi os til kernen.
 - **AP-90 Baymow mod Macens egen oplæsning (målt):** på almindelige sætninger læser Macen lige så rigtigt som Baymow med samme
   stemme (29 mod 27 af 36 uden fejl). På svær tekst (brøker, §, romertal, valuta, links) laver Baymow omkring halvt så mange
   fejl. Sig derfor ikke, at Baymow læser bedre end Macen. Se `TEKNISK-VURDERING.md`.
@@ -22,11 +23,14 @@ Sidst opdateret: 2026-12-26 af udfører (Claude Opus 5.6).
 - **AP-93 Pausen efter "kr." og "osv." (brugerens ja 26. december):** sluttede en sætning med en forkortelse, forsvandt punktummet, og
   stemmen læste videre uden pause. Rettet i kernen og målt i lyden. 257 tests. Godkendt af brugeren efter lytning 26. december. Fundet
   undervejs og ikke rettet: navnet "Mia." sidst i en sætning læses som "milliarder" (se `afleveringer/AP-93.md`).
+- **AP-94 Klar til bidragydere (brugerens ja til at gøre det klar, 27. december):** film og billede på forsiden, `docs/HENT.md`, en
+  prøveudgave uden brugerens navn og mail (`make-dmg.sh --deling`), 8 små opgaver og tekster til opslag. Brugeren sagde ja til at udgive samme dag.
+  Udkastene ligger i `build/deling/` (følger ikke med på GitHub). Mangler: at `docs/HENT.md` prøves på en anden Mac. Se `afleveringer/AP-94.md`.
 - **AP-89 Klar til de første testere:** i `docs/testere/` ligger en side til skole og arbejdsplads, en testplan og et samtykke (ét
   ark hver, klar til print), en øvetekst, en fil, der nulstiller Baymow mellem testerne, og tre veje til kontakt uden GitHub.
   Licensteksterne for alle ni indbyggede dele ligger nu i appen, og "Om Baymow" linker til dem (hentet 26. december med brugerens
   ja). Testet (249 tests) og kontrolleret i `build/Baymow.app`. Afventer brugerens gennemlæsning, valg af kontakt og selve testene.
-  Del stadig ingen installationsfil: den viser brugerens mailadresse.
+  Del kun installationsfilen fra `make-dmg.sh --deling` (AP-94). Den almindelige viser brugerens mailadresse.
 - **AP-91 (andre platforme):** plan i `PROJEKTPLAN.md`, "Vejen videre". Ikke startet.
 - **Optagelser af Apples stemmer (26. december):** de 13 filer i `stemmeproever/` er fjernet fra kodearkivet efter brugerens ja
   og ligger nu kun på brugerens Mac. De findes stadig i ældre versioner på GitHub. At fjerne dem dér er en særskilt beslutning.
