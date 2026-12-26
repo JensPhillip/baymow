@@ -1,6 +1,20 @@
 # Tjekliste: det, du skal teste eller beslutte
 
-Opdateret 17. december 2026.
+Opdateret 26. december 2026.
+
+## Test nu: Hjemmesiden (AP-86)
+Siden ligger kun på din Mac. Den bliver først offentlig, når du siger ja. Sæt lyden til.
+- [ ] Åbn siden i Safari:
+
+  ```bash
+  open -a Safari ~/baymow/site/index.html
+  ```
+- [ ] Tryk **Hør**. Går tasterne ned, og bliver tekstlinjerne til en lydbølge? Siger stemmen "Baymow" rigtigt?
+- [ ] Tryk **Hør hele siden**. Kan du følge med i det gule hele vejen? Er det rart eller forstyrrende, når siden ruller?
+- [ ] Prøv kontakten under **Skal du til eksamen?**. Er det tydeligt, hvad der er spærret?
+- [ ] Åbn felterne "Godt at vide". Passer det, der står?
+- [ ] Er farverne rigtige, både lyst og mørkt? Siden følger Macens udseende.
+- [ ] Beslut, om siden må blive offentlig.
 
 ## Test nu: Siden Funktioner (AP-85)
 - [ ] Åbn Baymow. Lige under Start står **Funktioner**. Tryk "Hør".
