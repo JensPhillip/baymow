@@ -5,10 +5,11 @@ Sidst opdateret: 2026-12-26 af udfører (Claude Opus 5.6).
 
 ## Lige nu
 
-- **AP-86 Hjemmesiden (brugerens ønske 24. december):** bygget i `site/`, ikke offentlig. Siden læser sig selv højt med
-  browserens danske stemme, og en 3D-plade viser ⌃⌥S blive til lyd. Ingen biblioteker, cookies eller kald til andre værter.
-  Testet af agenter: 43 bekræftede fund, 42 rettet helt og ét delvist. Aldrig hørt af et menneske eller set i Safari eller på en
-  telefon. Afventer brugerens gennemsyn og ja til udgivelse. Opskriften på udgivelse står i `docs/afleveringer/AP-86.md`.
+- **AP-86 Hjemmesiden (brugerens ønske 24. december), anden udgave 26. december:** bygget i `site/`, ikke offentlig.
+  Brugeren så første udgave og bad om hvid bund, mindre rod, mere at prøve og mulighed for at høre stemmerne. Nu er bunden
+  helt hvid, de syv funktioner er eksempler, man kan prøve, og afsnittet "Hør stemmerne" viser, hvilke stemmer browseren har.
+  Safari giver kun den lille Sara; Chrome giver også den forbedrede og Magnus. Afventer brugerens gennemsyn og ja til
+  udgivelse. Opskriften på udgivelse står i `docs/afleveringer/AP-86.md`.
 - **AP-85 Siden Funktioner (17. december):** ny side lige under Start: de tre valg fra velkomsten (studie, arbejde,
   bare læse op) og en kontakt for hver del; "Læs op" står altid som slået til. Stavning og Mail forsvinder fra
   sidebjælken, når de er slået fra (men bliver stående, mens man er på siden). Knappen "Vælg funktioner" på Start.

@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baymow – få tekst læst højt på din Mac</title>
 <meta name="description" content="Baymow er en gratis Mac-app, der læser markeret tekst højt. Lavet til mennesker med ordblindhed. Den er ikke færdig og kan ikke hentes endnu.">
@@ -12,20 +12,21 @@
 <meta property="og:url" content="https://jensphillip.github.io/baymow/">
 <meta property="og:title" content="Baymow – få tekst læst højt på din Mac">
 <meta property="og:description" content="Baymow er en gratis Mac-app, der læser markeret tekst højt. Lavet til mennesker med ordblindhed. Den er ikke færdig og kan ikke hentes endnu.">
-<meta property="og:image" content="https://jensphillip.github.io/baymow/img/deling.png">
+<meta property="og:image" content="https://jensphillip.github.io/baymow/img/deling.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Baymows orange og pink plade med en lydbølge over tasterne control, option og S">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#181613" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/ikon-180.png">
 <script src="js/start.js"></script>
 <link rel="stylesheet" href="css/site.css">
 <script src="js/scene.js" defer></script>
 <script src="js/baymow.js" defer></script>
+<script src="js/proev.js" defer></script>
 </head>
 <body>
 
@@ -35,10 +36,6 @@
   <symbol id="i-maerke" viewBox="0 0 100 100"><rect width="100" height="100" rx="28" fill="url(#baymowfarve)" stroke="none"/><path d="M20 45.5v9M30 39.5v21M40 32v36M50 25v50M60 35v30M70 41v18M80 46v8" stroke="#fff" stroke-width="6.5"/></symbol>
   <symbol id="i-hoer" viewBox="0 0 24 24"><path d="M3.5 9.5v5H7l4.8 4v-13L7 9.5zM15.6 9a4.2 4.2 0 0 1 0 6M18.5 6a8.4 8.4 0 0 1 0 12"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></symbol>
-  <symbol id="i-ur" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
-  <symbol id="i-pris" viewBox="0 0 24 24"><path d="M3.5 5v6.4c0 .6.2 1.1.6 1.5l7 7c.8.8 2 .8 2.8 0l6-6c.8-.8.8-2 0-2.8l-7-7c-.4-.4-.9-.6-1.5-.6H5C4.2 3.5 3.5 4.2 3.5 5z"/><path d="M8.2 8.2h.01" stroke-width="3"/></symbol>
-  <symbol id="i-prikker" viewBox="0 0 24 24"><path d="M4.5 12h.01M12 12h.01M19.5 12h.01" stroke-width="4.4"/></symbol>
-  <symbol id="i-videre" viewBox="0 0 24 24"><path d="M3 12h.01M9 12h.01" stroke-width="4"/><path d="M14 12h7.5M17.5 7.8l4.2 4.2-4.2 4.2"/></symbol>
   <symbol id="i-oeje" viewBox="0 0 24 24"><path d="M2.5 12C4.7 8 8.1 6 12 6s7.3 2 9.5 6c-2.2 4-5.6 6-9.5 6s-7.3-2-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
   <symbol id="i-firkant" viewBox="0 0 24 24"><path d="M4 8V6c0-1.1.9-2 2-2h2M16 4h2c1.1 0 2 .9 2 2v2M20 16v2c0 1.1-.9 2-2 2h-2M8 20H6c-1.1 0-2-.9-2-2v-2M8.5 10h7M8.5 14h4"/></symbol>
   <symbol id="i-blyant" viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.9 4.7c.8-.8 2-.8 2.8 0l.6.6c.8.8.8 2 0 2.8L8.6 18.8zM13.7 7l3.3 3.3"/></symbol>
@@ -59,9 +56,9 @@
 
 <header class="indre toplinje">
   <p class="navn"><svg class="ikon maerke" aria-hidden="true"><use href="#i-maerke"/></svg>Baymow</p>
-  <p class="status" id="status"><svg class="ikon" aria-hidden="true"><use href="#i-ur"/></svg><span><span class="s">Ikke færdig endnu.</span> <span class="s">Du kan ikke hente den.</span></span></p>
   <nav class="menu" aria-label="Menu">
     <a href="#funktioner">Funktioner</a>
+    <a href="#stemmer">Stemmer</a>
     <a href="#eksamen">Eksamen</a>
     <a href="#privatliv">Privatliv</a>
     <a href="#hjaelp">Hjælp os</a>
@@ -71,14 +68,18 @@
 <main id="indhold">
 
 <section id="top" class="indre">
-  <h1 class="markeret"><span class="felt"><span class="s">Baymow læser højt for dig.</span></span></h1>
   <div class="top-tekst">
+    <p class="status" id="status"><span class="s">Ikke færdig endnu.</span> <span class="s">Du kan ikke hente den.</span></p>
+    <h1 class="markeret"><span class="felt"><span class="s">Baymow læser højt for dig.</span></span></h1>
     <p class="kort"><span class="s">En gratis app til Mac.</span> <span class="s">Markér en tekst.</span> <span class="s">Tryk på tre taster.</span> <span class="s">Lyt.</span></p>
     <div class="knapper kun-js">
       <button type="button" class="knap stor gul" id="hoer" data-laes="overskrift"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
       <button type="button" class="knap stor" id="hoer-alt" data-laes="alt"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør hele siden</span></button>
     </div>
-    <p id="lydstatus" class="kun-js" role="status"></p>
+    <div class="lydlinje kun-js">
+      <p id="lydstatus" role="status"></p>
+      <p id="stemmenote"><span id="stemmenavn"></span> <a href="#stemmer">Hør flere stemmer</a></p>
+    </div>
   </div>
   <div class="top-plade">
     <div id="plade" class="plade" data-billede="tekst">
@@ -88,119 +89,240 @@
     </div>
     <p class="lille"><span class="s">Tasterne hedder control, option og S.</span></p>
   </div>
-  <div class="top-om">
-    <p><span class="s">Lavet til mennesker med ordblindhed.</span></p>
-  </div>
-  <p id="stemmenote" class="lille kun-js">Stemmen er din browsers egen. Baymow kan lyde anderledes.</p>
 </section>
 
-<section id="tal">
-  <div class="indre">
-    <div class="hoved">
-      <h2><span class="s">Baymow siger tal, som du siger dem.</span></h2>
-      <button type="button" class="knap hoer kun-js" data-laes="afsnit"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span><span class="skjult"> afsnittet: Baymow siger tal, som du siger dem.</span></button>
+<section id="tal" class="indre">
+  <div class="hoved">
+    <h2><span class="s">Baymow siger tal, som du siger dem.</span></h2>
+    <button type="button" class="knap rund hoer kun-js" data-laes="afsnit" aria-label="Hør afsnittet: Baymow siger tal, som du siger dem."><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
+  </div>
+  <div class="kort-flade" id="brev">
+    <div class="brev-tekst">
+      <p><span class="s">Mødet er flyttet til torsdag <button type="button" class="ord" data-laes="par" data-par="kl"><span data-say="klokken fjorten tredive">kl. 14.30</span></button>.</span></p>
+      <p><span class="s">Billetten koster <button type="button" class="ord" data-laes="par" data-par="pris"><span data-say="to hundrede og niogfyrre kroner og femoghalvfems">249,95 kr.</span></button></span></p>
+      <p><span class="s">Medbring <button type="button" class="ord" data-laes="par" data-par="feks"><span data-say="for eksempel">f.eks.</span></button> pas, kørekort <button type="button" class="ord" data-laes="par" data-par="osv"><span data-say="og så videre">osv.</span></button></span></p>
     </div>
-    <div class="tal-net">
-      <div class="brev" id="brev">
-        <p><span class="s">Mødet er flyttet til torsdag <span data-say="klokken fjorten tredive" data-par="kl">kl. 14.30</span>.</span></p>
-        <p><span class="s">Billetten koster <span data-say="to hundrede og niogfyrre kroner og femoghalvfems" data-par="pris">249,95 kr.</span></span></p>
-        <p><span class="s">Medbring <span data-say="for eksempel" data-par="feks">f.eks.</span> pas, kørekort <span data-say="og så videre" data-par="osv">osv.</span></span></p>
-        <button type="button" class="knap kun-js" id="hoer-brev" data-laes="brev"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør beskeden</span></button>
-      </div>
-      <div class="saadan">
-        <h3>Sådan siges det</h3>
-        <ul role="list">
-          <li class="par" data-par="kl"><svg class="ikon" aria-hidden="true"><use href="#i-ur"/></svg><p><span class="par-skrevet">kl. 14.30</span> <span class="par-sagt">klokken fjorten tredive</span></p><button type="button" class="par-knap kun-js" data-laes="par"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span><span class="skjult"> kl. 14.30</span></button></li>
-          <li class="par" data-par="pris"><svg class="ikon" aria-hidden="true"><use href="#i-pris"/></svg><p><span class="par-skrevet">249,95 kr.</span> <span class="par-sagt">to hundrede og niogfyrre kroner og femoghalvfems</span></p><button type="button" class="par-knap kun-js" data-laes="par"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span><span class="skjult"> 249,95 kr.</span></button></li>
-          <li class="par" data-par="feks"><svg class="ikon" aria-hidden="true"><use href="#i-prikker"/></svg><p><span class="par-skrevet">f.eks.</span> <span class="par-sagt">for eksempel</span></p><button type="button" class="par-knap kun-js" data-laes="par"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span><span class="skjult"> f.eks.</span></button></li>
-          <li class="par" data-par="osv"><svg class="ikon" aria-hidden="true"><use href="#i-videre"/></svg><p><span class="par-skrevet">osv.</span> <span class="par-sagt">og så videre</span></p><button type="button" class="par-knap kun-js" data-laes="par"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span><span class="skjult"> osv.</span></button></li>
-        </ul>
-      </div>
+    <div class="brev-svar">
+      <ul class="par-liste" role="list">
+        <li class="par vis" data-par="kl"><span class="par-skrevet">kl. 14.30</span> <span class="par-sagt">klokken fjorten tredive</span></li>
+        <li class="par" data-par="pris"><span class="par-skrevet">249,95 kr.</span> <span class="par-sagt">to hundrede og niogfyrre kroner og femoghalvfems</span></li>
+        <li class="par" data-par="feks"><span class="par-skrevet">f.eks.</span> <span class="par-sagt">for eksempel</span></li>
+        <li class="par" data-par="osv"><span class="par-skrevet">osv.</span> <span class="par-sagt">og så videre</span></li>
+      </ul>
+      <button type="button" class="knap gul kun-js" data-laes="brev" id="hoer-brev"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør beskeden</span></button>
     </div>
   </div>
+  <p class="lille under kun-js">Tryk på det gule. Så hører du, hvordan det siges.</p>
 </section>
 
 <section id="funktioner" class="indre">
   <div class="hoved">
     <h2><span class="s">Vælg det, du vil bruge.</span></h2>
-    <button type="button" class="knap hoer kun-js" data-laes="afsnit"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span><span class="skjult"> afsnittet: Vælg det, du vil bruge.</span></button>
+    <button type="button" class="knap rund hoer kun-js" data-laes="afsnit" aria-label="Hør afsnittet: Vælg det, du vil bruge."><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
   </div>
   <p><span class="s">Læs op er altid med.</span> <span class="s">Resten er slået fra, til du vælger det.</span></p>
-  <ul class="liste" role="list">
-    <li><span class="flise orange"><svg class="ikon" aria-hidden="true"><use href="#i-hoer"/></svg></span><div><h3><span class="s">Læs op</span></h3><p><span class="s">Hør den tekst, du har markeret.</span></p></div><p class="maerkat"><svg class="ikon" aria-hidden="true"><use href="#i-uden-net"/></svg>Uden internet</p></li>
-    <li><span class="flise lilla"><svg class="ikon" aria-hidden="true"><use href="#i-oeje"/></svg></span><div><h3><span class="s">Følg med</span></h3><p><span class="s">Ordet bliver gult, mens det læses.</span></p></div><p class="maerkat"><svg class="ikon" aria-hidden="true"><use href="#i-uden-net"/></svg>Uden internet</p></li>
-    <li><span class="flise cyan"><svg class="ikon" aria-hidden="true"><use href="#i-firkant"/></svg></span><div><h3><span class="s">Tekst fra skærmen</span></h3><p><span class="s">Træk en firkant om tekst i et billede.</span></p></div><p class="maerkat"><svg class="ikon" aria-hidden="true"><use href="#i-uden-net"/></svg>Uden internet</p></li>
-    <li><span class="flise groen"><svg class="ikon" aria-hidden="true"><use href="#i-blyant"/></svg></span><div><h3><span class="s">Hør det, du skrev</span></h3><p><span class="s">Hør din egen sætning.</span></p></div><p class="maerkat"><svg class="ikon" aria-hidden="true"><use href="#i-uden-net"/></svg>Uden internet</p></li>
-    <li><span class="flise blaa"><svg class="ikon" aria-hidden="true"><use href="#i-mus"/></svg></span><div><h3><span class="s">Knapper på skærmen</span></h3><p><span class="s">Brug musen i stedet for tasterne.</span></p></div><p class="maerkat"><svg class="ikon" aria-hidden="true"><use href="#i-uden-net"/></svg>Uden internet</p></li>
-    <li><span class="flise teal"><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg></span><div><h3><span class="s">Ret stavning</span></h3><p><span class="s">Få rettet din egen tekst.</span></p></div><p class="maerkat net"><svg class="ikon" aria-hidden="true"><use href="#i-net"/></svg><span class="s">Internet kun, hvis du vælger det</span></p></li>
-    <li><span class="flise indigo"><svg class="ikon" aria-hidden="true"><use href="#i-mail"/></svg></span><div><h3><span class="s">Hjælp til mail</span></h3><p><span class="s">Få forslag til et svar.</span></p></div><p class="maerkat net"><svg class="ikon" aria-hidden="true"><use href="#i-net"/></svg><span class="s">Bruger internet og din egen nøgle</span></p></li>
+  <div class="vaerksted" id="vaerksted">
+    <button type="button" class="fane" id="f-laes" aria-expanded="true" aria-controls="p-laes"><span class="flise orange"><svg class="ikon" aria-hidden="true"><use href="#i-hoer"/></svg></span><span class="fane-navn">Læs op</span></button>
+    <div class="panel" id="p-laes" role="group" aria-labelledby="f-laes">
+      <div class="flade orange kun-js">
+        <div class="vindue">
+          <p class="opgave">Vælg en linje. Tryk på tasterne.</p>
+          <button type="button" class="linje" aria-pressed="true"><span class="d">Bussen kører fra torvet hver time.</span></button>
+          <button type="button" class="linje" aria-pressed="false"><span class="d">Husk at købe billet, før du står på.</span></button>
+          <button type="button" class="linje" aria-pressed="false"><span class="d">Turen varer en halv time.</span></button>
+          <button type="button" class="tastknap" data-laes="linje"><span class="tasten" aria-hidden="true">⌃</span><span class="tasten" aria-hidden="true">⌥</span><span class="tasten" aria-hidden="true">S</span><span class="knap-tekst skjult">Hør linjen</span></button>
+        </div>
+      </div>
+      <div class="panel-tekst">
+        <h3><span class="s">Læs op</span></h3>
+        <p><span class="s">Hør den tekst, du har markeret.</span></p>
+        <p class="maerkat"><svg class="ikon" aria-hidden="true"><use href="#i-uden-net"/></svg><span class="s">Uden internet</span></p>
+      </div>
+    </div>
+    <button type="button" class="fane" id="f-foelg" aria-expanded="false" aria-controls="p-foelg"><span class="flise lilla"><svg class="ikon" aria-hidden="true"><use href="#i-oeje"/></svg></span><span class="fane-navn">Følg med</span></button>
+    <div class="panel" id="p-foelg" role="group" aria-labelledby="f-foelg">
+      <div class="flade lilla kun-js">
+        <div class="vindue">
+          <p class="opgave">Tryk på Hør. Gør skriften større.</p>
+          <p class="stor-tekst d" id="d-foelg">Når ordet bliver gult, er det let at følge med. Du kan se og høre på samme tid.</p>
+          <div class="raekke"><button type="button" class="knap gul kun-js" data-laes="demo" data-tekst="#d-foelg"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button><span class="stoerrelse" role="group" aria-label="Skriftstørrelse"><button type="button" class="knap" id="mindre" aria-label="Mindre skrift">A</button><button type="button" class="knap" id="stoerre" aria-label="Større skrift">A</button></span></div>
+        </div>
+      </div>
+      <div class="panel-tekst">
+        <h3><span class="s">Følg med</span></h3>
+        <p><span class="s">Ordet bliver gult, mens det læses.</span></p>
+        <p class="maerkat"><svg class="ikon" aria-hidden="true"><use href="#i-uden-net"/></svg><span class="s">Uden internet</span></p>
+        <p class="note"><span class="s">Det gule felt virker i Noter, TextEdit, Safari og Mail.</span> <span class="s">Andre steder kan du bruge et vindue med stor skrift.</span></p>
+      </div>
+    </div>
+    <button type="button" class="fane" id="f-skaerm" aria-expanded="false" aria-controls="p-skaerm"><span class="flise cyan"><svg class="ikon" aria-hidden="true"><use href="#i-firkant"/></svg></span><span class="fane-navn">Tekst fra skærmen</span></button>
+    <div class="panel" id="p-skaerm" role="group" aria-labelledby="f-skaerm">
+      <div class="flade cyan kun-js">
+        <div class="vindue">
+          <p class="opgave">Træk en firkant om teksten på skiltet.</p>
+          <div class="billede" id="billede">
+            <svg viewBox="0 0 640 320" role="img" aria-label="Et skilt ved en café. Der står: Åbent i dag. Fra ti til seksten."><rect class="b-mur" width="640" height="320"/><path class="b-gade" d="M0 282h640v38H0z"/><path class="b-dug" d="M372 0h232v58H372z"/><path class="b-stribe" d="M372 0h46v58h-46zM465 0h46v58h-46zM558 0h46v58h-46z"/><rect class="b-rude" x="390" y="84" width="196" height="198" rx="6"/><path class="b-lys" d="M414 258L520 108M456 258L562 108"/><path class="b-ben" d="M92 262l-14 40M304 262l14 40"/><rect class="b-ramme" x="62" y="46" width="272" height="222" rx="14"/><rect class="b-tavle" x="78" y="62" width="240" height="190" rx="6"/><text class="b-skrift" x="198" y="142" data-say="Åbent i dag.">Åbent i dag</text><text class="b-skrift" x="198" y="204" data-say="Fra ti til seksten.">10–16</text></svg>
+            <span class="firkant" id="firkant" hidden></span>
+          </div>
+          <div class="raekke"><button type="button" class="knap gul kun-js" data-laes="skaerm" id="vis-mig"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Vis mig</span></button><p class="fanget d" id="fanget"></p></div>
+        </div>
+      </div>
+      <div class="panel-tekst">
+        <h3><span class="s">Tekst fra skærmen</span></h3>
+        <p><span class="s">Træk en firkant om tekst i et billede.</span></p>
+        <p class="maerkat"><svg class="ikon" aria-hidden="true"><use href="#i-uden-net"/></svg><span class="s">Uden internet</span></p>
+        <p class="note"><span class="s">Det kræver <span class="hel">macOS 15.2</span> eller nyere.</span></p>
+      </div>
+    </div>
+    <button type="button" class="fane" id="f-skriv" aria-expanded="false" aria-controls="p-skriv"><span class="flise groen"><svg class="ikon" aria-hidden="true"><use href="#i-blyant"/></svg></span><span class="fane-navn">Hør det, du skrev</span></button>
+    <div class="panel" id="p-skriv" role="group" aria-labelledby="f-skriv">
+      <div class="flade groen kun-js">
+        <div class="vindue">
+          <label class="opgave" for="skriv">Skriv en sætning.</label>
+          <div class="skrivefelt" id="skrivefelt"><textarea id="skriv" rows="3" maxlength="200" spellcheck="false" autocomplete="off" autocapitalize="sentences">Jeg øver mig i at skrive.</textarea><p class="skrevet d" id="skrevet" aria-hidden="true"></p></div>
+          <div class="raekke"><button type="button" class="knap gul kun-js" data-laes="skrevet"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button><p class="fodnote">Teksten bliver i din browser.</p></div>
+        </div>
+      </div>
+      <div class="panel-tekst">
+        <h3><span class="s">Hør det, du skrev</span></h3>
+        <p><span class="s">Hør din egen sætning.</span></p>
+        <p class="maerkat"><svg class="ikon" aria-hidden="true"><use href="#i-uden-net"/></svg><span class="s">Uden internet</span></p>
+      </div>
+    </div>
+    <button type="button" class="fane" id="f-knapper" aria-expanded="false" aria-controls="p-knapper"><span class="flise blaa"><svg class="ikon" aria-hidden="true"><use href="#i-mus"/></svg></span><span class="fane-navn">Knapper på skærmen</span></button>
+    <div class="panel" id="p-knapper" role="group" aria-labelledby="f-knapper">
+      <div class="flade blaa kun-js">
+        <div class="vindue med-bjaelke">
+          <div>
+          <p class="opgave">Vælg en linje. Tryk på Læs op.</p>
+          <button type="button" class="linje" aria-pressed="true"><span class="d">Mødet er i lokale fire.</span></button>
+          <button type="button" class="linje" aria-pressed="false"><span class="d">Tag din computer med.</span></button>
+          <button type="button" class="linje" aria-pressed="false"><span class="d">Der er kaffe og te.</span></button>
+          </div>
+          <div class="bjaelke" role="group" aria-label="Knapper på skærmen"><svg class="ikon maerke" aria-hidden="true"><use href="#i-maerke"/></svg><button type="button" class="bjaelke-knap" data-laes="linje"><span class="flise orange"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg></span><span class="knap-tekst">Læs op</span></button><button type="button" class="bjaelke-knap" data-aabn="p-skaerm"><span class="flise cyan"><svg class="ikon" aria-hidden="true"><use href="#i-firkant"/></svg></span>Fra skærmen</button><button type="button" class="bjaelke-knap" data-aabn="p-stavning"><span class="flise teal"><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg></span>Ret stavning</button></div>
+        </div>
+      </div>
+      <div class="panel-tekst">
+        <h3><span class="s">Knapper på skærmen</span></h3>
+        <p><span class="s">Brug musen i stedet for tasterne.</span></p>
+        <p class="maerkat"><svg class="ikon" aria-hidden="true"><use href="#i-uden-net"/></svg><span class="s">Uden internet</span></p>
+      </div>
+    </div>
+    <button type="button" class="fane" id="f-stavning" aria-expanded="false" aria-controls="p-stavning"><span class="flise teal"><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg></span><span class="fane-navn">Ret stavning</span></button>
+    <div class="panel" id="p-stavning" role="group" aria-labelledby="f-stavning">
+      <div class="flade teal kun-js">
+        <div class="vindue">
+          <p class="opgave">Tryk på et ord med rød streg.</p>
+          <p class="stor-tekst d" id="d-stav">Jeg har <button type="button" class="ord fejl" data-ret="skrevet"><span>skrevt</span></button> en <button type="button" class="ord fejl" data-ret="mail"><span>mial</span></button> til min <button type="button" class="ord fejl" data-ret="lærer"><span>lære</span></button>.</p>
+          <div class="raekke"><button type="button" class="knap" id="ret"><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg><span id="ret-tekst">Ret alle</span></button><button type="button" class="knap gul kun-js" data-laes="demo" data-tekst="#d-stav"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button></div>
+          <p id="stav-status" class="skjult" role="status"></p>
+        </div>
+      </div>
+      <div class="panel-tekst">
+        <h3><span class="s">Ret stavning</span></h3>
+        <p><span class="s">Få rettet din egen tekst.</span></p>
+        <p class="maerkat net"><svg class="ikon" aria-hidden="true"><use href="#i-net"/></svg><span class="s">Internet kun, hvis du vælger det</span></p>
+      </div>
+    </div>
+    <button type="button" class="fane" id="f-mail" aria-expanded="false" aria-controls="p-mail"><span class="flise indigo"><svg class="ikon" aria-hidden="true"><use href="#i-mail"/></svg></span><span class="fane-navn">Hjælp til mail</span></button>
+    <div class="panel" id="p-mail" role="group" aria-labelledby="f-mail">
+      <div class="flade indigo kun-js">
+        <div class="vindue">
+          <p class="mail-ind"><b>Mette skriver:</b> <span class="d" id="d-mail">Kan du komme på torsdag <span data-say="klokken fjorten">kl. 14</span>?</span></p>
+          <div class="raekke" role="group" aria-label="Dit svar"><button type="button" class="knap valg" data-svar="ja" aria-pressed="false">Ja, gerne</button><button type="button" class="knap valg" data-svar="nej" aria-pressed="false">Nej, desværre</button></div>
+          <div class="svar" id="svar" role="status"><p class="svar-tom">Vælg et svar. Så skriver Baymow et forslag.</p><p class="d" id="d-svar"></p></div>
+          <div class="raekke"><button type="button" class="knap gul kun-js" data-laes="demo" id="hoer-svar" data-tekst="#d-svar" hidden><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør svaret</span></button><p class="fodnote">Et eksempel. Siden sender ingenting.</p></div>
+        </div>
+      </div>
+      <div class="panel-tekst">
+        <h3><span class="s">Hjælp til mail</span></h3>
+        <p><span class="s">Få forslag til et svar.</span></p>
+        <p class="maerkat net"><svg class="ikon" aria-hidden="true"><use href="#i-net"/></svg><span class="s">Bruger internet og din egen nøgle</span></p>
+        <details><summary>Godt at vide om mail</summary><p><span class="s">Det virker i Apple Mail.</span> <span class="s">Din mail og de mails, du svarer på, bliver sendt til ChatGPT eller Claude.</span> <span class="s">Du skal have en nøgle.</span> <span class="s">Det er en kode, du får hos firmaet.</span> <span class="s">Du betaler selv firmaet.</span></p></details>
+      </div>
+    </div>
+  </div>
+  <p class="lille under kun-js">Det er eksempler. Appen ser lidt anderledes ud.</p>
+</section>
+
+<section id="stemmer" class="indre">
+  <div class="hoved">
+    <h2><span class="s">Hør stemmerne.</span></h2>
+    <button type="button" class="knap rund hoer kun-js" data-laes="afsnit" aria-label="Hør afsnittet: Hør stemmerne."><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
+  </div>
+  <p class="kun-js"><span class="s">Tryk på en stemme.</span> <span class="s">Så læser den også resten af siden.</span></p>
+  <p class="proeve d" id="proeve">Hej. Jeg læser højt for dig. Så kan du lytte i stedet for at læse.</p>
+  <ul class="stemmer" id="stemmeliste" role="list">
+    <li class="stemme" data-stemme="sara-god">
+      <button type="button" class="kugle k-varm kun-js" data-laes="stemme" aria-label="Hør Sara, forbedret"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg></button>
+      <div><h3>Sara, forbedret</h3><p>Den stemme, vi anbefaler.</p><p class="stemme-status kun-js"></p></div>
+    </li>
+    <li class="stemme" data-stemme="sara">
+      <button type="button" class="kugle k-gul kun-js" data-laes="stemme" aria-label="Hør Sara, lille"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg></button>
+      <div><h3>Sara, lille</h3><p>Følger med din Mac.</p><p class="stemme-status kun-js"></p></div>
+    </li>
+    <li class="stemme" data-stemme="magnus">
+      <button type="button" class="kugle k-blaa kun-js" data-laes="stemme" aria-label="Hør Magnus"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg></button>
+      <div><h3>Magnus</h3><p>Laver lidt flere fejl.</p><p class="stemme-status kun-js"></p></div>
+    </li>
+    <li class="stemme" data-stemme="talesyntese" data-lyd="lyd/talesyntese.m4a">
+      <button type="button" class="kugle k-groen kun-js" data-laes="stemme" aria-label="Hør Talesyntese"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg></button>
+      <div><h3>Talesyntese</h3><p>Et forsøg. Kan være svær at forstå.</p><p class="stemme-status kun-js"></p></div>
+    </li>
   </ul>
-  <details><summary>Godt at vide om mail</summary><p><span class="s">Det virker i Apple Mail.</span> <span class="s">Din mail og de mails, du svarer på, bliver sendt til ChatGPT eller Claude.</span> <span class="s">Du skal have en nøgle.</span> <span class="s">Det er en kode, du får hos firmaet.</span> <span class="s">Du betaler selv firmaet.</span></p></details>
-  <details><summary>Godt at vide om resten</summary><p><span class="s">Tekst fra skærmen kræver <span class="hel">macOS 15.2</span> eller nyere.</span> <span class="s">Det gule felt i teksten virker i Noter, TextEdit, Safari og Mail.</span> <span class="s">Andre steder kan du bruge vinduet med stor skrift.</span></p></details>
+  <p class="under"><span class="s">Hver browser har sine egne stemmer.</span> <span class="s">Derfor lyder siden ikke ens alle steder.</span> <span class="s">I Baymow vælger du selv stemmen.</span> <span class="s">Engelske ord kan lyde forkert.</span></p>
 </section>
 
 <section id="eksamen" class="indre">
-  <div class="hoved">
+  <div class="to">
+    <div>
+      <div class="hoved">
     <h2><span class="s">Skal du til eksamen?</span></h2>
-    <button type="button" class="knap hoer kun-js" data-laes="afsnit"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span><span class="skjult"> afsnittet: Skal du til eksamen?</span></button>
+    <button type="button" class="knap rund hoer kun-js" data-laes="afsnit" aria-label="Hør afsnittet: Skal du til eksamen?"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
   </div>
-  <p><span class="s">Slå eksamenstilstand til.</span> <span class="s">Så spærrer Baymow for AI og internet.</span> <span class="s">Læs op virker stadig.</span></p>
-  <p><span class="s">Du kan selv tillade AI og internet igen.</span> <span class="s">Spørg din skole, hvad du må bruge.</span></p>
-  <div class="proeve">
-    <div class="kontakt-linje kun-js">
-      <button type="button" id="eksamen-kontakt" class="kun-js" role="switch" aria-checked="false" aria-label="Eksamenstilstand" aria-describedby="kontakt-hjaelp"><span class="flise roed"><svg class="ikon" aria-hidden="true"><use href="#i-hue"/></svg></span><span class="kontakt-navn s"><span data-say="Eksamenstilstand er slået fra.">Eksamens&shy;tilstand</span></span><span class="kontakt-spor"><span class="kontakt-knop"></span></span><span class="kontakt-ord" aria-hidden="true">Fra</span></button>
-      <p id="kontakt-hjaelp"><span class="s">Prøv kontakten.</span></p>
+      <p><span class="s">Slå eksamenstilstand til.</span> <span class="s">Så spærrer Baymow for AI og internet.</span> <span class="s">Læs op virker stadig.</span></p>
+      <p class="mere"><span class="s">Du kan selv tillade AI og internet igen.</span> <span class="s">Spørg din skole, hvad du må bruge.</span></p>
     </div>
-    <ul class="tilstande" role="list">
-      <li><svg class="ikon" aria-hidden="true"><use href="#i-hoer"/></svg><strong><span class="s">Læs op</span></strong><span class="tilstand naar-fra ok"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Virker</span></span><span class="tilstand naar-til ok"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Virker</span></span></li>
-      <li><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg><strong><span class="s">Ret stavning</span></strong><span class="tilstand naar-fra"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Kan bruges</span></span><span class="tilstand naar-til"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Kun stavekontrol uden AI</span></span></li>
-      <li><svg class="ikon" aria-hidden="true"><use href="#i-mail"/></svg><strong><span class="s">Hjælp til mail</span></strong><span class="tilstand naar-fra"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Kan bruges</span></span><span class="tilstand naar-til spaerret"><svg class="ikon" aria-hidden="true"><use href="#i-laas"/></svg><span class="s">Spærret</span></span></li>
-    </ul>
-    <p id="eksamen-status" class="skjult" role="status"></p>
+    <div class="kort-flade proeve-kort">
+      <button type="button" id="eksamen-kontakt" class="kun-js" role="switch" aria-checked="false" aria-label="Eksamenstilstand"><span class="flise roed"><svg class="ikon" aria-hidden="true"><use href="#i-hue"/></svg></span><span class="kontakt-navn s"><span data-say="Eksamenstilstand er slået fra.">Eksamens&shy;tilstand</span></span><span class="kontakt-hoejre"><span class="kontakt-ord" aria-hidden="true">Fra</span><span class="kontakt-spor"><span class="kontakt-knop"></span></span></span></button>
+      <ul class="tilstande" role="list">
+        <li><svg class="ikon" aria-hidden="true"><use href="#i-hoer"/></svg><strong><span class="s">Læs op</span></strong><span class="tilstand naar-fra ok"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Virker</span></span><span class="tilstand naar-til ok"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Virker</span></span></li>
+        <li><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg><strong><span class="s">Ret stavning</span></strong><span class="tilstand naar-fra"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Kan bruges</span></span><span class="tilstand naar-til"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Kun stavekontrol uden AI</span></span></li>
+        <li><svg class="ikon" aria-hidden="true"><use href="#i-mail"/></svg><strong><span class="s">Hjælp til mail</span></strong><span class="tilstand naar-fra"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Kan bruges</span></span><span class="tilstand naar-til spaerret"><svg class="ikon" aria-hidden="true"><use href="#i-laas"/></svg><span class="s">Spærret</span></span></li>
+      </ul>
+      <p id="eksamen-status" class="skjult" role="status"></p>
+    </div>
   </div>
 </section>
 
 <section id="privatliv" class="indre">
   <div class="hoved">
     <h2><span class="s">Din tekst er din.</span></h2>
-    <button type="button" class="knap hoer kun-js" data-laes="afsnit"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span><span class="skjult"> afsnittet: Din tekst er din.</span></button>
+    <button type="button" class="knap rund hoer kun-js" data-laes="afsnit" aria-label="Hør afsnittet: Din tekst er din."><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
   </div>
-  <div class="privat-net">
-    <div class="loefter">
-      <p><span class="s">Baymow læser op på din Mac.</span></p>
-      <p><span class="s">Teksten bliver ikke gemt.</span></p>
-      <p><span class="s">Baymow bruger kun internet, når du vælger det.</span></p>
-      <p><span class="s">Alle kan se koden.</span></p>
-    </div>
-    <figure>
-      <svg class="tegning" viewBox="0 0 520 212" aria-hidden="true" focusable="false">
-        <g id="mac"><rect class="t-ramme" x="26" y="52" width="196" height="132" rx="13"/><rect class="t-skaerm" x="37" y="63" width="174" height="110" rx="5"/><path class="t-bund" d="M8 191h232v3c0 7-5 11-11 11H19c-6 0-11-4-11-11z"/></g>
-        <path class="t-linjer" d="M56 85h92M56 103h40M144 103h42M56 121h116M56 139h74"/><path class="t-ord" d="M110 103h20"/><path class="t-linjer" d="M56 157h40"/>
-        <use href="#mac" x="262"/>
-        <path class="t-linjer svag" d="M318 147h60M318 129h36"/>
-        <path class="t-vej" d="M352 113c14-24 34-38 62-46"/>
-        <g class="t-kuvert"><rect x="424" y="14" width="86" height="60" rx="8"/><path d="M435 27l27 20c3 2 7 2 10 0l27-20"/></g>
-      </svg>
-      <figcaption><span class="s">Vælger du hjælp til mail, bliver mailen sendt ud af din Mac.</span></figcaption>
-    </figure>
-  </div>
+  <ul class="loefter" role="list">
+    <li><span class="flise orange"><svg class="ikon" aria-hidden="true"><use href="#i-hoer"/></svg></span><p><span class="s">Baymow læser op på din Mac.</span></p></li>
+    <li><span class="flise groen"><svg class="ikon" aria-hidden="true"><use href="#i-laas"/></svg></span><p><span class="s">Teksten bliver ikke gemt.</span></p></li>
+    <li><span class="flise blaa"><svg class="ikon" aria-hidden="true"><use href="#i-uden-net"/></svg></span><p><span class="s">Baymow bruger kun internet, når du vælger det.</span></p></li>
+    <li><span class="flise graa"><svg class="ikon" aria-hidden="true"><use href="#i-kode"/></svg></span><p><span class="s">Alle kan se koden.</span></p></li>
+  </ul>
+  <p class="under"><span class="s">Vælger du hjælp til mail, bliver mailen sendt ud af din Mac.</span></p>
   <details><summary>Godt at vide</summary><p><span class="s">I nogle programmer kopierer Baymow teksten et kort øjeblik.</span> <span class="s">Har du et program, der gemmer alt, du kopierer?</span> <span class="s">Så kan det nå at gemme teksten.</span> <span class="s">Retter du stavning via internet, bliver teksten sendt til ChatGPT eller Claude.</span></p></details>
 </section>
 
 <section id="hjaelp" class="indre">
   <div class="hoved">
     <h2><span class="s">Vil du hjælpe?</span></h2>
-    <button type="button" class="knap hoer kun-js" data-laes="afsnit"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span><span class="skjult"> afsnittet: Vil du hjælpe?</span></button>
+    <button type="button" class="knap rund hoer kun-js" data-laes="afsnit" aria-label="Hør afsnittet: Vil du hjælpe?"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
   </div>
   <p><span class="s">Læs op virker.</span> <span class="s">Men du kan ikke hente Baymow endnu.</span> <span class="s">Der er ingen dato.</span></p>
-  <p><span class="s">Engelske ord kan lyde forkert.</span></p>
-  <p><span class="s">Du behøver ikke kunne kode.</span> <span class="s">Stavefejl er helt i orden.</span></p>
-  <p class="konto"><span class="s">Du skal have en gratis konto på GitHub for at skrive til os.</span> <span class="s">Alle kan se det, du skriver.</span></p>
+  <p class="mere"><span class="s">Du behøver ikke kunne kode.</span> <span class="s">Stavefejl er helt i orden.</span></p>
   <ul class="taster" role="list">
     <li><a class="tast" href="https://github.com/JensPhillip/baymow/issues/new?template=ide.yml"><svg class="ikon" aria-hidden="true"><use href="#i-paere"/></svg><span class="s">Fortæl din idé</span></a></li>
     <li><a class="tast" href="https://github.com/JensPhillip/baymow/blob/main/CONTRIBUTING.md"><svg class="ikon" aria-hidden="true"><use href="#i-haender"/></svg><span class="s">Sådan hjælper du</span></a></li>
     <li><a class="tast" href="https://github.com/JensPhillip/baymow"><svg class="ikon" aria-hidden="true"><use href="#i-kode"/></svg><span class="s">Se koden</span></a></li>
   </ul>
+  <p class="under"><span class="s">Du skal have en gratis konto på GitHub for at skrive til os.</span> <span class="s">Alle kan se det, du skriver.</span></p>
   <details><summary>Kan du kode?</summary><p><span class="s">Du skal bruge en Mac med M1 eller nyere, <span class="hel">macOS 14</span> eller nyere og Xcode.</span></p>
     <ul class="links" role="list">
       <li><a href="https://github.com/JensPhillip/baymow#byg-selv">Byg Baymow selv</a></li>
@@ -229,7 +351,7 @@
 
 <!-- Samme besked som under Hør, når linjen dér ikke kan ses. Skærmlæseren får den kun ét sted -->
 <p id="lydbesked" class="kun-js" aria-hidden="true" hidden></p>
-<button type="button" id="stop" class="knap stor kun-js" hidden><svg class="ikon" aria-hidden="true"><use href="#i-stop"/></svg>Stop</button>
+<button type="button" id="stop" class="knap stor kun-js" hidden><svg class="ikon" aria-hidden="true"><use href="#i-stop"/></svg>Stop<span class="boelger" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 
 </body>
 </html>

@@ -1,6 +1,6 @@
-// Baymows hjemmeside: Hør-knapper, gult ord, Stop og eksamenskontakten.
-// Læser kun sidens egen tekst, kun efter et tryk og kun med en dansk stemme, som ligger på enheden.
-// Intet gemmes, og der er ingen netværkskald.
+// Baymows hjemmeside: Hør-knapper, gult ord, Stop, valg af stemme og eksamenskontakten.
+// Læser kun efter et tryk og kun med en dansk stemme, som ligger på enheden, eller med sidens egen lydprøve.
+// Intet gemmes, og teksten sendes ingen steder. js/proev.js styrer eksemplerne under Funktioner.
 (() => {
   'use strict';
 
@@ -13,12 +13,16 @@
     'uden-ord': 'Hører du ikke noget? Vent lidt, eller se, om lyden er slået fra.',
     'stille': 'Jeg kan ikke finde en dansk stemme. Her er det uden lyd.',
     'fejl': 'Stemmen svarer ikke. Prøv igen.',
+    'lydfejl': 'Lyden kunne ikke hentes. Prøv igen.',
     'tryk': 'Tryk på Hør igen.',
     'slut': 'Færdig.',
     'stoppet': 'Stoppet.',
   };
   const EKSAMEN_TIL = 'Eksamenstilstand er slået til. Hjælp til mail er spærret.';
   const EKSAMEN_FRA = 'Eksamenstilstand er slået fra.';
+  const LAESER_SIDEN = 'Læser siden', MANGLER = 'Ikke i din browser', OPTAGELSE = 'Lyder ens i alle browsere', EGEN = 'Fra din egen enhed. Ikke med i Baymow.';
+  // Hvornår hvert ord begynder i lyd/talesyntese.m4a, i sekunder (målt). Skal passe til teksten i #proeve
+  const ORDTID = [0, .46, .66, 1, 1.3, 1.44, 1.82, 1.9, 2.04, 2.2, 2.5, 2.66, 2.94, 3.1, 3.2];
   const STOP = 'Stop', IGEN = 'Hør igen', STILLE = 'Se det uden lyd', STILLE_ALT = 'Se hele siden uden lyd';
   // Tider i millisekunder
   const MS = {
@@ -34,20 +38,21 @@
     besked: 8000,      // beskeden ved Stop står højst
   };
   const LUFT = 24;     // luft over overskriften, når siden ruller, i px
-  const BUND = 96;     // så meget fylder Stop nederst, i px
+  const BUND = 104;    // så meget fylder Stop nederst, i px
 
   // ---- Sidens dele -----------------------------------------------------------------------------
   const find = v => document.querySelector(v), alle = v => [...document.querySelectorAll(v)];
   const html = document.documentElement, status = find('#lydstatus'), stop = find('#stop'), plade = find('#plade'), besked = find('#lydbesked');
   const hoer = find('#hoer'), hoerAlt = find('#hoer-alt'), knapper = alle('[data-laes]');
-  const skrevet = new Map(knapper.map(k => [k, k.querySelector('.knap-tekst').textContent]));
+  const navneskilt = k => k.querySelector('.knap-tekst');
+  const skrevet = new Map(knapper.map(k => [k, navneskilt(k)?.textContent]));
   const roligt = matchMedia('(prefers-reduced-motion: reduce)');
   const tale = 'SpeechSynthesisUtterance' in window ? window.speechSynthesis : null;
 
   // Under hele besøget
-  let stemme = null, harLedt = !tale, harSetOrd = false, giverIkkeOrd = false, udenLyd = false, hoert = false;
+  let stemme = null, valgt = '', optagelse = null, harLedt = !tale, harSetOrd = false, giverIkkeOrd = false, udenLyd = false, hoert = false;
   // Under én oplæsning. "ytring" er løbenummeret: hændelser fra enhver anden ytring er forældede og ignoreres.
-  let laeser = false, ytring = null, koe = [], knap = null, afsnit, foelg = false, ordNu = false, sentKald = false;
+  let laeser = false, ytring = null, medOptagelse = false, koe = [], knap = null, afsnit, foelg = false, ordNu = false, sentKald = false;
   let rullet = { y: 0, til: 0 }, beskedUr = 0;
   let venter = false, stilleFra = 0, ure = [], vagt = 0, vaekkeure = [];
 
@@ -68,31 +73,63 @@
   }
 
   // ---- Stemmen ---------------------------------------------------------------------------------
-  // Kun dansk, kun lokal, aldrig en netstemme. Saras stemme og de forbedrede udgaver vælges først.
-  function findStemme() {
-    const point = v => (/sara/i.test(v.name) ? 2 : 0) + (/enhanced|forbedret|premium/i.test(v.name + v.voiceURI) ? 1 : 0);
-    const bedste = (tale?.getVoices() || [])
-      .filter(v => /^dan?([-_]|$)/i.test(v.lang) && v.localService === true && !/online|-network/i.test(v.name + v.voiceURI))
-      .sort((a, b) => point(b) - point(a))[0];
-    return stemme = bedste || stemme;
+  // Kun dansk, kun lokal, aldrig en netstemme. Den, den besøgende har valgt, ellers Sara og de forbedrede udgaver først.
+  const god = v => /enhanced|forbedret|premium/i.test(v.name + v.voiceURI);
+  const point = v => (v.voiceURI === valgt ? 9 : 0) + (/sara/i.test(v.name) ? 2 : 0) + (god(v) ? 1 : 0);
+  const danske = () => (tale?.getVoices() || [])
+    .filter(v => /^dan?([-_]|$)/i.test(v.lang) && v.localService === true && !/online|-network/i.test(v.name + v.voiceURI))
+    .sort((a, b) => point(b) - point(a));
+  const findStemme = () => stemme = danske()[0] || stemme;
+
+  const slags = v => /sara/i.test(v.name) ? (god(v) ? 'sara-god' : 'sara') : /magnus/i.test(v.name) ? 'magnus' : 'anden';
+  const kortNavn = v => v.name.replace(/^(Microsoft|Google|Apple)\s+/i, '').replace(/\s*[-(].*$/, '');
+
+  // Kortene under "Hør stemmerne": hvilke stemmer har browseren, og hvilken læser siden?
+  function opdaterStemmer() {
+    const fundne = danske(), liste = find('#stemmeliste');
+    fundne.filter(v => slags(v) === 'anden').slice(0, 2).forEach(v => {
+      if (alle('.stemme').some(k => k.dataset.uri === v.voiceURI)) return;
+      const kort = liste.lastElementChild.cloneNode(true), knappen = kort.querySelector('button');
+      delete kort.dataset.lyd;
+      Object.assign(kort.dataset, { stemme: 'anden', uri: v.voiceURI });
+      knappen.className = 'kugle k-lilla';
+      knappen.setAttribute('aria-label', 'Hør ' + (kort.querySelector('h3').textContent = kortNavn(v)));
+      kort.querySelector('p').textContent = EGEN;
+      liste.append(kort);
+      knapper.push(knappen);
+    });
+    for (const kort of alle('.stemme')) {
+      const { stemme: s, uri, lyd } = kort.dataset, v = fundne.find(v => uri ? v.voiceURI === uri : slags(v) === s);
+      const mangler = !lyd && !v && harLedt, bruges = !!v && v.voiceURI === stemme?.voiceURI;
+      kort.stemme = v;
+      kort.classList.toggle('mangler', mangler);
+      kort.classList.toggle('valgt', bruges);
+      kort.querySelector('button').disabled = mangler;
+      kort.querySelector('.stemme-status').textContent = lyd ? OPTAGELSE : bruges ? '✓ ' + LAESER_SIDEN : mangler ? MANGLER : '';
+    }
+    find('#stemmenavn').textContent = stemme ? `Du hører ${kortNavn(stemme)} fra din browser.` : '';
   }
 
   // Listen kan være tom i mange sekunder. Dukker stemmen op midt i en visning uden lyd, venter knapperne til bagefter.
   function kigEfterStemme() {
-    if (stemme || !findStemme()) return;
+    const foer = stemme;
+    findStemme();
+    opdaterStemmer();
+    if (foer || !stemme) return;
     if (venter) { venter = false; ryd(); sentKald = true; naeste(0); }
     else if (!laeser) { ryd(); opdaterKnapper(); melding('klar'); }
   }
 
   // ---- Tekst til tale --------------------------------------------------------------------------
   // Bogstav nr. i i talen svarer til et sted på skærmen. Et felt med data-say er ét stykke, som bliver gult på én gang.
+  // Tekst i en knap skal stå i sin egen <span>, ellers farver Safari den ikke.
   function byg(s) {
     const dele = [];
     let ord = '';
     const tag = (node, fra, tekst, helt) => { dele.push({ node, fra, ved: ord.length, helt }); ord += tekst; };
     const gaa = n => {
       if (n.nodeType === 3) for (const m of n.data.matchAll(/[^\u00AD]+/g)) tag(n, m.index, m[0].replace(/\s/g, ' '));
-      if (n.nodeType !== 1 || n.matches('button,[aria-hidden="true"]')) return;
+      if (n.nodeType !== 1 || (n !== s && n.matches('button:not(.ord),[aria-hidden="true"]'))) return;
       n.dataset.say ? tag(n, 0, n.dataset.say, true) : n.childNodes.forEach(gaa);
     };
     gaa(s);
@@ -118,7 +155,10 @@
   }
   function aktivtPar(node) {
     const navn = (node?.nodeType === 3 ? node.parentElement : node)?.closest('[data-par]')?.dataset.par;
-    alle('.par').forEach(p => p.classList.toggle('aktiv', p.dataset.par === navn));
+    alle('.par').forEach(p => {
+      p.classList.toggle('aktiv', p.dataset.par === navn);
+      if (navn) p.classList.toggle('vis', p.dataset.par === navn);   // det sidste par bliver stående
+    });
   }
   function malOrd(tekst, i, laengde) {
     const felt = tekst.felt(i, laengde);
@@ -130,22 +170,25 @@
   function opdaterKnapper() {
     if (!laeser) udenLyd = harLedt && !stemme;
     for (const k of knapper) {
-      const slags = k.dataset.laes;
+      const slags = k.dataset.laes, felt = navneskilt(k);
+      k.dataset.laeser = k === knap;
+      if (!felt) {                                        // en stemme eller et gult ord
+        if (slags !== 'stemme') continue;
+        const navn = k.closest('.stemme').querySelector('h3').textContent;
+        k.setAttribute('aria-label', k === knap ? STOP : 'Hør ' + navn);
+        continue;
+      }
       let tekst = skrevet.get(k), navn = '';
       if (slags === 'overskrift' && hoert) tekst = IGEN;
-      if (udenLyd) tekst = slags === 'alt' ? STILLE_ALT : slags === 'par' ? tekst.replace('Hør', 'Se') : STILLE;
+      if (udenLyd) tekst = slags === 'alt' ? STILLE_ALT : /linje|skaerm/.test(slags) ? tekst : STILLE;
       if (slags === 'afsnit') navn = (udenLyd ? STILLE : 'Hør afsnittet') + ': ' + ren(k.closest('section').querySelector('h2'));
-      if (slags === 'par') {
-        const par = ren(k.closest('.par').querySelector('.par-skrevet'));
-        navn = udenLyd ? `Se ${par} uden lyd` : `Hør ${par}`;
-      }
       if (k === knap) tekst = navn = STOP;
-      k.dataset.laeser = k === knap;
       if (navn) k.setAttribute('aria-label', navn); else k.removeAttribute('aria-label');
-      k.querySelector('.ikon-hoer use').setAttribute('href', udenLyd ? '#i-oeje' : '#i-hoer');
-      const felt = k.querySelector('.knap-tekst');
+      k.querySelector('.ikon-hoer use')?.setAttribute('href', udenLyd ? '#i-oeje' : '#i-hoer');
       if (felt.textContent !== tekst) felt.textContent = tekst;
     }
+    html.classList.toggle('laeser-linje', knap?.dataset.laes === 'linje');
+    find('#skrivefelt').classList.toggle('laeses', knap?.dataset.laes === 'skrevet');
   }
 
   // Stop-knappen forsvinder, når der er stille. Stod fokus på den, flyttes det til den nærmeste Hør-knap.
@@ -160,7 +203,8 @@
 
   // ---- Oplæsningen -----------------------------------------------------------------------------
   function ryd() {
-    if (ytring) { ytring = null; tale.cancel(); }
+    if (ytring) { ytring = null; optagelse?.pause(); tale?.cancel(); }
+    medScene(() => scene?.taler(false));
     venter = sentKald = ordNu = false;
     ure.forEach(clearTimeout); ure = []; vaekkeure = [];
     mal('saetning'); mal('ord'); aktivtPar();
@@ -178,9 +222,10 @@
   }
 
   // Kaldes direkte fra et tryk, så browseren tillader lyd.
-  function laes(saetninger, fraKnap, foelgMed) {
+  function laes(saetninger, fraKnap, foelgMed, medLyd = false) {
     if (!saetninger.length) return;
     ryd();
+    medOptagelse = medLyd;
     koe = saetninger; knap = fraKnap; foelg = foelgMed; afsnit = undefined; laeser = true;
     getSelection().removeAllRanges();                     // ellers ligger det blå oven på det gule
     html.classList.add('laeser');
@@ -189,7 +234,7 @@
     findStemme();
     udenLyd = harLedt && !stemme;
     opdaterKnapper();
-    if (stemme || udenLyd) { melding('klar'); return naeste(0); }
+    if (stemme || udenLyd || medLyd) { melding('klar'); return naeste(0); }
     venter = true;
     melding('leder');
     mal('saetning', hele(byg(koe[0])));
@@ -200,12 +245,35 @@
 
   function naeste(i) {
     let tekst;
-    while (koe[i] && !(synlig(koe[i]) && (tekst = byg(koe[i])).ord.trim())) i++;
+    if (koe[i]) aabn(koe[i].closest('.panel'));           // står sætningen under en anden funktion, vises den først
+    while (koe[i] && !(synlig(koe[i]) && (tekst = byg(koe[i])).ord.trim())) aabn(koe[++i]?.closest('.panel'));
     if (!koe[i]) return slut('slut');
     const ruller = rul(koe[i]);
     mal('ord'); mal('saetning', hele(tekst)); aktivtPar(koe[i]);
-    const begynd = () => udenLyd ? vis(tekst, i) : sig(tekst, i);
+    const begynd = () => { medScene(() => scene?.taler(true)); medOptagelse ? spil(tekst, i) : udenLyd ? vis(tekst, i) : sig(tekst, i); };
     if (ruller && i) ur(begynd, MS.rul); else begynd();   // den første sætning skal siges direkte i trykket
+  }
+
+  const ordI = tekst => [...tekst.ord.matchAll(/[\p{L}\p{N}]+(?:[-.,:'’][\p{L}\p{N}]+)*/gu)];
+
+  // Sidens egen lydprøve. Hentes først, når nogen trykker på den.
+  function spil(tekst, i) {
+    const lyd = optagelse ||= new Audio(knap.closest('.stemme').dataset.lyd), min = ytring = {}, ord = ordI(tekst);
+    let sidst = -1;
+    const gammel = () => ytring !== min;
+    const fejl = e => { if (!gammel()) slut(e?.name === 'NotAllowedError' ? 'tryk' : 'lydfejl'); };
+    const foelgLyden = () => {
+      if (gammel()) return;
+      const nu = ORDTID.findLastIndex(t => t <= lyd.currentTime);
+      if (nu !== sidst && ord[nu] && !lyd.paused) malOrd(tekst, ord[sidst = nu].index, ord[nu][0].length);
+      ur(foelgLyden, 30);
+    };
+    lyd.onended = () => { if (!gammel()) { ytring = null; naeste(i + 1); } };
+    lyd.onplaying = () => { clearTimeout(vagt); lyd.onplaying = null; foelgLyden(); };
+    lyd.onerror = () => { optagelse = null; fejl(); };
+    vagt = ur(fejl, MS.svar);
+    lyd.currentTime = 0;
+    lyd.play().catch(e => { if (e.name !== 'AbortError') fejl(e); });
   }
 
   // Én sætning er ét kald til stemmen.
@@ -245,14 +313,13 @@
     holdOeje(MS.svar, forsent ? 'tryk' : 'fejl');
     if (!ordNu && !giverIkkeOrd && !vaekkeure.length) vaekkeure = [ur(() => melding('vaagner'), MS.vaagner), ur(() => melding('uden-ord'), MS.udenOrd)];
     if (knap === hoer) hoert = true;
-    find('#stemmenote').classList.add('vis');
     tale.speak(u);
   }
 
   // Uden stemme: ét ord ad gangen i fast takt.
   function vis(tekst, i) {
     if (status.dataset.tilstand !== 'stille') { stilleFra = performance.now(); melding('stille'); }
-    const ord = [...tekst.ord.matchAll(/[\p{L}\p{N}]+(?:[-.,:'’][\p{L}\p{N}]+)*/gu)];
+    const ord = ordI(tekst);
     const skridt = k => {
       if (k === ord.length) return naeste(i + 1);
       malOrd(tekst, ord[k].index, ord[k][0].length);
@@ -270,7 +337,7 @@
     // Er siden stadig på vej, regnes der ud fra der, hvor den ender
     const brat = roligt.matches || document.hidden, nu = performance.now(), y = nu < rullet.til ? rullet.y : scrollY, flyt = scrollY - y;
     const ses = e => { const k = e.getBoundingClientRect(); return k.top + flyt >= 0 && k.bottom + flyt <= innerHeight - (k.left < stop.getBoundingClientRect().right ? BUND : 0); };
-    const h = nyt?.querySelector('h1,h2');
+    const h = nyt?.querySelector('.status,h2');
     let maal = skifter && knap === hoerAlt && h && !(nyt.id === 'top' && ses(h)) ? h : null, luft = LUFT;
     if (!maal && !ses(s)) { maal = s; luft = Math.min(innerHeight * .2, 160); }   // lidt af det foregående kan stadig ses
     if (!maal) return;
@@ -286,12 +353,20 @@
     alt: () => alle('.s'),
     afsnit: k => [...k.closest('section').querySelectorAll('.s')],
     brev: () => alle('#tal .s').filter(s => s.querySelector('[data-par]')),
-    par: k => [...k.closest('.par').querySelectorAll('.par-sagt')],
+    par: k => alle(`.par[data-par="${k.dataset.par}"] .par-sagt`),
+    stemme: () => [find('#proeve')],
+    demo: k => alle(k.dataset.tekst),
+    linje: k => [...k.closest('.panel').querySelectorAll('.linje[aria-pressed="true"] .d')],
+    skaerm: () => window.BaymowProev?.fang() || [],
+    skrevet: () => window.BaymowProev?.skrevet() || [],
   };
 
   function tryk(k) {
     if (k === knap) return slut('stoppet');
-    laes(saetningerTil[k.dataset.laes](k), k, /^(alt|afsnit|brev)$/.test(k.dataset.laes));
+    const slags = k.dataset.laes, kort = slags === 'stemme' && k.closest('.stemme');
+    if (kort?.stemme) { stemme = kort.stemme; valgt = stemme.voiceURI; opdaterStemmer(); }
+    if (slags === 'par') { mal('ord'); aktivtPar(k); }
+    laes(saetningerTil[slags](k), k, /^(alt|afsnit|brev)$/.test(slags), !!kort && !kort.stemme);
     if (k === hoer || k === hoerAlt) trykPladen();
   }
 
@@ -300,13 +375,22 @@
     const g = getSelection();
     if (g.isCollapsed) return [];
     const valgt = g.getRangeAt(0);
-    return alle('.s,.par-sagt,.saadan h3,.maerkat:not(.net),.fod p').filter(s => {
+    return alle('.s,.d,.par-sagt,.fod p').filter(s => {
       if (!valgt.intersectsNode(s) || !synlig(s)) return false;
       const r = valgt.cloneRange();
       if (!s.contains(r.startContainer)) r.setStart(s, 0);
       if (!s.contains(r.endContainer)) r.setEnd(s, s.childNodes.length);
       return r.toString().trim();
     });
+  }
+
+  // ---- Funktionerne: én er åben ad gangen --------------------------------------------------------
+  function aabn(panel, fane) {
+    if (!panel || panel.previousElementSibling.getAttribute('aria-expanded') === 'true') return;
+    const foer = fane?.getBoundingClientRect().top;
+    if (laeser && knap && !panel.contains(knap) && knap.closest('.panel')) slut('stoppet');
+    alle('.fane').forEach(f => f.setAttribute('aria-expanded', f.nextElementSibling === panel));
+    if (fane) scrollBy({ top: fane.getBoundingClientRect().top - foer, behavior: 'instant' });   // knappen bliver under fingeren
   }
 
   // ---- Pladen ----------------------------------------------------------------------------------
@@ -328,13 +412,15 @@
   // ---- Tryk og taster --------------------------------------------------------------------------
   document.addEventListener('click', e => {
     if (e.detail > 1) return e.preventDefault();          // et dobbeltklik er ét tryk, også under Stop
-    if (e.target.closest('a,summary,#eksamen-kontakt')) foelg = false;
+    if (e.target.closest('a,summary,#eksamen-kontakt,.fane')) foelg = false;
     if (e.target.closest('#stop')) return laeser && slut('stoppet');
     if (e.target.closest('#plade')) return tryk(hoer);
     const k = e.target.closest('[data-laes]');
     if (k) return tryk(k);
-    const raekke = e.target.closest('.par');              // hele taleparret kan trykkes, men tekst kan stadig markeres
-    if (raekke && getSelection().isCollapsed) tryk(raekke.querySelector('[data-laes]'));
+    const fane = e.target.closest('.fane');
+    if (fane) return aabn(fane.nextElementSibling, fane);
+    const kort = e.target.closest('.stemme:not(.mangler)');   // hele kortet kan trykkes, men tekst kan stadig markeres
+    if (kort && getSelection().isCollapsed) tryk(kort.querySelector('button'));
   });
 
   document.addEventListener('keydown', e => {
@@ -342,15 +428,21 @@
     if (e.key === 'Escape' && laeser) return slut('stoppet');
     if (/^(Tab|Arrow(Up|Down)|Page(Up|Down)|Home|End)$/.test(e.key) || (e.key === ' ' && !e.target.closest('button,summary'))) foelg = false;
     // ⌃⌥S som i appen. AltGraph er AltGr på andre tastaturer og hører til skrivning.
+    if (!e.repeat) medScene(() => scene?.tast(e.key === 'Control' ? 0 : e.key === 'Alt' ? 1 : e.code === 'KeyS' && e.ctrlKey ? 2 : -1, true));
     if (e.code !== 'KeyS' || !e.ctrlKey || !e.altKey || e.metaKey || e.shiftKey || e.repeat || e.getModifierState('AltGraph')) return;
-    const valgt = markerede(), h1 = find('h1').getBoundingClientRect();
+    const valgt = markerede(), ses = e => { const k = e?.getBoundingClientRect(); return k && k.height && k.bottom > 0 && k.top < innerHeight; };
+    const linje = alle('[data-laes="linje"]').find(ses);
     if (valgt.length) { laes(valgt, null, false); trykPladen(); }
     else if (laeser) slut('stoppet');
-    else if (getSelection().isCollapsed && h1.bottom > 0 && h1.top < innerHeight) tryk(hoer);
+    else if (getSelection().isCollapsed && ses(find('h1'))) tryk(hoer);
+    else if (getSelection().isCollapsed && linje) tryk(linje);
     else return;                                          // siden svarer ikke, så tasterne røres ikke
     e.preventDefault();
   });
 
+  const slip = () => medScene(() => [0, 1, 2].forEach(i => scene?.tast(i, false)));
+  document.addEventListener('keyup', slip);
+  addEventListener('blur', slip);
   addEventListener('wheel', e => { if (e.deltaY && !e.ctrlKey) foelg = false; }, { passive: true });
   addEventListener('touchmove', () => { foelg = false; }, { passive: true });
   addEventListener('focusin', () => { besked.hidden = true; });   // må ikke dække det, der får fokus
@@ -371,12 +463,16 @@
   plade.dataset.billede = 'tekst';
   findStemme();
   opdaterKnapper();
+  opdaterStemmer();
   melding('klar');
   tale?.addEventListener?.('voiceschanged', kigEfterStemme);
   if (tale && !stemme) {
     const leder = setInterval(() => { kigEfterStemme(); if (stemme || performance.now() > MS.opgiv) clearInterval(leder); }, 250);
-    setTimeout(() => { harLedt = true; if (!laeser) opdaterKnapper(); }, MS.led);
-  }
+    setTimeout(() => { harLedt = true; opdaterStemmer(); if (!laeser) opdaterKnapper(); }, MS.led);
+  } else harLedt = true;
+  opdaterStemmer();
   if (document.readyState === 'complete') startScene(); else addEventListener('load', startScene);
+  setTimeout(() => html.classList.add('klar'), 400);      // først nu må knapperne bevæge sig
+  window.Baymow = { aabn, stop: () => laeser && slut('stoppet'), tryk };
   window.BaymowKlar = true;                               // ellers skjuler js/start.js knapperne igen
 })();

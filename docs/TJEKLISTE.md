@@ -3,17 +3,23 @@
 Opdateret 26. december 2026.
 
 ## Test nu: Hjemmesiden (AP-86)
-Siden ligger kun på din Mac. Den bliver først offentlig, når du siger ja. Sæt lyden til.
+Hjemmesiden er ikke slået til på nettet. Det sker først, når du siger ja. Sæt lyden til.
 - [ ] Åbn siden i Safari:
 
   ```bash
   open -a Safari ~/baymow/site/index.html
   ```
-- [ ] Tryk **Hør**. Går tasterne ned, og bliver tekstlinjerne til en lydbølge? Siger stemmen "Baymow" rigtigt?
-- [ ] Tryk **Hør hele siden**. Kan du følge med i det gule hele vejen? Er det rart eller forstyrrende, når siden ruller?
-- [ ] Prøv kontakten under **Skal du til eksamen?**. Er det tydeligt, hvad der er spærret?
-- [ ] Åbn felterne "Godt at vide". Passer det, der står?
-- [ ] Er farverne rigtige, både lyst og mørkt? Siden følger Macens udseende.
+- [ ] Er bunden hvid nok, og er siden mindre rodet nu?
+- [ ] Bevæg musen over den orange plade: den drejer lidt. Tryk **Hør**: bølgen svinger, mens stemmen læser.
+- [ ] Tryk på **kl. 14.30** og de andre gule felter. Siger stemmen det rigtigt?
+- [ ] Gå ned til **Vælg det, du vil bruge**. Prøv alle syv funktioner. Er det tydeligt, hvad hver af dem gør?
+- [ ] Gå ned til **Hør stemmerne**. Tryk på hver stemme. Er **Talesyntese** god nok til at være med på siden?
+- [ ] Åbn også siden i Chrome. Der skulle være flere stemmer at vælge mellem end i Safari:
+
+  ```bash
+  open -a "Google Chrome" ~/baymow/site/index.html
+  ```
+- [ ] Tryk **Hør hele siden**. Er det rart eller forstyrrende, at siden ruller og selv skifter funktion?
 - [ ] Beslut, om siden må blive offentlig.
 
 ## Test nu: Siden Funktioner (AP-85)

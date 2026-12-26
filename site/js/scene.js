@@ -1,6 +1,7 @@
 /* Baymows plade i 3D: tekstlinjer bliver til lydbølgen, når tasterne trykkes ned.
    Egen kode i WebGL2, intet bibliotek. Mangler filen, eller fejler den, står stillbillederne der stadig.
-   Brug: const scene = BaymowScene.start(pladen);  scene.tryk(); */
+   Pladen drejer efter musen, bølgen svinger, mens der læses, og ⌃ ⌥ S på tastaturet trykker på tasterne.
+   Brug: const scene = BaymowScene.start(pladen);  scene.tryk();  scene.taler(true);  scene.tast(0, true); */
 (() => {
   'use strict';
 
@@ -12,6 +13,8 @@
   const MIDTE = -1.75, AFSTAND = .72;                                  // bølgens plads på pladen
   const TRYK = .36;                                                    // så langt går en tast ned
   const KAMERA = { afstand: 34, felt: .3, haeldning: .98, drejning: -.13, mod: [0, .1, .7] };
+  const DREJ = [.3, .16], START = [-1.5, .9];                          // så meget følger pladen musen; stillingen, den svinger ind fra
+  const SVING = .42;                                                   // så meget svinger bølgen, mens der læses
   const SLUT = 880, NED = 3.5;                                         // forløbets ms; vejen tilbage går 3,5 gange så hurtigt
 
   // Tegnene på tasterne er vores egne streger [x, z, x, z], så ingen skrifttype er i brug
@@ -152,6 +155,8 @@ void main() {
     let prog, samtidig, sted, dele, klar = false, raf = 0, sidst = 0, synlig = true, del = 1, gammelt = true;
     // t: hvor langt stregerne er (0 = tekst, SLUT = bølge). vej: 1 = mod bølgen, -1 = mod teksten. ur: ms siden tryk på tasterne
     let t = plade.dataset.billede === 'lyd' ? SLUT : 0, vej = 0, igen = false, ur = Infinity, ned = [0, 0, 0];
+    // vip: pladens drejning nu og hvor den skal hen (-1 til 1). lyd: hvor kraftigt bølgen svinger. tid: til bølgen
+    let vip = rolig.matches ? [0, 0] : [...START], mod = [0, 0], taler = false, lyd = 0, tid = 0, holdt = [false, false, false];
 
     function byg() {
       gl.getError(); samtidig = gl.getExtension('KHR_parallel_shader_compile');
@@ -189,14 +194,18 @@ void main() {
       const taet = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2), b = Math.round(plade.clientWidth * taet), h = Math.round(plade.clientHeight * taet);
       if (!b || !h) return;
       if (laerred.width !== b || laerred.height !== h) { laerred.width = b; laerred.height = h; }
-      const { afstand, felt, haeldning: p, drejning: d, mod } = KAMERA, r = afstand / Math.min(1, b / h);
+      const { afstand, felt, mod } = KAMERA, p = KAMERA.haeldning - vip[1] * DREJ[1], d = KAMERA.drejning - vip[0] * DREJ[0], r = afstand / Math.min(1, b / h);
       const oeje = [mod[0] + Math.sin(d) * Math.cos(p) * r, mod[1] + Math.sin(p) * r, mod[2] + Math.cos(d) * Math.cos(p) * r];
       const til = (navn, type, ...v) => gl['uniform' + type](sted[navn] ??= gl.getUniformLocation(prog, navn), ...v);
       const saet = (slags, x, y, z, straek = 0, akse = 0) => {
         til('slags', '1i', slags); til('sted', '3f', x, y, z); til('straek', '1f', straek); til('akse', '1i', akse);
         gl.bindVertexArray(dele[slags][0]); gl.drawElements(gl.TRIANGLES, dele[slags][1], gl.UNSIGNED_SHORT, 0);
       };
-      const dybde = ned.map(x => blid(x) * TRYK), streger = ORD.map((o, i) => streg(o, PLADS[i], t));
+      const dybde = ned.map(x => blid(x) * TRYK), streger = ORD.map((o, i) => {
+        const s = streg(o, PLADS[i], t), n = PLADS[i];
+        if (s.akse === 2) s.halv *= 1 + lyd * SVING * (Math.sin(tid / 90 + n * 1.9) * .6 + Math.sin(tid / 57 - n * 2.7) * .4);
+        return s;
+      });
       gl.viewport(0, 0, b, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       til('vp', 'Matrix4fv', false, kamera(oeje, mod, felt, b / h)); til('oeje', '3fv', oeje);
       til('flade', '2f', b, h); til('punkt', '1f', 1.4 * Math.tan(felt / 2) / h);
@@ -216,11 +225,13 @@ void main() {
       if (vej > 0 && (t += dt) >= SLUT) { t = SLUT; vej = 0; }
       if (vej < 0 && (t -= dt * NED) <= 180) { t = 0; vej = igen ? 1 : 0; igen = false; }
       ned = ned.map((x, i) => { // ned på 100 ms, op på 120 ms
-        const nede = ur >= 70 * i && (vej < 0 || vej > 0 && t < 330 + 30 * i);
+        const nede = holdt[i] || ur >= 70 * i && (vej < 0 || vej > 0 && t < 330 + 30 * i);
         return klem(x + (nede ? dt / 100 : -dt / 120));
       });
+      vip = vip.map((x, i) => Math.abs(mod[i] - x) < .002 ? mod[i] : x + (mod[i] - x) * (1 - Math.exp(-dt / 160)));
+      lyd = klem(lyd + (taler ? dt : -dt) / 220); tid += dt;
     }
-    const igang = () => vej || ned.some(x => x);
+    const igang = () => vej || ned.some((x, i) => x !== +holdt[i]) || vip.some((x, i) => x !== mod[i]) || taler || lyd;
     function billede(nu) {
       raf = 0;
       if (igang()) { skridt(sidst ? Math.min(33, Math.max(0, nu - sidst)) : 16); gammelt = true; }
@@ -233,12 +244,12 @@ void main() {
     // Spring direkte til der, hvor bevægelsen var på vej hen
     function hop() {
       if (vej > 0 || igen) t = SLUT; else if (vej < 0) t = 0;
-      vej = 0; igen = false; ur = Infinity; ned = [0, 0, 0]; sidst = 0; gammelt = true; bed();
+      vej = 0; igen = false; ur = Infinity; ned = [0, 0, 0]; sidst = 0; vip = [...mod = [0, 0]]; lyd = 0; holdt = [false, false, false]; gammelt = true; bed();
     }
     // Reduceret bevægelse eller skjult fane: ingen mellembilleder
     function videre() {
       if (klar && (!synlig || document.hidden)) stop();
-      if (igang() && (document.hidden || !klar || rolig.matches)) hop(); else bed();
+      if (igang() && (document.hidden || !klar || rolig.matches)) { const t = taler; taler = false; if (igang()) hop(); taler = t && !rolig.matches; } else bed();
     }
     function stop() { cancelAnimationFrame(raf); raf = 0; }
 
@@ -251,9 +262,23 @@ void main() {
     (function taethed() { // zoom eller en anden skærm
       matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { gammelt = true; bed(); taethed(); }, { once: true });
     })();
+    // Pladen drejer lidt mod musen. Kun med mus, og kun når den besøgende gerne vil have bevægelse
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const omraade = plade.closest('section') || plade;
+      omraade.addEventListener('pointermove', e => {
+        if (rolig.matches) return;
+        const r = plade.getBoundingClientRect(), k = v => Math.max(-1, Math.min(1, v));
+        mod = [k((e.clientX - r.left - r.width / 2) / innerWidth * 1.8), k((e.clientY - r.top - r.height / 2) / innerHeight * 1.8)]; bed();
+      }, { passive: true });
+      omraade.addEventListener('pointerleave', () => { mod = [0, 0]; bed(); });
+    }
     byg();
 
     return {
+      // Bølgen svinger, mens der læses
+      taler(ja) { taler = ja && !rolig.matches; bed(); },
+      // En tast holdes nede på tastaturet: 0 er control, 1 er option, 2 er S
+      tast(i, ja) { if (i >= 0 && holdt[i] !== ja && !rolig.matches) { holdt[i] = ja; bed(); } },
       // Tasterne ned, og teksten bliver til lyd. Står bølgen der allerede, lægger stregerne sig først
       tryk() { ur = 0; igen = t > 180; vej = igen ? -1 : 1; videre(); },
       tilLyd() { if (vej < 0) igen = true; else if (t < SLUT) vej = 1; videre(); },

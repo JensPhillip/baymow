@@ -1,63 +1,67 @@
 /* Baymows hjemmeside
    Farver og mål, du kan få lyst til at ændre, står øverst.
-   Blå = markeret tekst. Gul = lyd. Orange-pink = Baymow. */
+   Bunden er hvid. Kun det, man kan bruge, har farve:
+   Gul = lyd. Blå = markeret tekst. Orange-pink = Baymow. */
 
 :root {
   color-scheme: light dark;
 
   /* Lyse farver */
-  --side: #FBFAF7;        /* sidens bund */
-  --flade: #F1EEE8;       /* fold ud og eksamensfeltet */
-  --ark: #FFFFFF;         /* brevet og tasterne */
-  --varm: #EDD1B0;        /* båndet bag brevet */
-  --blaek: #1F1B16;       /* tekst og knapkanter */
-  --daemp: #564D43;       /* rolig tekst */
-  --kant: #7A6D59;        /* kanter på taster og kontakt */
+  --side: #FFFFFF;        /* sidens bund */
+  --ark: #FFFFFF;         /* kort og vinduer */
+  --svag: #F4F4F7;        /* fold ud og rolige knapper */
+  --blaek: #17171B;       /* tekst */
+  --daemp: #55555F;       /* rolig tekst */
+  --kant: #82828E;        /* kanter på det, man kan trykke på */
+  --skille: #E4E4EA;      /* tynde streger, kun pynt */
   --link: #0B4FC0;
   --fokus: #0B4FC0;
   --mark: #BBD9FF;        /* markeret tekst */
   --markkant: #0B4FC0;
-  --lyd: #FFD84D;         /* ordet, der siges, og den gule knap */
-  --lydkant: #1F1B16;
-  --saet: #FFF0B8;        /* sætningen, der læses */
+  --lyd: #FFD84D;         /* ordet, der siges, og de gule knapper */
+  --lydkant: #17171B;
+  --lydsvag: #FFF1B3;     /* ord, man kan trykke på og høre */
+  --saet: #FFF1B3;        /* sætningen, der læses */
   --saetstreg: #7A5900;
-  --ok: #1A6130;
+  --ok: #17612D;
   --spaer: #B3140A;
-  --skille: #DDD6CA;      /* tynde streger mellem rækker, kun pynt */
-  --moerk: #1F1B16;       /* knappen, mens der læses */
+  --moerk: #17171B;       /* knappen, mens der læses */
   --moerktekst: #FFFFFF;
-  --tastside: #E4DCCF;    /* tasternes forkant */
+  --tastside: #DCDCE3;    /* tasternes forkant */
+  --skygge: 0 1px 2px rgb(20 20 40 / .06), 0 18px 40px -18px rgb(20 20 40 / .22);
 
   /* Mål */
   --margen: clamp(1.25rem, 4vw, 2.5rem);
-  --luft: clamp(4.5rem, 9vw, 8rem);
-  --hoejre: 40%;                          /* højre spalte, ens i alle afsnit */
+  --luft: clamp(5.5rem, 12vw, 10rem);
+  --rund: 1.75rem;
   --kurve: cubic-bezier(.23, 1, .32, 1);
+  --fjeder: linear(0, .36 9%, .84 20%, 1.06 32%, 1.08 40%, 1.01 60%, .995 75%, 1);
   /* Skærmbredder står i em (900 px = 56.25em), så siden også følger browserens egen skriftstørrelse */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --side: #181613;
-    --flade: #24211C;
-    --ark: #2C2822;
-    --varm: #3D2C19;
-    --blaek: #F5EDE2;
-    --daemp: #C9BFB1;
-    --kant: #94886F;
+    --side: #101013;
+    --ark: #1C1C21;
+    --svag: #1F1F25;
+    --blaek: #F4F4F6;
+    --daemp: #B9B9C4;
+    --kant: #8C8C99;
+    --skille: #33333B;
     --link: #9CC2FF;
     --fokus: #9CC2FF;
     --mark: #1D4A86;
     --markkant: #9CC2FF;
-    --lydkant: #F5EDE2;
-    --saet: #4A3B12;
+    --lydkant: #F4F4F6;
+    --lydsvag: #4A3D12;
+    --saet: #4A3D12;
     --saetstreg: #FFD84D;
     --ok: #7FD79A;
     --spaer: #FFA197;
-    --skille: #3B362E;
-    --moerk: #181613;
-    --moerktekst: #F5EDE2;
-    --tastside: #4A4336;
+    --moerk: #F4F4F6;
+    --moerktekst: #17171B;
+    --tastside: #3B3B45;
+    --skygge: 0 18px 40px -18px rgb(0 0 0 / .7);
   }
 }
 
@@ -72,33 +76,36 @@ body {
   background: var(--side);
   color: var(--blaek);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(1.25rem, 1.19rem + .3vw, 1.5rem);
+  font-size: clamp(1.25rem, 1.19rem + .25vw, 1.4rem);
   line-height: 1.6;
-  letter-spacing: .02em;
+  letter-spacing: .015em;
   word-spacing: .06em;
   overflow-wrap: break-word;
 }
 
-h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
-p { max-width: 26em; text-wrap: pretty; }
+p { max-width: 27em; text-wrap: pretty; }
 h2, h3 { font-weight: 700; letter-spacing: 0; }
-h2 { font-size: clamp(1.75rem, 1.5rem + 1.25vw, 2.5rem); line-height: 1.2; max-width: 18em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem); line-height: 1.2; }
 h3 { font-size: 1.15em; line-height: 1.35; }
 
 a { color: var(--link); text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
 :focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; }
 
-.indre { max-width: calc(75rem + 2 * var(--margen)); margin-inline: auto; padding-inline: var(--margen); }
-.lille { font-size: 1.125rem; line-height: 1.5; color: var(--daemp); text-wrap: balance; }
+.indre { max-width: calc(74rem + 2 * var(--margen)); margin-inline: auto; padding-inline: var(--margen); }
+.lille, .note, .fodnote { font-size: 1.125rem; line-height: 1.5; color: var(--daemp); }
+.under { margin-top: 1.75rem; }
+.mere { margin-top: .9rem; }
 
-.skjult {
+.skjult, .rund .knap-tekst {
   position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
 }
+[hidden] { display: none !important; }
 
 /* Uden JavaScript vises ingen knapper, der ikke kan noget */
-html:not(.js) .kun-js { display: none; }
+html:not(.js) .kun-js { display: none !important; }
 
 /* Ikoner: egne streger i tekstens farve */
 .ikonlager { position: absolute; width: 0; height: 0; }
@@ -115,116 +122,113 @@ html:not(.js) .kun-js { display: none; }
 
 /* ---------- Knapper ---------- */
 
+button { font: inherit; letter-spacing: inherit; word-spacing: inherit; color: inherit; touch-action: manipulation; }
+
 .knap {
   display: inline-flex; align-items: center; gap: .55em; max-width: 100%;
-  min-height: 3rem; padding: .35rem 1.15rem;
-  border: 2px solid var(--blaek); border-radius: 1rem;
-  background: transparent; color: var(--blaek);
-  font: inherit; font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: inherit; word-spacing: inherit;
-  text-align: left; cursor: pointer; -webkit-user-select: none; user-select: none; touch-action: manipulation;
+  min-height: 3rem; padding: .35rem 1.2rem;
+  border: 2px solid var(--kant); border-radius: 2rem;
+  background: var(--ark); color: var(--blaek);
+  font-size: 1.125rem; font-weight: 600; line-height: 1.3;
+  text-align: left; cursor: pointer; -webkit-user-select: none; user-select: none;
 }
-.stor { min-height: 3.5rem; padding-inline: 1.4rem; font-size: min(1em, 1.4rem); }
-.gul { background: var(--lyd); color: #1F1B16; border-color: #1F1B16; }
-@media (prefers-color-scheme: dark) { .gul { border-color: var(--lyd); } }
+.stor { min-height: 3.75rem; padding-inline: 1.6rem; font-size: min(1.05em, 1.5rem); }
+.gul, .rund { background: var(--lyd); color: #17171B; border-color: var(--lyd); }
+.rund { justify-content: center; flex: none; width: 3.25rem; height: 3.25rem; padding: 0; border-radius: 50%; }
+.rund .ikon { width: 1.65rem; height: 1.65rem; }
 
 .ikon-stop, [data-laeser="true"] .ikon-hoer { display: none; }
 [data-laeser="true"] .ikon-stop { display: block; }
-.knap[data-laeser="true"], #stop { background: var(--moerk); color: var(--moerktekst); border-color: var(--blaek); }
+.knap[data-laeser="true"], #stop { background: var(--moerk); color: var(--moerktekst); border-color: var(--moerk); }
 
 /* Den faste Stop-knap. Vises kun, mens der læses */
-#stop {
-  position: fixed; z-index: 2; left: max(var(--margen), env(safe-area-inset-left));
-  bottom: calc(1rem + env(safe-area-inset-bottom)); box-shadow: 0 0 0 4px var(--side);
-}
-#stop[hidden] { display: none; }
+#stop, #lydbesked { position: fixed; z-index: 2; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom)); translate: -50% 0; }
+#stop { box-shadow: 0 0 0 4px var(--side), var(--skygge); white-space: nowrap; }
 #lydbesked {
-  position: fixed; z-index: 2; left: calc(max(var(--margen), env(safe-area-inset-left)) + 9.5rem); right: var(--margen); bottom: calc(1rem + env(safe-area-inset-bottom));
-  width: fit-content; min-height: 3.5rem; padding: .8rem 1.1rem; border: 2px solid var(--kant); border-radius: 1rem; background: var(--side); font-size: 1.125rem; line-height: 1.4;
+  width: max-content; max-width: calc(100vw - 2 * var(--margen)); padding: .8rem 1.3rem;
+  border: 2px solid var(--kant); border-radius: 1.5rem; background: var(--ark); box-shadow: var(--skygge); font-size: 1.125rem; line-height: 1.4;
 }
-@media (max-width: 29.9em) {
-  #lydbesked { left: var(--margen); min-height: 0; padding: .5rem .9rem; }
-  .laeser #lydbesked { bottom: calc(5rem + env(safe-area-inset-bottom)); }   /* over Stop */
-}
-#lydbesked[hidden] { display: none; }
+.laeser #lydbesked { bottom: calc(6rem + env(safe-area-inset-bottom)); }   /* over Stop */
 /* Lave vinduer, fx en telefon på siden eller 200 % zoom: mindre Stop og besked */
-@media (max-height: 479px) { #stop, #lydbesked { min-height: 3rem; padding-block: .5rem; bottom: calc(.5rem + env(safe-area-inset-bottom)); } }
-.laeser { scroll-padding-bottom: 6rem; }   /* så Stop aldrig dækker det, der har fokus */
+@media (max-height: 479px) {
+  #stop { min-height: 3rem; bottom: calc(.5rem + env(safe-area-inset-bottom)); }
+  #lydbesked { padding-block: .4rem; } .laeser #lydbesked { bottom: calc(4rem + env(safe-area-inset-bottom)); }
+}
+.laeser { scroll-padding-bottom: 6.5rem; }   /* så Stop aldrig dækker det, der har fokus */
+
+/* Små bølger ved Stop */
+.boelger { display: inline-flex; align-items: center; gap: .16em; height: 1.2em; margin-left: .3em; }
+.boelger i { width: .16em; height: 100%; border-radius: 1em; background: var(--lyd); scale: 1 .4; }
+.boelger i:nth-child(even) { scale: 1 .85; }
+@media (prefers-color-scheme: dark) { .boelger i { background: #9A6B00; } }
 
 /* ---------- Toplinje ---------- */
 
-.toplinje { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-block: .9rem; font-size: 1.125rem; line-height: 1.35; }
-.navn { display: flex; align-items: center; gap: .6rem; font-size: 1.35rem; font-weight: 700; letter-spacing: 0; }
+.toplinje { display: flex; align-items: center; gap: 1.5rem; padding-block: 1.1rem; font-size: 1.125rem; line-height: 1.35; }
+.navn { display: flex; align-items: center; gap: .65rem; font-size: 1.35rem; font-weight: 700; letter-spacing: 0; }
 .maerke { width: 2.5rem; height: 2.5rem; }
-.status { display: flex; align-items: center; gap: .6rem; padding: .35rem .95rem .35rem .7rem; border: 2px solid var(--kant); border-radius: 1.4rem; font-weight: 600; }
-.status .s, .kort .s, .top-om .s, section > p .s { display: inline-block; }   /* linjer brydes helst mellem sætninger */
-@media (max-width: 29.9em), (min-width: 56.25em) and (max-width: 67.9em) { .status .s { display: block; } }
-section > p .s, .top-om .s { text-wrap: balance; }
 .menu { display: none; }
 @media (min-width: 56.25em) {
-  .toplinje { flex-wrap: nowrap; }
-  .menu { display: flex; flex: none; margin-left: auto; margin-right: -.6rem; }
-  .menu a { padding: .7rem .6rem; color: var(--blaek); text-decoration-color: transparent; border-radius: .6rem; }
+  .menu { display: flex; margin-left: auto; margin-right: -.9rem; }
+  .menu a { padding: .6rem .9rem; color: var(--blaek); text-decoration: none; border-radius: 2rem; }
 }
 
 /* ---------- 1. Top ---------- */
 
-#top { padding-top: clamp(.25rem, 1.5vh, 1.25rem); }
+#top { padding-top: clamp(.5rem, 3vh, 2rem); }
 
-h1 { font-size: clamp(2.375rem, 1.2rem + 6.2vw, 4rem); line-height: 1.16; font-weight: 700; letter-spacing: 0; word-spacing: 0; text-wrap: balance; }
+.status { display: inline-block; padding: .3rem 1rem; border: 2px solid var(--skille); border-radius: 1.4rem; font-size: 1.125rem; font-weight: 600; line-height: 1.4; color: var(--daemp); }
+.status .s, .kort .s, section > p .s, .to p .s { display: inline-block; }   /* linjer brydes helst mellem sætninger */
+section > p .s, .to p .s { text-wrap: balance; }
+
+h1 { margin-top: 1.5rem; font-size: clamp(2.75rem, 1.4rem + 6vw, 5.5rem); line-height: 1.18; font-weight: 700; letter-spacing: 0; word-spacing: 0; }
 
 /* Overskriften ser ud som tekst, der er markeret: blåt felt med en streg i hver ende */
 .felt { margin-left: -.05em; border: solid var(--markkant); border-width: 0 .05em; background: var(--mark); }
 .felt .s { position: relative; }   /* bogstaverne ligger altid oven på det blå */
 .laeser-overskrift .felt { background: none; border-color: transparent; }
 
-.top-tekst { margin-top: 1rem; }
-.kort { font-size: 1.1em; }
-@media (max-width: 29.9em) { .kort .s { display: block; } .top-plade { margin-top: -1rem; } }
-.knapper { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; margin-top: 1rem; }
-#lydstatus { min-height: 3em; margin-top: .75rem; font-size: 1.125rem; line-height: 1.5; }
-#stemmenote { margin-top: .75rem; visibility: hidden; }
-#stemmenote.vis { visibility: visible; }
+.kort { margin-top: 1.5rem; font-size: 1.15em; line-height: 1.5; }
+.knapper { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 
-.plade { position: relative; width: min(100%, 24rem); aspect-ratio: 1; }
+/* Status og stemmens navn deler plads, så intet flytter sig */
+.lydlinje { display: grid; margin-top: 1.1rem; min-height: 3.4rem; font-size: 1.125rem; line-height: 1.5; }
+.lydlinje p { grid-area: 1 / 1; }
+#stemmenote { color: var(--daemp); }
+#lydstatus:is([data-tilstand="klar"], [data-tilstand="laeser"], [data-tilstand="slut"], [data-tilstand="stoppet"]) { opacity: 0; pointer-events: none; }
+#lydstatus:not([data-tilstand="klar"], [data-tilstand="laeser"], [data-tilstand="slut"], [data-tilstand="stoppet"]) + #stemmenote { visibility: hidden; }
+
+.plade { position: relative; width: min(100%, 24rem); margin-inline: auto; aspect-ratio: 1; }
 .js .plade { cursor: pointer; }
 .plade img, .plade canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .plade canvas, .plade-tekst, .js .plade[data-billede="tekst"] .plade-lyd, .har-3d picture { visibility: hidden; }
 .js .plade:not(.har-3d)[data-billede="tekst"] .plade-tekst, .plade.har-3d canvas { visibility: visible; }
-.top-om { margin-top: 1rem; }
+.top-plade .lille { margin: -.75rem auto 0; text-align: center; }
 
-@media (min-width: 43.75em) {
-  .kort { font-size: 1.35em; line-height: 1.45; }
-  .kort .s { display: block; }
-  #top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: clamp(1.5rem, 4vw, 4rem); }
-  #top h1 { grid-column: 1 / -1; }
-  .top-tekst { margin-top: clamp(1.25rem, 5vh, 3rem); }
-  .knapper { margin-top: 1.5rem; }
-  .top-plade { grid-column: 2; grid-row: 2 / 4; }
-  .plade { width: min(100%, clamp(18rem, 100svh - 15rem, 34rem)); margin-inline: auto; }
-  .top-plade .lille, #stemmenote { width: min(100%, clamp(18rem, 100svh - 15rem, 34rem)); max-width: none; margin-inline: auto; text-align: center; }
-  .top-plade .lille { position: relative; margin-top: -1.25rem; }   /* billedet har selv luft forneden */
-  #stemmenote { grid-column: 2; margin-top: .15rem; text-wrap: pretty; }
-}
 @media (min-width: 56.25em) {
-  h1 { font-size: clamp(3.75rem, calc((100vw - 5rem) / 12.6), 5.6rem); }
-  #top { grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); }
+  #top { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; min-height: min(100svh - 5rem, 46rem); }
+  .plade { width: min(100%, 100svh - 9rem, 36rem); min-width: 18rem; }
+  .top-plade .lille { margin-top: -1.75rem; }   /* billedet har selv luft forneden */
 }
 
 /* ---------- Fælles for afsnit ---------- */
 
 main > section + section { margin-top: var(--luft); }
-.hoved { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem 1.75rem; margin-bottom: 1.5rem; }
-@media (min-width: 43.75em) { .hoved { flex-flow: row wrap; align-items: center; } }
-.hoved .knap { min-width: 7.25rem; justify-content: center; }   /* plads til "Stop", så intet flytter sig */
-section > p + p { margin-top: .9rem; }
+/* Hør-knappen står lige efter det sidste ord, også når overskriften fylder to linjer */
+.hoved { margin-bottom: 1.25rem; max-width: 60rem; text-wrap: balance; }
+.hoved h2 { display: inline; }
+.hoved .rund { vertical-align: middle; margin: -.35rem 0 0 .6rem; translate: 0 -.3rem; }
 
-.flise { display: grid; place-items: center; flex: none; width: 3.5rem; height: 3.5rem; border-radius: 24%; color: #FFFFFF; }
-.flise .ikon { width: 2.1rem; height: 2.1rem; }
-.orange { background: #D97400; } .groen { background: #248A3D; } .cyan { background: #1F7FA8; } .teal { background: #0E7C86; }
-.blaa { background: #0A6CDB; } .roed { background: #D70015; } .indigo { background: #5856D6; } .lilla { background: #8944AB; }
+.flise { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 26%; color: #FFFFFF; }
+.flise .ikon { width: 1.8rem; height: 1.8rem; }
+.orange { --f: #D96C00; --g: #FF9F1A; } .groen { --f: #1F8038; --g: #3DBE62; } .cyan { --f: #1B77A0; --g: #38B6E0; } .teal { --f: #0D757F; --g: #1FB3B0; }
+.blaa { --f: #0A66D0; --g: #4AA0FF; } .roed { --f: #D70015; --g: #FF5A4F; } .indigo { --f: #5451D1; --g: #8E8BFF; } .lilla { --f: #8740A8; --g: #C27BE6; } .graa { --f: #55555F; --g: #8A8A96; }
+.flise { background: var(--f); }
 
-details { max-width: 44rem; margin-top: 1rem; background: var(--flade); border-radius: 1rem; }
-summary { display: flex; align-items: center; gap: .8rem; min-height: 3.25rem; padding: .6rem 1.25rem; border-radius: 1rem; font-weight: 600; cursor: pointer; list-style: none; }
+.kort-flade { border: 1px solid var(--skille); border-radius: var(--rund); background: var(--ark); box-shadow: var(--skygge); }
+
+details { max-width: 44rem; margin-top: 1.5rem; background: var(--svag); border-radius: 1.25rem; }
+summary { display: flex; align-items: center; gap: .8rem; min-height: 3.25rem; padding: .6rem 1.25rem; border-radius: 1.25rem; font-size: 1.125rem; font-weight: 600; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::before { content: ""; flex: none; width: .55em; height: .55em; margin-right: .2em; border: solid currentColor; border-width: 0 .14em .14em 0; transform: rotate(-45deg); }
 [open] > summary::before { transform: rotate(45deg) translate(-.1em, -.1em); }
@@ -234,135 +238,191 @@ details > ul { margin-top: -.9rem; }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; }
 .links a { display: inline-block; padding-block: .55rem; }
 
-/* ---------- 2. Brevet ---------- */
-
-#top + #tal { margin-top: calc(var(--luft) * .6); }
-#tal { padding-block: calc(var(--luft) * .7); background: var(--varm); }
-.brev { max-width: 44rem; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 1.25rem; background: var(--ark); }
-.brev p { max-width: none; font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem); line-height: 1.6; }
-.brev p + p { margin-top: .35em; }
-@media (min-width: 62.5em) { .brev p + p { margin-top: .7em; } }
-.brev .knap { margin-top: 1.75rem; }
+/* Et ord, man kan trykke på */
+.ord {
+  display: inline-block; margin: 0 -.05em; padding: 0 .28em; border: 0; border-radius: .35em; background: var(--lydsvag); line-height: 1.35; white-space: nowrap; cursor: pointer;
+  -webkit-user-select: text; user-select: text;
+}
+html:not(.js) .ord { padding: 0; margin: 0; background: none; }
 [data-say], .hel { white-space: nowrap; }
 
-.saadan { margin-top: 2.5rem; }
-.saadan h3 { margin-bottom: .5rem; }
-.par { position: relative; display: flex; align-items: center; gap: 1rem; padding-block: .8rem; line-height: 1.4; }
-.par + .par { border-top: 2px solid color-mix(in srgb, var(--kant) 45%, transparent); }
-.par > .ikon { width: 1.75rem; height: 1.75rem; }
-.par p { flex: 1; min-width: 0; max-width: none; }
-.par-skrevet, .par-sagt { display: block; }
-.par-skrevet { font-weight: 700; }
-.par-knap {
-  display: inline-flex; align-items: center; justify-content: flex-end; gap: .4em; min-width: 5.4rem; min-height: 3rem; padding: 0 .5rem; margin-right: -.5rem; border: 0; border-radius: .6rem; background: none; color: inherit;
-  font: inherit; font-size: 1.125rem; font-weight: 600; letter-spacing: inherit; cursor: pointer; touch-action: manipulation;
+/* ---------- 2. Tal ---------- */
+
+.brev-tekst { padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 3.5rem) clamp(1.25rem, 3vw, 2rem); }
+.brev-tekst p { max-width: none; font-size: clamp(1.5rem, 1rem + 2.1vw, 2.5rem); line-height: 1.6; }
+.brev-tekst p + p { margin-top: .35em; }
+.brev-svar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.25rem clamp(1.25rem, 5vw, 3.5rem); border-top: 1px solid var(--skille); }
+.par-liste { flex: 1 1 18rem; min-width: 0; }
+.par { line-height: 1.4; }
+.par-skrevet { display: block; color: var(--daemp); font-size: 1.125rem; }
+.par-sagt { display: block; font-weight: 700; font-size: 1.15em; }
+/* Med JavaScript vises ét par ad gangen, alle på samme plads */
+.js .par-liste { display: grid; grid-template-columns: minmax(0, 1fr); }
+.js .par { grid-area: 1 / 1; visibility: hidden; }
+.js .par.vis { visibility: visible; }
+html:not(.js) .par + .par { margin-top: .75rem; }
+
+/* ---------- 3. Funktioner: vælg og prøv ---------- */
+
+.vaerksted { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; margin-top: 2rem; }
+html:not(.js) .vaerksted { gap: 1.5rem; }
+.fane-navn, .stemme > div { min-width: 0; }
+.fane {
+  display: flex; align-items: center; gap: min(1rem, 4vw); width: 100%; padding: .6rem .75rem; border: 0; border-radius: 1.25rem;
+  background: none; font-weight: 600; text-align: left; cursor: pointer; line-height: 1.3;
 }
-.js .par { cursor: pointer; }   /* hele rækken kan trykkes */
-.par::before { content: ""; position: absolute; left: -.9rem; top: .5rem; bottom: .5rem; border-left: 4px solid transparent; }
-.par.aktiv::before { border-color: var(--blaek); }
+html:not(.js) .fane { display: none; }
+.js .fane[aria-expanded="false"] + .panel { display: none; }
+.fane[aria-expanded="true"] { background: var(--svag); }
+.panel { min-width: 0; margin-bottom: 1.25rem; }
+.panel-tekst { padding: 1.25rem .75rem 0; }
+.panel-tekst p { line-height: 1.45; }
+.maerkat { display: flex; align-items: center; gap: .5rem; margin-top: .5rem; font-size: 1.125rem; color: var(--daemp); }
+.net { color: var(--blaek); font-weight: 600; }
+.note { margin-top: .5rem; }
+.panel details { margin-top: 1rem; }
+
+/* Den farvede flade med et lille vindue */
+.flade { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: clamp(.75rem, 4vw, 3rem); border-radius: var(--rund); background: linear-gradient(135deg, var(--g), var(--f)); }
+.vindue { width: 100%; max-width: 36rem; padding: clamp(1.1rem, 3vw, 1.75rem); border-radius: 1.4rem; background: var(--ark); box-shadow: 0 24px 48px -20px rgb(0 0 0 / .45); }
+.opgave { display: block; margin-bottom: .8rem; font-size: 1.125rem; font-weight: 600; line-height: 1.4; color: var(--daemp); }
+.raekke { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.25rem; }
+.stor-tekst { font-size: 1.35em; line-height: 1.6; }
+
+.linje { display: block; width: fit-content; max-width: 100%; margin: .15rem 0 .15rem -.45rem; padding: .4rem .45rem; border: 0; border-left: 3px solid transparent; background: none; text-align: left; line-height: 1.4; cursor: pointer; -webkit-user-select: text; user-select: text; }
+.linje[aria-pressed="true"] { background: var(--mark); border-color: var(--markkant); }
+.laeser-linje .linje[aria-pressed="true"] { background: none; }
+
+.tastknap { display: flex; flex-wrap: wrap; gap: .8rem .6rem; margin: 1.4rem 0 0 -.25rem; padding: .25rem; border: 0; border-radius: 1.2rem; background: none; cursor: pointer; }
+.tasten { display: grid; place-items: center; width: 4rem; height: 4rem; border: 1px solid var(--kant); border-radius: .95rem; background: var(--ark); box-shadow: 0 .4rem 0 var(--tastside), 0 .4rem 0 1px var(--kant); font-size: 1.5rem; font-weight: 600; }
+.tastknap:active .tasten, .tastknap[data-laeser="true"] .tasten { translate: 0 .3rem; box-shadow: 0 .1rem 0 var(--tastside), 0 .1rem 0 1px var(--kant); }
+.tastknap[data-laeser="true"] .tasten { background: var(--lyd); color: #17171B; }
+
+.stoerrelse { display: inline-flex; gap: .4rem; }
+.stoerrelse .knap { justify-content: center; width: 3rem; padding: 0; font-weight: 700; }
+#stoerre { font-size: 1.6rem; } #mindre { font-size: 1.05rem; }
+#d-foelg { min-height: 6.4em; font-size: calc(1em * var(--str, 1.35)); }
+
+.billede { position: relative; overflow: hidden; border-radius: 1rem; cursor: crosshair; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.billede svg { display: block; width: 100%; height: auto; }
+.b-mur { fill: #F3D9BF; } .b-gade { fill: #A9A4A0; } .b-dug { fill: #FFFFFF; } .b-stribe { fill: #D94A3D; } .b-rude { fill: #7FB6CC; stroke: #5D4636; stroke-width: 10; }
+.b-lys { stroke: #C7E4EF; stroke-width: 12; stroke-linecap: round; } .b-ben, .b-ramme { stroke: #7A4E2D; stroke-width: 12; stroke-linecap: round; } .b-ramme { fill: #7A4E2D; stroke: none; } .b-tavle { fill: #24302B; }
+.b-skrift { fill: #FFFFFF; font-size: 42px; font-weight: 700; text-anchor: middle; letter-spacing: 0; word-spacing: 0; }
+.firkant { position: absolute; border: 3px dashed #FFFFFF; outline: 2px solid #17171B; border-radius: 4px; background: rgb(255 255 255 / .14); pointer-events: none; }
+.fanget { min-height: 1.6em; font-weight: 700; }
+
+.skrivefelt { display: grid; }
+.skrivefelt > * { grid-area: 1 / 1; width: 100%; max-width: none; margin: 0; padding: .8rem 1rem; border: 2px solid var(--kant); border-radius: 1rem; background: var(--ark); font: inherit; font-size: 1.1em; line-height: 1.5; letter-spacing: inherit; word-spacing: inherit; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; resize: none; }
+.skrevet { visibility: hidden; }
+.skrivefelt.laeses .skrevet { visibility: visible; } .skrivefelt.laeses textarea { visibility: hidden; }
+
+.med-bjaelke { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem; }
+.bjaelke { display: flex; flex-direction: column; align-items: stretch; gap: .35rem; padding: .7rem; border: 1px solid var(--skille); border-radius: 1.25rem; background: var(--ark); box-shadow: var(--skygge); }
+@media (max-width: 37.49em) { .bjaelke { flex-direction: row; flex-wrap: wrap; align-items: center; width: 100%; } .bjaelke .maerke { display: none; } .bjaelke-knap { flex: 1; } }
+.bjaelke .maerke { width: 2rem; height: 2rem; margin: 0 auto .2rem; }
+.bjaelke-knap { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .35rem .5rem; border: 0; border-radius: .9rem; background: none; font-size: 1rem; font-weight: 600; line-height: 1.3; cursor: pointer; }
+
+.fejl { padding: 0 .1em .12em; background: none; border-radius: .2em; text-decoration: underline wavy 2px var(--spaer); text-underline-offset: .22em; }
+.rettet { background: color-mix(in srgb, #3DBE62 28%, var(--ark)); text-decoration: none; padding: 0 .2em; cursor: default; }
+
+.valg[aria-pressed="true"] { background: var(--f); border-color: var(--f); color: #FFFFFF; }
+.svar { display: grid; margin-top: 1.1rem; padding: 1rem 1.2rem; min-height: 7.6em; border-radius: 1rem; background: var(--svag); }
+.svar > * { grid-area: 1 / 1; } .svar-tom { color: var(--daemp); }
+.svar.har-svar .svar-tom { visibility: hidden; }
 
 @media (min-width: 62.5em) {
-  .tal-net { display: grid; grid-template-columns: minmax(0, 1fr) var(--hoejre); gap: clamp(2rem, 4.5vw, 4rem); }
-  .brev { display: flex; flex-direction: column; align-items: flex-start; }
-  .brev .knap { margin-top: auto; }
-  html:not(.js) .brev { align-self: start; }
-  .saadan { margin-top: 0; }
+  .js .vaerksted { grid-template-columns: 21rem minmax(0, 1fr); grid-template-rows: repeat(7, auto) 1fr; column-gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .js .fane { grid-column: 1; }
+  .js .panel { grid-column: 2; grid-row: 1 / -1; margin: 0; }
+  .js .flade { min-height: 32rem; }
+}
+@media (max-width: 62.49em) { .js .panel-tekst h3 { display: none; } .js .panel { margin: .75rem 0 1.5rem; } }
+
+/* ---------- 4. Stemmer ---------- */
+
+.proeve { max-width: 22em; text-wrap: balance; margin-top: 1.75rem; font-size: clamp(1.5rem, 1rem + 2.1vw, 2.5rem); font-weight: 600; line-height: 1.5; }
+.stemmer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin-top: 2.25rem; }
+.stemme { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem; padding: 1.1rem; border: 2px solid var(--skille); border-radius: var(--rund); background: var(--ark); line-height: 1.4; }
+.js .stemme:not(.mangler) { cursor: pointer; }
+.stemme > div { flex: 1 1 8.5rem; }
+.stemme p { font-size: 1.125rem; color: var(--daemp); }
+.stemme .stemme-status { min-height: 1.4em; font-weight: 600; color: var(--blaek); }
+.stemme.valgt { border-color: var(--blaek); }
+.stemme.valgt .stemme-status { color: var(--ok); }
+.kugle { position: relative; isolation: isolate; display: grid; place-items: center; flex: none; width: 5rem; height: 5rem; padding: 0; border: 0; border-radius: 50%; color: #17171B; cursor: pointer; }
+.kugle::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / .85), transparent 42%), radial-gradient(circle at 74% 78%, var(--k2), transparent 62%), var(--k1); }
+.kugle .ikon { width: 2rem; height: 2rem; padding: .1rem; }
+.k-varm { --k1: #FFB04D; --k2: #FF5C8A; } .k-gul { --k1: #FFE27A; --k2: #FFB000; } .k-blaa { --k1: #9FD0FF; --k2: #6A8BFF; } .k-groen { --k1: #A9EDC0; --k2: #3CC7A5; } .k-lilla { --k1: #E0C6FF; --k2: #B58BFF; }
+.mangler { border-style: dashed; } .mangler .kugle { cursor: not-allowed; } .mangler .kugle::before { background: var(--svag); } .mangler .kugle { color: var(--daemp); }
+@media (min-width: 62.5em) {
+  .stemme { flex-flow: column; align-items: flex-start; gap: 1.25rem; padding: 1.5rem; }
+  .stemme > div { flex: none; width: 100%; }
+  .kugle { width: 6.5rem; height: 6.5rem; } .kugle .ikon { width: 2.4rem; height: 2.4rem; }
 }
 
-/* ---------- 3. Funktioner ---------- */
+/* ---------- 5. Eksamen ---------- */
 
-.liste { margin-block: 1.75rem 2rem; }
-.liste li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0 1.25rem; align-items: center; padding-block: 1.1rem; }
-.liste li + li { border-top: 1px solid var(--skille); }
-.liste p { line-height: 1.45; }
-@media (max-width: 43.74em) { .liste .flise { align-self: start; } }
-.maerkat { display: flex; align-items: center; gap: .5rem; font-size: 1.125rem; color: var(--daemp); }
-.net { color: var(--blaek); font-weight: 600; }
-.liste .maerkat { grid-column: 2; margin-top: .3rem; }
-@media (min-width: 43.75em) {
-  .liste li { grid-template-columns: 3.5rem minmax(0, 1fr) var(--hoejre); }
-  .liste .maerkat { grid-column: 3; margin-top: 0; }
-}
-
-/* ---------- 4. Eksamen ---------- */
-
-.proeve { margin-top: 2rem; padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 1.75rem; background: var(--flade); }
-.kontakt-linje { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-bottom: 1.5rem; }
+.proeve-kort { padding: clamp(1.1rem, 3vw, 2rem); }
+#eksamen-kontakt { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; width: 100%; padding: .4rem; margin: -.4rem; border: 0; border-radius: 1.2rem; background: none; font-size: 1.1em; font-weight: 700; text-align: left; cursor: pointer; }
+.kontakt-navn { flex: 1; min-width: 5em; }
 .kontakt-navn [data-say] { white-space: normal; }  /* må deles ved meget stor skrift */
-#eksamen-kontakt {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.1rem; padding: .25rem; margin: -.25rem; border: 0; border-radius: 1.2rem;
-  background: none; color: inherit; font: inherit; font-size: 1.15em; font-weight: 700; text-align: left; cursor: pointer; touch-action: manipulation;
-}
-.kontakt-spor { width: 6rem; height: 3.5rem; padding: .3rem; border: 2px solid var(--kant); border-radius: 2rem; background: var(--ark); }
-.kontakt-knop { display: block; width: 2.65rem; height: 2.65rem; border-radius: 50%; background: var(--kant); }
-.kontakt-ord { min-width: 1.6em; }
-[aria-checked="true"] .kontakt-spor { background: var(--blaek); border-color: var(--blaek); }
-[aria-checked="true"] .kontakt-knop { background: var(--side); transform: translateX(2.5rem); }
+.kontakt-hoejre { display: flex; align-items: center; gap: .8rem; margin-left: auto; }
+.kontakt-spor { width: 5.5rem; height: 3.25rem; padding: .25rem; border: 2px solid var(--kant); border-radius: 2rem; background: var(--svag); }
+.kontakt-knop { display: block; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--kant); }
+.kontakt-ord { min-width: 1.6em; text-align: right; }
+[aria-checked="true"] .kontakt-spor { background: #D70015; border-color: #D70015; }
+[aria-checked="true"] .kontakt-knop { background: #FFFFFF; transform: translateX(2.25rem); }
 
-.tilstande { display: grid; gap: 1rem 2rem; }
-.tilstande li { display: grid; grid-template-columns: auto 1fr; gap: 0 .8rem; align-items: center; align-content: start; }
-.tilstand { grid-column: 2; display: flex; align-items: center; gap: .45rem; }
+.tilstande { margin-top: 1rem; }
+.tilstande li { display: grid; grid-template-columns: auto 1fr; gap: 0 .9rem; align-items: center; padding-block: .85rem; border-top: 1px solid var(--skille); line-height: 1.4; }
+.tilstande li:last-child { padding-bottom: 0; }
+.tilstand { grid-column: 2; display: flex; align-items: center; gap: .45rem; font-size: 1.125rem; }
 .ok { color: var(--ok); font-weight: 600; }
 .spaerret { color: var(--spaer); font-weight: 600; }
 .naar-fra, .js #eksamen:not(.til) .naar-til { display: none; }
 .js #eksamen:not(.til) .naar-fra { display: flex; }
-@media (max-width: 23.7em) { .proeve { padding: 1rem; } #eksamen-kontakt { column-gap: .75rem; font-size: 1.05em; } }
-@media (min-width: 37.5em) and (max-width: 71.8em) {
-  .tilstande li { grid-template-columns: auto 11rem 1fr; }
-  .tilstand { grid-column: 3; }
-}
-@media (min-width: 71.875em) { .tilstande { grid-template-columns: 1fr 1.4fr 1fr; } }
-
-/* ---------- 5. Privatliv ---------- */
-
-.loefter p { font-size: 1.25em; line-height: 1.4; }
-.loefter p + p { margin-top: .7em; }
-figure { max-width: 32rem; margin-top: 2.5rem; }
-figcaption { margin-top: 1rem; max-width: 22em; }
-.privat-net + details { margin-top: 2rem; }
-.tegning { display: block; width: 100%; height: auto; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.t-ramme { fill: var(--blaek); }
-.t-skaerm { fill: var(--ark); }
-.t-bund { fill: var(--kant); }
-.t-linjer { stroke: var(--kant); stroke-width: 7; }
-.t-ord { stroke: var(--lyd); stroke-width: 12; }
-.t-vej { stroke: var(--blaek); stroke-width: 4; stroke-dasharray: .1 11; }
-.t-kuvert { fill: #5856D6; stroke: #FFFFFF; stroke-width: 4; }
-@media (min-width: 56.25em) {
-  .privat-net { display: grid; grid-template-columns: minmax(0, 1fr) var(--hoejre); gap: clamp(2rem, 4.5vw, 4rem); align-items: start; }
-  figure { margin-top: 0; }
+.to > * + * { margin-top: 2rem; }
+@media (min-width: 62.5em) {
+  .to { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .to > * + * { margin-top: 0; }
 }
 
-/* ---------- 6. Hjælp os ---------- */
+/* ---------- 6. Privatliv ---------- */
 
-section > .konto { margin-top: 2.25rem; }
-.taster { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-block: 1.5rem 2rem; }
+.loefter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); margin-top: 2rem; }
+.loefter li { display: flex; align-items: center; gap: 1.1rem; }
+.loefter p { font-size: 1.15em; font-weight: 600; line-height: 1.35; }
+@media (min-width: 48em) { .loefter { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 5vw, 5rem); } }
+
+/* ---------- 7. Hjælp os ---------- */
+
+.taster { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 2rem; }
 .tast {
-  display: flex; align-items: center; gap: 1rem; min-height: 5.5rem; padding: 1rem 1.4rem;
-  border: 2px solid var(--kant); border-radius: 1.5rem; padding-bottom: 1.75rem;
-  box-shadow: inset 0 -.75rem 0 var(--tastside);
-  background: var(--ark); color: var(--blaek); font-weight: 700; font-size: 1.15em; line-height: 1.3; letter-spacing: 0; text-decoration: none;
+  display: flex; align-items: center; gap: 1rem; min-height: 5rem; padding: 1rem 1.4rem;
+  border: 1px solid var(--kant); border-radius: 1.4rem; background: var(--ark); color: var(--blaek);
+  box-shadow: 0 .5rem 0 var(--tastside), 0 .5rem 0 1px var(--kant); margin-bottom: .5rem;
+  font-weight: 700; font-size: 1.1em; line-height: 1.3; letter-spacing: 0; text-decoration: none;
 }
 .tast .ikon { width: 2.25rem; height: 2.25rem; }
+.tast:active { translate: 0 .35rem; box-shadow: 0 .15rem 0 var(--tastside), 0 .15rem 0 1px var(--kant); }
 @media (min-width: 48em) {
-  .taster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
-  .tast { flex-direction: column; align-items: flex-start; justify-content: space-between; height: 100%; min-height: 13rem; padding: 1.75rem 1.75rem 2.4rem; }
-  .tast .ikon { width: 3.25rem; height: 3.25rem; }
+  .taster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); }
+  .tast { flex-direction: column; align-items: flex-start; justify-content: space-between; height: 11.5rem; padding: 1.6rem; }
+  .tast .ikon { width: 2.75rem; height: 2.75rem; }
 }
 
 /* ---------- Engelsk og sidefod ---------- */
 
-footer { margin-top: var(--luft); padding-bottom: 6rem; font-size: 1.125rem; }
-footer h2 { font-size: 1.35em; margin-bottom: .6rem; }
+footer { margin-top: var(--luft); padding-bottom: 7rem; font-size: 1.125rem; color: var(--daemp); }
+footer h2 { font-size: 1.25em; margin-bottom: .6rem; color: var(--blaek); }
 footer p { max-width: 34em; }
-.fod { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--skille); color: var(--daemp); }
-.fod p + p { margin-top: .75rem; }
-.fod .links { margin-top: .75rem; }
+.fod { margin-top: 2rem; }
+.fod p + p, .fod .links { margin-top: .75rem; }
+footer::before { content: ""; display: block; margin-bottom: 2.5rem; border-top: 1px solid var(--skille); }
 @media (min-width: 62.5em) {
-  footer { display: grid; grid-template-columns: minmax(0, 1fr) var(--hoejre); gap: clamp(2rem, 4.5vw, 4rem); align-items: start; }
-  footer { padding-top: 2.5rem; }
-  footer::before { content: ""; grid-column: 1 / -1; border-top: 1px solid var(--skille); }
-  .fod { margin-top: 0; padding-top: 0; border: 0; }
+  footer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); align-items: start; }
+  footer::before { grid-column: 1 / -1; }
+  .fod { margin-top: 0; }
 }
 
 /* ---------- 404 ---------- */
@@ -375,44 +435,64 @@ footer p { max-width: 34em; }
 
 /* Safari maler hvide striber mellem ordene i det gule, når der er ekstra ordafstand (set i WebKit) */
 /* Stregen går fri af bogstaverne. Safari følger afstanden her, Chrome følger den i ::highlight */
-.s, .par-sagt { text-underline-offset: .14em; }
-@supports (font: -apple-system-body) { .s, .par-sagt { word-spacing: 0; } }
+.s, .d, .par-sagt { text-underline-offset: .14em; }
+@supports (font: -apple-system-body) { .s, .d, .par-sagt { word-spacing: 0; } }
 
 ::highlight(saetning) { background-color: var(--saet); text-decoration: underline 2px var(--saetstreg); text-underline-offset: .14em; }
-::highlight(ord) { background-color: var(--lyd); color: #1F1B16; text-decoration: underline 3px var(--lydkant); text-underline-offset: .14em; }
+::highlight(ord) { background-color: var(--lyd); color: #17171B; text-decoration: underline 3px var(--lydkant); text-underline-offset: .14em; }
 
 /* ---------- Mus ---------- */
 
 @media (hover: hover) and (pointer: fine) {
-  .knap:not(.gul, #stop, [data-laeser="true"]):hover { background: color-mix(in srgb, var(--blaek) 9%, transparent); }
-  .gul:not([data-laeser="true"]):hover { background: #FFC91F; }
-  .menu a:hover { text-decoration-color: currentColor; }
-  .tast:hover, #eksamen-kontakt:hover .kontakt-spor { border-color: var(--blaek); }
-  summary:hover { background: color-mix(in srgb, var(--blaek) 9%, transparent); }
-  .par:hover .knap-tekst { text-decoration: underline 2px; text-underline-offset: .2em; }
+  .knap:not(.gul, .rund, .valg[aria-pressed="true"], #stop, [data-laeser="true"]):hover, .menu a:hover, .fane:hover, .linje:not([aria-pressed="true"]):hover, .bjaelke-knap:hover { background: color-mix(in srgb, var(--blaek) 8%, var(--ark)); }
+  :is(.gul, .rund):not([data-laeser="true"]):hover { background: #FFC91F; border-color: #FFC91F; }
+  .js .ord:not(.fejl, .rettet):hover { background: var(--lyd); color: #17171B; }
+  .js .fejl:hover { background: color-mix(in srgb, var(--spaer) 14%, var(--ark)); }
+  .stemme:not(.mangler, .valgt):hover, #eksamen-kontakt:hover .kontakt-spor { border-color: var(--blaek); }
+  summary:hover { background: color-mix(in srgb, var(--blaek) 8%, var(--svag)); }
 }
 
 /* ---------- Bevægelse: kun for dem, der gerne vil have den ---------- */
 
+html:not(.klar) * { transition: none !important; }   /* knapperne skal ikke skifte farve, mens siden åbner */
 @media (prefers-reduced-motion: no-preference) {
   .laeser { scroll-behavior: smooth; }
-  .knap, .tast { transition: transform .12s var(--kurve), background-color .18s var(--kurve), border-color .18s var(--kurve), color .18s var(--kurve); }
-  .kontakt-spor { transition: background-color .18s var(--kurve), border-color .18s var(--kurve); }
-  .kontakt-knop, summary::before { transition: transform .18s var(--kurve), background-color .18s var(--kurve); }
-  .knap:active, .tast:active { transform: translateY(3px); }
+  .knap, .fane, .ord, .stemme, .linje, .bjaelke-knap { transition: scale .3s var(--fjeder), background-color .2s var(--kurve), border-color .2s var(--kurve), color .2s var(--kurve); }
+  :is(.knap, .bjaelke-knap, .fane):active { scale: .96; }
+  .tasten, .tast { transition: translate .12s var(--kurve), box-shadow .12s var(--kurve), background-color .2s; }
+  .kontakt-spor { transition: background-color .2s var(--kurve), border-color .2s var(--kurve); }
+  .kontakt-knop { transition: transform .45s var(--fjeder), background-color .2s; }
+  summary::before { transition: transform .2s var(--kurve); }
+  .kugle::before { transition: scale .4s var(--fjeder); }
+  .stemme:not(.mangler):hover .kugle::before { scale: 1.06; }
+  .kugle[data-laeser="true"]::before { animation: taler 1.1s ease-in-out infinite alternate, drej 4s linear infinite; }
+  .boelger i { animation: boelge .5s ease-in-out infinite alternate; }
+  .boelger i:nth-child(2) { animation-delay: -.35s; } .boelger i:nth-child(3) { animation-delay: -.15s; } .boelger i:nth-child(4) { animation-delay: -.5s; }
+  .panel .vindue { animation: ind .5s var(--fjeder); }
+  .par.vis .par-sagt, .naar-til, .rettet { animation: ind .35s var(--kurve); }
+  .firkant.selv { animation: traek .45s var(--kurve); }
+  #stop { animation: op .4s var(--fjeder); }
 }
+@keyframes taler { to { scale: 1.12; } }
+@keyframes drej { to { rotate: 360deg; } }
+@keyframes boelge { to { scale: 1 1; } }
+/* Kun flytning, aldrig usynlig: går bevægelsen i stå, kan man stadig læse det hele */
+@keyframes ind { from { translate: 0 1rem; } }
+@keyframes op { from { translate: -50% 2rem; } }
+@keyframes traek { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0); } }
 
 /* ---------- Høj kontrast ---------- */
 
 @media (forced-colors: active) {
-  .felt { background: Highlight; color: HighlightText; forced-color-adjust: none; }
-  .laeser-overskrift .felt { forced-color-adjust: auto; color: CanvasText; }
-  .par:not(.aktiv)::before { display: none; }
-  .flise, .brev, details, .proeve { border: 2px solid CanvasText; }
+  .felt, .linje[aria-pressed="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .laeser-overskrift .felt, .laeser-linje .linje[aria-pressed="true"] { forced-color-adjust: auto; color: CanvasText; }
+  .flise, .flade, .vindue, details, .kugle, .svar { border: 2px solid CanvasText; }
+  .fane[aria-expanded="true"], .valgt { outline: 3px solid Highlight; }
+  .ord { text-decoration: underline; }
   .kontakt-knop { background: ButtonText; forced-color-adjust: none; }
   [aria-checked="true"] .kontakt-spor { background: Highlight; forced-color-adjust: none; }
   [aria-checked="true"] .kontakt-knop { background: HighlightText; }
-  .t-ramme, .t-bund { fill: CanvasText; } .t-skaerm { fill: Canvas; } .t-linjer, .t-vej { stroke: CanvasText; }
+  .billede { forced-color-adjust: none; }
   ::highlight(saetning) { background-color: Canvas; color: CanvasText; }
   ::highlight(ord) { background-color: Highlight; color: HighlightText; }
 }

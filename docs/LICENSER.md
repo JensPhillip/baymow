@@ -31,6 +31,14 @@ Alle er forenelige med GPL-3.0. eSpeak NG er grunden til, at Baymow skal være G
 | Apples stemmer (Sara m.fl.) | Systemindstillinger, af brugeren | Del af macOS; distribueres ikke af Baymow |
 | Piper-stemmen "talesyntese" | Knappen "Hent" i Baymow (fra sherpa-onnx' udgivelser) | Stemmesamlingen er MIT; træningsdata CC0 ifølge modelkortet (kilden er dog anfægtet, se `TEKNISK-VURDERING.md`) |
 
+## Det, der ligger på hjemmesiden
+
+| Del | Bruges til | Licens |
+|---|---|---|
+| `site/lyd/talesyntese.m4a` | Lydprøve på 4 sekunder, lavet med Piper-stemmen "talesyntese" | Som Piper-stemmen ovenfor (også forbeholdet om kilden). Modelkortet oplyser desuden, at stemmen er videretrænet fra den engelske stemme "lessac" |
+
+Apples stemmer må ikke optages og lægges på siden. De høres kun direkte fra den besøgendes egen browser.
+
 ## Kun i udviklingsværktøjerne (følger ikke med appen)
 
 | Del | Bruges til | Licens |

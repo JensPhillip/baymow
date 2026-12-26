@@ -461,7 +461,7 @@ intet under Kerne, må pakken ikke ændre kernefiler.
 | AP-83 | Gør det let at bidrage: ny forside (README), "Sådan hjælper du" (CONTRIBUTING), skemaer til fejl og idéer, skabelon til ændringer | 6 | Udfører + bruger | – | Afventer bruger (gennemlæsning) |
 | AP-84 | "Hvad skal du bruge Baymow til?" i velkomsten: Studie og skole / Arbejde / Bare læse op forvælger funktionerne; kontakter til at rette til; intet ændres uden valg | 6 | Udfører + bruger | AP-41 | Afventer bruger (afprøvning) |
 | AP-85 | Siden Funktioner (vælg efter formål eller slå hver del til/fra); Stavning og Mail skjules i sidebjælken, når de er slået fra | 6 | Udfører + bruger | AP-84 | Afventer bruger (afprøvning) |
-| AP-86 | Hjemmeside i `site/`: siden læser sig selv højt, 3D-plade viser ⌃⌥S blive til lyd; ingen biblioteker, cookies eller kald til andre værter | 6 | Udfører + bruger | AP-83 | Afventer bruger (gennemsyn og ja til udgivelse) |
+| AP-86 | Hjemmeside i `site/`: hvid side, der læser sig selv højt, 3D-plade, syv funktioner man kan prøve, og et afsnit hvor man hører stemmerne; ingen biblioteker, cookies eller kald til andre værter | 6 | Udfører + bruger | AP-83 | Afventer bruger (gennemsyn og ja til udgivelse) |
 | AP-52 | Developer ID, notarisering og DMG | 5 | Udfører + bruger | AP-50, B9 | Forberedt: DMG og README; afventer certifikat, app-id og kodearkiv |
 
 ### Fase 0 – Grundlag
