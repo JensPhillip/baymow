@@ -11,7 +11,10 @@ mange flere. En lille afspiller lader dig sætte på pause, skifte hastighed og 
 
 ## Det, Baymow kan
 
-Oplæsningen er altid slået til. Resten vælger du selv – alt er slået fra, indtil du slår det til.
+Du får kun det, du har brug for. Første gang spørger Baymow: "Hvad skal du bruge Baymow til?" – Skole, Studie, Arbejde
+eller Bare læse op. Du kan vælge flere og skifte når som helst. Det, der ikke passer, ser du ikke.
+
+Oplæsningen er altid slået til. Resten kan slås til og fra.
 
 | Funktion | Sådan | Bruger internet? |
 |---|---|---|
@@ -36,7 +39,7 @@ Alle tasterne kan skiftes.
 - **Intet internet uden dit valg.** Baymow bruger kun internettet, når du selv trykker "Hent" på en stemme, eller når
   du selv har slået hjælp via internet til (stavning eller mail) med din egen nøgle til ChatGPT eller Claude. Så står
   det tydeligt, hvad der sendes.
-- **Eksamen er eksamen.** Med eksamenstilstand slået til bruger Baymow hverken AI eller internet.
+- **Eksamen er eksamen.** Med eksamenstilstand slået til bruger Baymow hverken AI eller internet. Spørg din skole, hvad du må bruge.
 
 ## Krav
 

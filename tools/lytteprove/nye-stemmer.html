@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="da">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hør nye stemmer</title>
+<!-- Lytteprøve til AP-88. Lyden hentes først, når der trykkes, fra de sider, hvor stemmerne er lagt ud.
+     Sara læses af browserens egen stemme (Chrome har den gode). Ingen lydfiler ligger i projektet. -->
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; font: 1.25rem/1.5 -apple-system, system-ui, sans-serif; }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 .5rem; }
+  h2 { font-size: 1.6rem; margin: 3rem 0 .25rem; }
+  .saetning { font-size: 1.5rem; font-weight: 600; margin: 1.75rem 0 .75rem; }
+  .knapper { display: flex; flex-wrap: wrap; gap: .6rem; }
+  button { font: inherit; font-weight: 600; min-width: 3.6rem; min-height: 3.2rem; padding: .4rem 1.1rem; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+  button.sara { border-color: #D66A00; }
+  button.spiller { background: #FFD84D; border-color: #FFD84D; color: #17171B; }
+  button:focus-visible { outline: 3px solid #0A5BD3; outline-offset: 3px; }
+  #besked { position: sticky; bottom: 1rem; margin-top: 2rem; min-height: 1.5em; font-weight: 600; }
+</style>
+<h1>Hør nye stemmer</h1>
+<p>Tryk på en knap. Tryk igen for at stoppe.<br>Er en af dem bedre end Sara? Skriv nummeret til mig.</p>
+
+<h2>Stemme 1 til 10</h2>
+<div id="ti"></div>
+
+<h2>Stemme 11</h2>
+<p>Den er meget lille og lavet kun til dansk.</p>
+<div id="elleve"></div>
+<p id="besked" role="status"></p>
+
+<script>
+  const T = 'https://k2-fsa.github.io/sherpa/onnx/tts/all/supertonic/v3/mp3/da/', E = 'https://huggingface.co/gowombat/tiny-voca-da/resolve/main/samples/showcase_';
+  const TI = [[6, 'Toget blev forsinket på grund af sporarbejde.'], [5, 'Eleverne læste en kort historie på biblioteket.'], [9, 'Stabil oplæsning er vigtig for både korte og lange sætninger.']];
+  // [fil, det der står, det Baymow giver Sara]
+  const ELLEVE = [['welcome', 'Hej og velkommen! Jeg er en lille dansk stemme, og jeg kører direkte på din egen computer, helt uden internet.'],
+    ['time', 'Mødet starter klokken 14.30 og slutter klokken 16.', 'Mødet starter klokken fjorten tredive og slutter klokken seksten.'],
+    ['numbers', 'Toget mod Aarhus afgår fra spor 3 om 12 minutter, og en billet koster 129 kroner.', 'Toget mod Aarhus afgår fra spor tre om tolv minutter, og en billet koster hundrede og niogtyve kroner.'],
+    ['stoed', 'Hun går en tur med sin hund hver morgen.']];
+  const lyd = new Audio(), besked = document.querySelector('#besked');
+  let nu = null;
+  const stop = () => { lyd.pause(); speechSynthesis.cancel(); nu?.classList.remove('spiller'); nu = null; };
+  const sara = () => { const v = speechSynthesis.getVoices().filter(v => v.localService && /^da/i.test(v.lang) && /sara/i.test(v.name)); return v.find(v => /enhanced|forbedret/i.test(v.name)) || v[0]; };
+  function knap(navn, start, klasse = '') {
+    const k = document.createElement('button');
+    k.type = 'button'; k.textContent = navn; k.className = klasse;
+    k.onclick = () => { const igen = nu === k; stop(); besked.textContent = ''; if (igen) return; nu = k; k.classList.add('spiller'); start(() => nu === k && stop()); };
+    return k;
+  }
+  const fil = url => slut => { lyd.src = url; lyd.onended = slut; lyd.play().catch(f => { if (f.name !== 'AbortError') { besked.textContent = 'Lyden kunne ikke hentes. Er du på nettet?'; slut(); } }); };
+  const sig = tekst => slut => { const v = sara(); if (!v) { besked.textContent = 'Sara er ikke i denne browser. Prøv Chrome.'; return slut(); }
+    const y = new SpeechSynthesisUtterance(tekst); y.voice = v; y.lang = 'da-DK'; y.onend = y.onerror = slut; speechSynthesis.speak(y);
+    besked.textContent = /enhanced|forbedret/i.test(v.name) ? '' : 'Det er den lille Sara. Åbn siden i Chrome for at høre den gode.'; };
+  function raekke(sted, tekst, siges, knapper) {
+    const p = document.createElement('p'), d = document.createElement('div');
+    p.className = 'saetning'; p.textContent = tekst; d.className = 'knapper';
+    d.append(knap('Sara', sig(siges), 'sara'), ...knapper); document.querySelector(sted).append(p, d);
+  }
+  for (const [nr, tekst] of TI) raekke('#ti', tekst, tekst, [...Array(10)].map((_, i) => knap(i + 1, fil(`${T}sid-${i}-da-${nr}.mp3`))));
+  for (const [navn, tekst, siges] of ELLEVE) raekke('#elleve', tekst, siges || tekst, [knap('11', fil(`${E}${navn}.wav`))]);
+  speechSynthesis.getVoices();
+</script>

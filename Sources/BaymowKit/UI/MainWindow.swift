@@ -154,6 +154,18 @@ enum MainPage: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Fanerne under Indstillinger (AP-87). "AI og nøgler" vises kun, når noget bruger dem, eller når der er gemt en
+    /// nøgle og brugeren ikke er elev. "Eksamen" vises kun for dem, der går til prøver. Den side, man står på, forsvinder aldrig under en.
+    static func visibleSettingsPages(ai: Bool, exam: Bool, current: MainPage) -> [MainPage] {
+        settingsPages.filter { page in
+            switch page {
+            case .ai: return ai || current == .ai
+            case .exam: return exam || current == .exam
+            default: return true
+            }
+        }
+    }
+
     var title: String {
         switch self {
         case .start: return "Start"
@@ -261,13 +273,13 @@ enum MainPage: String, CaseIterable, Identifiable {
         case .ai:
             return "Her gemmer du dine nøgler til ChatGPT og Claude. Du vælger, hvilket firma stavning og mail bruger, og du kan se, hvad det har kostet. Prisen er et skøn. Den præcise regning står hos firmaerne."
         case .shortcut:
-            return "En genvej er de taster, du trykker på samtidig. Den ene får den markerede tekst læst op. De andre retter stavningen i din egen tekst og skriver svar på mails. Du kan skifte til andre taster, hvis du vil."
+            return "En genvej er de taster, du trykker på samtidig. Den ene får den markerede tekst læst op. Er der flere, hører de til de andre dele, du har slået til. Du kan skifte til andre taster, hvis du vil."
         case .buttons:
             return "Her kan du få knapper på skærmen, så du kan bruge Baymow med musen. Et lille Baymow logo står på skærmen. Hold musen over det, så kommer knapperne frem. Du kan også vælge, at knapperne skal stå fast i siden af skærmen, altid være synlige eller komme frem, når du klikker. Vælg selv, hvilke knapper du vil have. Bruger du kun knapperne, kan du slå tasterne fra."
         case .exam:
-            return "Eksamenstilstand spærrer al kunstig intelligens og alt internet i Baymow. Oplæsning, tekst fra skærmen, skrivehjælp og Macens almindelige stavekontrol virker stadig. Vil du bruge en bestemt funktion under eksamen, kan du tillade den her. Alt andet er spærret."
+            return "Eksamenstilstand spærrer al kunstig intelligens og alt internet i Baymow. Oplæsning, tekst fra skærmen, skrivehjælp og Macens almindelige stavekontrol virker stadig. Vil du bruge en bestemt funktion under eksamen, kan du tillade den her. Alt andet er spærret. Spørg altid din skole, hvad du må bruge til prøven."
         case .features:
-            return "Her vælger du, hvad Baymow skal kunne. Oplæsning er altid slået til. Tryk på studie og skole, arbejde eller bare læse op for at vælge hurtigt, eller slå hver del til og fra. Det, du slår fra, forsvinder fra listen til venstre, så Baymow bliver enkel."
+            return "Her vælger du, hvad Baymow skal kunne. Oplæsning er altid slået til. Tryk på skole, studie, arbejde eller bare læse op. Du må gerne vælge flere. Så ser du kun de dele, der passer til dig. Du kan også slå hver del til og fra."
         }
     }
 }
@@ -291,12 +303,13 @@ struct MainView: View {
 
     var body: some View {
         NavigationSplitView {
-            MainSidebar(model: model, pages: sidebarPages, needsAttention: needsAttention)
+            MainSidebar(model: model, pages: sidebarPages, settingsPages: settingsPages(current: nil),
+                        needsAttention: needsAttention)
             .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 240)
         } detail: {
             VStack(alignment: .leading, spacing: 0) {
                 if model.page.isSetting {
-                    SettingsTabs(model: model, needsAttention: needsAttention)
+                    SettingsTabs(model: model, pages: settingsPages(current: model.page))
                         .padding(.horizontal, 28)
                         .padding(.top, 18)
                 }
@@ -322,6 +335,14 @@ struct MainView: View {
     private var sidebarPages: [MainPage] {
         MainPage.visibleMainPages(spelling: spelling.isEnabled, mail: mail.isEnabled || mail.sparringEnabled,
                                   current: model.page)
+    }
+
+    private func settingsPages(current: MainPage?) -> [MainPage] {
+        MainPage.visibleSettingsPages(
+            ai: mail.isEnabled || mail.sparringEnabled || spelling.cloudEnabled
+                || (!ai.savedKeys.isEmpty && purposes?.offersInternetSpelling ?? true),
+            exam: purposes?.offersExam(examIsOn: exam.isOn) ?? true,
+            current: current ?? .start)
     }
 
     /// Knapperne, der kan vælges: kun funktioner, der er slået til.
@@ -360,13 +381,15 @@ struct MainView: View {
         case .reading: readingPage
         case .display: displayPage
         case .voices: voicesPage
-        case .spelling: SpellingSettingsPage(settings: spelling, speak: { model.speakHelp($0) }, openAIPage: { model.page = .ai })
+        case .spelling: SpellingSettingsPage(settings: spelling, offersInternet: purposes?.offersInternetSpelling ?? true,
+                                              speak: { model.speakHelp($0) }, openAIPage: { model.page = .ai })
         case .mail: MailSettingsPage(settings: mail, ai: ai, openAIPage: { model.page = .ai })
         case .ai: AISettingsPage(ai: ai, spelling: spelling, mail: mail)
         case .shortcut: shortcutPage
         case .buttons:
-            ActionBarSettingsPage(controls: controls, available: availableButtons, openShortcuts: { model.page = .shortcut })
-        case .exam: ExamModeSettingsPage(exam: exam)
+            ActionBarSettingsPage(controls: controls, available: availableButtons, openShortcuts: { model.page = .shortcut },
+                                  openFeatures: { model.page = .features })
+        case .exam: ExamModeSettingsPage(exam: exam, offers: { purposes?.offersException(for: $0) ?? true })
         case .features: if let purposes { FeaturesPage(purposes: purposes) }
         }
     }
@@ -828,76 +851,69 @@ struct MainView: View {
                 return nil
             }
         }
-        Section {
-            shortcutEditor(.writing, title: "Det, jeg skrev", symbol: "pencil.line", color: .green,
-                           shortcut: writing.shortcut, failed: writing.isEnabled && writing.shortcutFailed) { new in
-                if let taken = taken(new, except: .writing) { return taken }
-                writing.shortcut = new
-                return nil
-            }
-            if !writing.isEnabled {
-                Label("Skrivehjælpen er slået fra. Slå den til på siden Oplæsning.", systemImage: "info.circle")
-                    .foregroundStyle(.secondary)
-            }
-        }
-        Section {
-            shortcutEditor(.screenText, title: "Tekst fra skærmen", symbol: "text.viewfinder", color: .cyan,
-                           shortcut: screenText.shortcut, failed: screenText.isEnabled && screenText.shortcutFailed) { new in
-                if let taken = taken(new, except: .screenText) { return taken }
-                screenText.shortcut = new
-                return nil
-            }
-            if !screenText.isEnabled {
-                Label("Tekst fra skærmen er slået fra. Slå den til på siden Oplæsning.", systemImage: "info.circle")
-                    .foregroundStyle(.secondary)
+        // Kun genveje til det, der er slået til (AP-87). Resten vælges på siden Funktioner.
+        if writing.isEnabled {
+            Section {
+                shortcutEditor(.writing, title: "Det, jeg skrev", symbol: "pencil.line", color: .green,
+                               shortcut: writing.shortcut, failed: writing.shortcutFailed) { new in
+                    if let taken = taken(new, except: .writing) { return taken }
+                    writing.shortcut = new
+                    return nil
+                }
             }
         }
-        Section {
-            shortcutEditor(.spelling, title: "Ret stavning", symbol: "textformat.abc.dottedunderline", color: .teal,
-                           shortcut: spelling.shortcut, failed: spelling.isEnabled && spelling.shortcutFailed) { new in
-                if let taken = taken(new, except: .spelling) { return taken }
-                spelling.shortcut = new
-                return nil
-            }
-            if !spelling.isEnabled {
-                Label("Stavehjælpen er slået fra. Slå den til på siden Stavning.", systemImage: "info.circle")
-                    .foregroundStyle(.secondary)
+        if screenText.isEnabled {
+            Section {
+                shortcutEditor(.screenText, title: "Tekst fra skærmen", symbol: "text.viewfinder", color: .cyan,
+                               shortcut: screenText.shortcut, failed: screenText.shortcutFailed) { new in
+                    if let taken = taken(new, except: .screenText) { return taken }
+                    screenText.shortcut = new
+                    return nil
+                }
             }
         }
-        Section {
-            shortcutEditor(.mail, title: "Svar på mail", symbol: "envelope.fill", color: .indigo,
-                           shortcut: mail.shortcut, failed: mail.isEnabled && mail.shortcutFailed) { new in
-                if let taken = taken(new, except: .mail) { return taken }
-                mail.shortcut = new
-                return nil
-            }
-            if !mail.isEnabled {
-                Label("Mail-svar er slået fra. Slå det til på siden Mail.", systemImage: "info.circle")
-                    .foregroundStyle(.secondary)
+        if spelling.isEnabled {
+            Section {
+                shortcutEditor(.spelling, title: "Ret stavning", symbol: "textformat.abc.dottedunderline", color: .teal,
+                               shortcut: spelling.shortcut, failed: spelling.shortcutFailed) { new in
+                    if let taken = taken(new, except: .spelling) { return taken }
+                    spelling.shortcut = new
+                    return nil
+                }
             }
         }
-        Section {
-            shortcutEditor(.sparring, title: "Sparring om mail", symbol: "bubble.left.and.text.bubble.right.fill", color: .indigo,
-                           shortcut: mail.sparringShortcut, failed: mail.sparringEnabled && mail.sparringShortcutFailed) { new in
-                if let taken = taken(new, except: .sparring) { return taken }
-                mail.sparringShortcut = new
-                return nil
+        if mail.isEnabled {
+            Section {
+                shortcutEditor(.mail, title: "Svar på mail", symbol: "envelope.fill", color: .indigo,
+                               shortcut: mail.shortcut, failed: mail.shortcutFailed) { new in
+                    if let taken = taken(new, except: .mail) { return taken }
+                    mail.shortcut = new
+                    return nil
+                }
             }
-            if !mail.sparringEnabled {
-                Label("Sparring er slået fra. Slå den til på siden Mail.", systemImage: "info.circle")
-                    .foregroundStyle(.secondary)
+        }
+        if mail.sparringEnabled {
+            Section {
+                shortcutEditor(.sparring, title: "Sparring om mail", symbol: "bubble.left.and.text.bubble.right.fill", color: .indigo,
+                               shortcut: mail.sparringShortcut, failed: mail.sparringShortcutFailed) { new in
+                    if let taken = taken(new, except: .sparring) { return taken }
+                    mail.sparringShortcut = new
+                    return nil
+                }
             }
         }
     }
 
     /// Bruges tasterne allerede af en af Baymows andre genveje?
     private func taken(_ shortcut: Shortcut, except target: MainWindowModel.ShortcutTarget) -> String? {
+        // Er funktionen slået fra, nævnes den ikke ved navn.
+        let free = "De taster er optaget i Baymow. Vælg nogle andre."
         if target != .read, shortcut == settings.shortcut { return "De taster bruges allerede til at læse op." }
-        if target != .spelling, shortcut == spelling.shortcut { return "De taster bruges allerede til at rette stavning." }
-        if target != .mail, shortcut == mail.shortcut { return "De taster bruges allerede til mail-svar." }
-        if target != .sparring, shortcut == mail.sparringShortcut { return "De taster bruges allerede til sparring om mail." }
-        if target != .writing, shortcut == writing.shortcut { return "De taster bruges allerede til skrivehjælpen." }
-        if target != .screenText, shortcut == screenText.shortcut { return "De taster bruges allerede til tekst fra skærmen." }
+        if target != .spelling, shortcut == spelling.shortcut { return spelling.isEnabled ? "De taster bruges allerede til at rette stavning." : free }
+        if target != .mail, shortcut == mail.shortcut { return mail.isEnabled ? "De taster bruges allerede til mail-svar." : free }
+        if target != .sparring, shortcut == mail.sparringShortcut { return mail.sparringEnabled ? "De taster bruges allerede til sparring om mail." : free }
+        if target != .writing, shortcut == writing.shortcut { return writing.isEnabled ? "De taster bruges allerede til skrivehjælpen." : free }
+        if target != .screenText, shortcut == screenText.shortcut { return screenText.isEnabled ? "De taster bruges allerede til tekst fra skærmen." : free }
         return nil
     }
 
@@ -950,6 +966,7 @@ struct MainView: View {
 struct MainSidebar: View {
     @ObservedObject var model: MainWindowModel
     var pages: [MainPage] = MainPage.mainPages
+    var settingsPages: [MainPage] = MainPage.settingsPages
     let needsAttention: (MainPage) -> Bool
 
     var body: some View {
@@ -974,8 +991,10 @@ struct MainSidebar: View {
 
     private var settingsButton: some View {
         let chosen = model.page.isSetting
-        let attention = MainPage.settingsPages.contains(where: needsAttention)
-        return Button { model.page = model.lastSettingsPage } label: {
+        let attention = settingsPages.contains(where: needsAttention)
+        return Button {
+            model.page = settingsPages.contains(model.lastSettingsPage) ? model.lastSettingsPage : .shortcut
+        } label: {
             HStack(spacing: 10) {
                 IconTile(symbol: "gearshape.fill", color: .gray, size: 26)
                 Text("Indstillinger").font(.system(size: 15))
@@ -1001,12 +1020,12 @@ struct MainSidebar: View {
 /// Øverst på indstillingssiderne: skift mellem Genveje, Stemmer og AI og nøgler.
 private struct SettingsTabs: View {
     @ObservedObject var model: MainWindowModel
-    let needsAttention: (MainPage) -> Bool
+    let pages: [MainPage]
 
     var body: some View {
         HStack(spacing: 12) {
             Picker("Indstillinger", selection: $model.page) {
-                ForEach(MainPage.settingsPages) { page in
+                ForEach(pages) { page in
                     Label(page.title, systemImage: page.symbol).tag(page)
                 }
             }

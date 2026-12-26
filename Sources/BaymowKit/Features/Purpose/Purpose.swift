@@ -1,18 +1,19 @@
 import SwiftUI
 
-/// "Hvad skal du bruge Baymow til?" (AP-84, brugerens ønske 17. december 2026): et trin i velkomsten, der slår de
-/// funktioner til, der passer til brugeren. Ikke alle vil have alt – en studerende har fx ikke brug for mail.
+/// "Hvad skal du bruge Baymow til?" (AP-84 og AP-87, brugerens ønsker 17. og 26. december 2026): brugeren vælger ud fra
+/// sin hverdag, ikke ud fra funktioner. Baymow slår de dele til, der passer – og viser slet ikke resten.
 ///
-/// Valget forvælger kun. Bagefter vises funktionerne med en kontakt hver, så brugeren selv kan rette til.
-/// Vælger brugeren ingenting, ændres intet.
+/// Man kan vælge flere: en studerende med arbejde får begge dele. En elev møder aldrig mail, nøgler eller internet,
+/// og en på arbejde møder ikke eksamen. Vælger brugeren ingenting, ændres og skjules intet.
 enum UsePurpose: String, CaseIterable, Identifiable {
-    case study, work, readOnly
+    case school, study, work, readOnly
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
-        case .study: return "Studie og skole"
+        case .school: return "Skole"
+        case .study: return "Studie"
         case .work: return "Arbejde"
         case .readOnly: return "Bare læse op"
         }
@@ -20,14 +21,16 @@ enum UsePurpose: String, CaseIterable, Identifiable {
 
     var detail: String {
         switch self {
-        case .study: return "Læs, skriv og stav."
-        case .work: return "Også hjælp til mails."
+        case .school: return "Folkeskole og gymnasium."
+        case .study: return "Efter gymnasiet."
+        case .work: return "Tekster og mails."
         case .readOnly: return "Kun oplæsning."
         }
     }
 
     var symbol: String {
         switch self {
+        case .school: return "backpack.fill"
         case .study: return "graduationcap.fill"
         case .work: return "briefcase.fill"
         case .readOnly: return "speaker.wave.2.fill"
@@ -36,20 +39,40 @@ enum UsePurpose: String, CaseIterable, Identifiable {
 
     var color: Color {
         switch self {
+        case .school: return .green
         case .study: return .blue
         case .work: return .indigo
         case .readOnly: return .orange
         }
     }
 
-    /// De funktioner, valget slår til. Alle andre slås fra.
+    /// De funktioner, valget slår til. Mail er ikke med: den kræver en nøgle, og ikke alle på arbejde skriver mails.
     var features: Set<PurposeFeature> {
         switch self {
-        case .study: return [.screenText, .writing, .spelling]
-        case .work: return [.writing, .spelling, .mailReply, .sparring]
+        case .school, .study: return [.screenText, .writing, .spelling]
+        case .work: return [.screenText, .writing, .spelling]
         case .readOnly: return []
         }
     }
+
+    /// De funktioner, brugeren kan se og selv slå til. Resten nævnes ikke.
+    var offered: Set<PurposeFeature> {
+        switch self {
+        case .school, .study: return features
+        case .work: return features.union([.mailReply, .sparring])
+        case .readOnly: return [.screenText, .writing]
+        }
+    }
+
+    /// Eksamenstilstand er kun for dem, der går til prøver.
+    var offersExam: Bool { self == .school || self == .study }
+
+    /// Hjælp via internet kræver en konto hos ChatGPT eller Claude og er for voksne. I folkeskolens prøver er
+    /// tekstskabende AI forbudt, så en elev skal heller ikke kunne tillade den i eksamenstilstand.
+    var isForAdults: Bool { self == .study || self == .work }
+
+    /// "Bare læse op" kan ikke vælges sammen med andet.
+    var isExclusive: Bool { self == .readOnly }
 }
 
 /// De funktioner, trinnet kan slå til og fra. Oplæsningen er altid slået til og står ikke her.
@@ -98,7 +121,10 @@ enum PurposeFeature: String, CaseIterable, Identifiable {
 @MainActor
 final class PurposeSettings: ObservableObject {
     private enum Keys {
-        static let purpose = "usePurpose"
+        static let purposes = "usePurposes"
+        /// Det ene valg fra AP-84. "study" hed dengang "Studie og skole" og bliver til Skole, så en elev ikke pludselig
+        /// får tilbudt hjælp via internet. En studerende kan selv vælge Studie til.
+        static let singlePurpose = "usePurpose"
         static let chosen = "usePurposeChosen"
     }
 
@@ -108,8 +134,8 @@ final class PurposeSettings: ObservableObject {
     let screenText: ScreenTextSettings
     let mail: MailReplySettings
 
-    /// Det, brugeren har trykket på. Nil, indtil der er valgt.
-    @Published private(set) var purpose: UsePurpose?
+    /// Det, brugeren har valgt. Tom, indtil der er valgt – så vises alt.
+    @Published private(set) var purposes: Set<UsePurpose>
     /// Trinnet er klaret (brugeren har trykket "Videre").
     @Published private(set) var hasChosen: Bool
 
@@ -122,22 +148,75 @@ final class PurposeSettings: ObservableObject {
         self.writing = writing
         self.screenText = screenText
         self.mail = mail
-        purpose = defaults.string(forKey: Keys.purpose).flatMap(UsePurpose.init(rawValue:))
+        let old = defaults.string(forKey: Keys.singlePurpose).map { $0 == "study" ? UsePurpose.school.rawValue : $0 }
+        let saved = defaults.stringArray(forKey: Keys.purposes) ?? [old].compactMap { $0 }
+        purposes = Set(saved.compactMap(UsePurpose.init(rawValue:)))
         hasChosen = defaults.bool(forKey: Keys.chosen) || alreadySetUp
     }
 
-    /// Vælger et formål og slår dets funktioner til – og de andre fra.
-    func choose(_ purpose: UsePurpose) {
-        self.purpose = purpose
-        defaults.set(purpose.rawValue, forKey: Keys.purpose)
-        for feature in PurposeFeature.allCases {
-            set(feature, purpose.features.contains(feature))
+    /// Tilføjer valget – eller fjerner det, hvis det allerede er valgt. Det sidste valg kan ikke fjernes, kun skiftes.
+    ///
+    /// Det, brugeren selv har slået til eller fra, bliver stående, så længe et af valgene stadig byder på det.
+    func toggle(_ purpose: UsePurpose) {
+        let before = purposes
+        var after = before
+        if before.contains(purpose) {
+            after.remove(purpose)
+            if after.isEmpty { return }
+        } else if purpose.isExclusive {
+            after = [purpose]
+        } else {
+            after = before.filter { !$0.isExclusive }.union([purpose])
         }
+        purposes = after
+        defaults.set(after.map(\.rawValue).sorted(), forKey: Keys.purposes)
+
+        // "Bare læse op" betyder bare læse op: alt andet slås fra. Ellers røres kun det, valget ændrer.
+        let startsOver = purpose.isExclusive
+        let alreadyThere = before.filter { after.contains($0) }.reduce(into: Set<PurposeFeature>()) { $0.formUnion($1.features) }
+        for feature in PurposeFeature.allCases {
+            let wanted = after.contains { $0.features.contains(feature) }
+            if startsOver { set(feature, wanted) }
+            else if !after.contains(where: { $0.offered.contains(feature) }) { set(feature, false) }
+            else if after.contains(purpose), wanted, !alreadyThere.contains(feature) { set(feature, true) }
+        }
+        // En elev skal ikke kunne sende tekst ud på internettet med en kontakt, der ikke længere kan ses.
+        if !after.contains(where: \.isForAdults) {
+            if spelling.cloudEnabled { spelling.cloudEnabled = false }
+            if spelling.level == .clarity { spelling.level = .standard }   // kræver internet
+        }
+    }
+
+    // MARK: Hvad skal vises?
+
+    /// Skal funktionen nævnes for brugeren? Er den slået til, kan den altid ses, så den også kan slås fra.
+    func offers(_ feature: PurposeFeature) -> Bool {
+        purposes.isEmpty || isOn(feature) || purposes.contains { $0.offered.contains(feature) }
+    }
+
+    /// Er eksamenstilstand slået til, vises den altid – ellers kunne den ikke slås fra.
+    func offersExam(examIsOn: Bool) -> Bool {
+        examIsOn || purposes.isEmpty || purposes.contains(where: \.offersExam)
+    }
+
+    /// Skal brugeren kunne tillade dette i eksamenstilstand? En elev får ingen undtagelser for AI.
+    func offersException(for feature: ExamFeature) -> Bool {
+        switch feature {
+        case .localAI: return purposes.isEmpty || purposes.contains(where: \.isForAdults)
+        case .spellingCloud: return offersInternetSpelling
+        case .mailReply: return offers(.mailReply)
+        case .sparring: return offers(.sparring)
+        case .voiceDownload: return true
+        }
+    }
+
+    var offersInternetSpelling: Bool {
+        purposes.isEmpty || spelling.cloudEnabled || purposes.contains(where: \.isForAdults)
     }
 
     /// Brugeren trykker "Videre": trinnet er klaret.
     func confirm() {
-        guard purpose != nil else { return }
+        guard !purposes.isEmpty else { return }
         hasChosen = true
         defaults.set(true, forKey: Keys.chosen)
     }
@@ -165,7 +244,7 @@ final class PurposeSettings: ObservableObject {
     }
 
     /// Det, "Hør"-knappen læser op i trinnet.
-    static let explanation = "Hvad skal du bruge Baymow til? Vælg studie og skole, arbejde eller bare læse op. Så slår Baymow de dele til, der passer til dig. Bagefter kan du selv slå hver del til eller fra. Tryk så på videre. Du kan altid ændre det senere i Baymow."
+    static let explanation = "Hvad skal du bruge Baymow til? Skole, studie, arbejde eller bare læse op? Du må gerne vælge flere. Så får du kun de dele, der passer til dig. Du kan selv slå hver del til eller fra. Tryk så på videre. Du kan altid ændre det senere i Baymow."
 }
 
 /// De tre store valg i velkomsten og listen over funktioner med kontakter.
@@ -192,19 +271,21 @@ struct PurposeStepView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 ForEach(UsePurpose.allCases) { option in
-                    Button { purposes.choose(option) } label: { card(option) }.buttonStyle(.plain)
+                    Button { purposes.toggle(option) } label: { card(option) }.buttonStyle(.plain)
                 }
             }
             .fixedSize(horizontal: false, vertical: true)
+            Label("Du må gerne vælge flere.", systemImage: "checkmark.circle").font(.callout).foregroundStyle(.secondary)
 
-            if onFeaturesPage || purposes.purpose != nil {
+            if onFeaturesPage || !purposes.purposes.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     Label(onFeaturesPage ? "Det bruger du" : "Det får du", systemImage: "checklist").font(.headline)
                     if onFeaturesPage { readingRow }
-                    ForEach(PurposeFeature.allCases) { feature in row(feature) }
+                    ForEach(PurposeFeature.allCases.filter(purposes.offers)) { feature in row(feature) }
+                    if purposes.purposes.contains(where: \.offersExam) { examRow }
                 }
             }
-            if !onFeaturesPage && purposes.purpose != nil {
+            if !onFeaturesPage && !purposes.purposes.isEmpty {
                 Button { purposes.confirm() } label: { Label("Videre", systemImage: "arrow.right") }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
@@ -213,12 +294,13 @@ struct PurposeStepView: View {
     }
 
     private func card(_ option: UsePurpose) -> some View {
-        let selected = purposes.purpose == option
+        let selected = purposes.purposes.contains(option)
         return VStack(spacing: 8) {
             IconTile(symbol: option.symbol, color: option.color, size: 44)
             Text(option.title).font(.headline).multilineTextAlignment(.center)
             Text(option.detail).font(.callout).foregroundStyle(.secondary)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
             Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                 .font(.title2).foregroundStyle(selected ? Color.accentColor : .secondary)
         }
@@ -245,6 +327,19 @@ struct PurposeStepView: View {
                 .accessibilityLabel("Altid slået til")
         }
         .help(ActionBarButton.read.help)
+    }
+
+    /// Eksamenstilstand er ikke en funktion, der slås til her – kun en besked om, at den findes.
+    private var examRow: some View {
+        HStack(spacing: 10) {
+            IconTile(symbol: MainPage.exam.symbol, color: MainPage.exam.color, size: 26)
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Eksamenstilstand")
+                Text("Til prøver. Den ligger under Indstillinger.").font(.callout).foregroundStyle(.secondary)
+            }
+            Spacer()
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func row(_ feature: PurposeFeature) -> some View {
@@ -277,7 +372,7 @@ struct FeaturesPage: View {
             PurposeStepView(purposes: purposes, onFeaturesPage: true)
                 .padding(.vertical, 6)
         } footer: {
-            Label("Stavning og Mail står i listen til venstre, når de er slået til.", systemImage: "sidebar.left")
+            Label("Du ser kun det, der passer til dit valg. Vælg mere for at få flere dele.", systemImage: "square.grid.2x2")
                 .font(.callout).foregroundStyle(.secondary)
         }
     }

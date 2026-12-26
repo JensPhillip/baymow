@@ -500,6 +500,27 @@ Fund:
 Konklusion: ingen målbar gevinst. Brugeren lyttede 28. november og kunne ikke lide nogen af udgaverne med engelsk
 stemme – "det er bedre uden". I9 er fravalgt; Sara læser alt, som før. Kernen er ikke ændret.
 
+### Baymow mod Macens egen oplæsning (AP-90, målt 26. december 2026)
+
+Spørgsmål: Macen kan selv læse markeret tekst højt (Alternativ-Esc). Læser Baymow mere rigtigt med samme stemme?
+Metode: samme stemme fik teksten, som den står, og som Baymow gør den klar (`--prepare apple`). Lyden blev lavet med
+macOS' `say`, ikke med Alternativ-Esc selv, og kontrolleret med talegenkendelsen fra stemmetesten.
+
+| Stemme | 36 sætninger fra stemmetesten | 52 svære tekster |
+|---|---|---|
+| Sara (Enhanced), uden Baymow | 29 uden fejl, 1,1 % tegnfejl | 22 uden fejl, 18,9 % tegnfejl |
+| Sara (Enhanced), med Baymow | 27 uden fejl, 1,7 % tegnfejl | 27 uden fejl, 10,0 % tegnfejl |
+| Sara (lille), uden Baymow | 24 uden fejl, 2,4 % tegnfejl | 23 uden fejl, 22,0 % tegnfejl |
+| Sara (lille), med Baymow | 23 uden fejl, 2,8 % tegnfejl | 26 uden fejl, 10,9 % tegnfejl |
+
+- **Almindelig tekst: ingen forskel, der betyder noget.** Apples stemmer siger selv tal, datoer og "kr." rigtigt.
+- **Svær tekst: færre fejl med Baymow.** Mest ved brøker (3/4), paragraffer (§ 3, stk. 2), romertal, priser i anden valuta og
+  links. "1/2 liter" blev uden Baymow hørt som "1-2 liter".
+- **Forbehold:** de 52 tekster er skrevet til at teste netop Baymows regler, så de er til Baymows fordel. Talegenkendelsen hører
+  også forkert: telefonnumre i par blev hørt dårligere med Baymow, men det kan være målingen. Kun lytning afgør det.
+- **Hvad det betyder:** sig ikke, at Baymow læser bedre end Macen. Grunden til at vælge Baymow er resten: én genvej, der er nem at
+  finde, teksten man kan følge med i, tekst fra billeder, "Hør det, du skrev" og kun de dele, man skal bruge.
+
 ## 4. Udviklingsplan og godkendelse
 
 | Milepæl | Indhold | Godkendes ved |

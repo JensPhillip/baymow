@@ -264,6 +264,14 @@ html:not(.js) .par + .par { margin-top: .75rem; }
 
 /* ---------- 3. Funktioner: vælg og prøv ---------- */
 
+.formaal { margin-top: 1.75rem; }
+.formaal h3 { font-size: 1.25rem; }
+.formaal-valg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); gap: .75rem; margin: 1rem 0; }
+.formaal-kort { display: flex; align-items: center; gap: min(1rem, 4vw); min-width: 0; padding: .9rem 1rem; border: 2px solid var(--skille); border-radius: 1.25rem; background: var(--ark); text-align: left; line-height: 1.3; cursor: pointer; }
+.formaal-kort > span:last-child { min-width: 0; }
+.formaal-kort strong { display: block; }
+.formaal-hvem { font-size: 1rem; color: var(--daemp); }
+.formaal-kort[aria-pressed="true"] { border-color: var(--blaek); background: var(--svag); }
 .vaerksted { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; margin-top: 2rem; }
 html:not(.js) .vaerksted { gap: 1.5rem; }
 .fane-navn, .stemme > div { min-width: 0; }
@@ -457,8 +465,8 @@ footer::before { content: ""; display: block; margin-bottom: 2.5rem; border-top:
 html:not(.klar) * { transition: none !important; }   /* knapperne skal ikke skifte farve, mens siden åbner */
 @media (prefers-reduced-motion: no-preference) {
   .laeser { scroll-behavior: smooth; }
-  .knap, .fane, .ord, .stemme, .linje, .bjaelke-knap { transition: scale .3s var(--fjeder), background-color .2s var(--kurve), border-color .2s var(--kurve), color .2s var(--kurve); }
-  :is(.knap, .bjaelke-knap, .fane):active { scale: .96; }
+  .knap, .fane, .formaal-kort, .ord, .stemme, .linje, .bjaelke-knap { transition: scale .3s var(--fjeder), background-color .2s var(--kurve), border-color .2s var(--kurve), color .2s var(--kurve); }
+  :is(.knap, .bjaelke-knap, .fane, .formaal-kort):active { scale: .96; }
   .tasten, .tast { transition: translate .12s var(--kurve), box-shadow .12s var(--kurve), background-color .2s; }
   .kontakt-spor { transition: background-color .2s var(--kurve), border-color .2s var(--kurve); }
   .kontakt-knop { transition: transform .45s var(--fjeder), background-color .2s; }
@@ -487,7 +495,7 @@ html:not(.klar) * { transition: none !important; }   /* knapperne skal ikke skif
   .felt, .linje[aria-pressed="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
   .laeser-overskrift .felt, .laeser-linje .linje[aria-pressed="true"] { forced-color-adjust: auto; color: CanvasText; }
   .flise, .flade, .vindue, details, .kugle, .svar { border: 2px solid CanvasText; }
-  .fane[aria-expanded="true"], .valgt { outline: 3px solid Highlight; }
+  .fane[aria-expanded="true"], .formaal-kort[aria-pressed="true"], .valgt { outline: 3px solid Highlight; }
   .ord { text-decoration: underline; }
   .kontakt-knop { background: ButtonText; forced-color-adjust: none; }
   [aria-checked="true"] .kontakt-spor { background: Highlight; forced-color-adjust: none; }

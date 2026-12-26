@@ -8,11 +8,32 @@
     ja: 'Hej Mette. Ja, jeg kommer på torsdag kl. 14. Venlig hilsen Ali',
     nej: 'Hej Mette. Jeg kan desværre ikke komme på torsdag. Kan vi finde en anden dag? Venlig hilsen Ali',
   };
+  const ANTAL = ['ingen', 'én', 'to', 'tre', 'fire', 'fem', 'seks', 'syv'];
   const RETTET = 'Alle ord er rettet.', RET = 'Ret alle', FORFRA = 'Prøv igen';
 
   const find = v => document.querySelector(v), alle = v => [...document.querySelectorAll(v)];
   const roligt = matchMedia('(prefers-reduced-motion: reduce)');
   const stop = () => window.Baymow?.stop();
+
+  // ---- Hvad skal du bruge Baymow til? Vis kun det, der passer. Uden valg vises alt. ---------------------
+  // data-for="skole studie" = vises til de valg. data-kun="skole" = vises kun, når det er det eneste valg.
+  const formaal = alle('.formaal-kort'), status = find('#formaal-status');
+  for (const kort of formaal) kort.addEventListener('click', () => {
+    const top = kort.getBoundingClientRect().top;
+    stop();
+    const paa = kort.getAttribute('aria-pressed') !== 'true', alene = kort.dataset.formaal === 'laes';
+    for (const k of formaal) {
+      if (k === kort) k.setAttribute('aria-pressed', paa);
+      else if (paa && (alene || k.dataset.formaal === 'laes')) k.setAttribute('aria-pressed', false);   // "Bare læse op" står alene
+    }
+    const valgt = formaal.filter(k => k.getAttribute('aria-pressed') === 'true').map(k => k.dataset.formaal);
+    for (const e of alle('[data-for]')) e.hidden = valgt.length > 0 && !valgt.some(v => e.dataset.for.split(' ').includes(v));
+    for (const e of alle('[data-kun]')) e.hidden = valgt.length !== 1 || valgt[0] !== e.dataset.kun;
+    if (find('.fane[aria-expanded="true"]').hidden) window.Baymow?.aabn(find('.panel'));
+    const antal = alle('.fane').filter(f => !f.hidden).length;
+    status.textContent = valgt.length ? `Du ser ${ANTAL[antal]} funktioner.` : '';
+    scrollBy({ top: kort.getBoundingClientRect().top - top, behavior: 'instant' });
+  });
 
   // ---- Læs op og Knapper på skærmen: vælg en linje, som så er markeret med blåt --------------------
   for (const linje of alle('.linje')) linje.addEventListener('click', () => {

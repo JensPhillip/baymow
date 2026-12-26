@@ -508,6 +508,11 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     @objc public func showOnboarding() { onboarding.show() }
 
+    @objc private func openExamPage() {
+        windowModel.page = .exam
+        showMainWindow()
+    }
+
     @objc public func showAbout() { AboutBaymow.show() }
 
     private func buildStatusItem() {
@@ -515,6 +520,17 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         item.button?.image = NSImage(systemSymbolName: "text.bubble", accessibilityDescription: "Baymow")
 
         let menu = NSMenu()
+        // Øverst, når eksamenstilstand er slået til (AP-87), så den ikke bliver glemt, når vinduet er lukket.
+        let examItem = NSMenuItem(title: "Eksamenstilstand er slået til", action: #selector(openExamPage), keyEquivalent: "")
+        examItem.target = self
+        examItem.image = NSImage(systemSymbolName: "graduationcap.fill", accessibilityDescription: nil)
+        menu.addItem(examItem)
+        let examLine = NSMenuItem.separator()
+        menu.addItem(examLine)
+        examSettings.$isOn.sink { on in
+            examItem.isHidden = !on
+            examLine.isHidden = !on
+        }.store(in: &cancellables)
         let read = NSMenuItem(title: "Læs markeret tekst", action: #selector(readSelectionFromMenu), keyEquivalent: "")
         read.target = self
         menu.addItem(read)
@@ -547,7 +563,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
                                      action: #selector(writingFromMenu), keyEquivalent: "")
         writingItem.target = self
         writingItem.isHidden = !writingSettings.isEnabled
-        menu.insertItem(writingItem, at: 1)
+        menu.insertItem(writingItem, at: menu.index(of: read) + 1)
         writingMenuItem = writingItem
         menu.addItem(.separator())
         let open = NSMenuItem(title: "Åbn Baymow", action: #selector(showMainWindow), keyEquivalent: "")

@@ -7,6 +7,7 @@ struct ActionBarSettingsPage: View {
     /// Funktionerne, der er slået til (kun de kan vælges som knapper).
     let available: Set<ActionBarButton>
     var openShortcuts: () -> Void = {}
+    var openFeatures: () -> Void = {}
 
     var body: some View {
         Section {
@@ -20,7 +21,9 @@ struct ActionBarSettingsPage: View {
                 ForEach(ActionBarStyle.allCases) { style in styleRow(style) }
             }
             Section("Hvilke knapper?") {
-                ForEach(ActionBarButton.allCases) { button in buttonRow(button) }
+                // Kun knapper til det, der er slået til (AP-87).
+                ForEach(ActionBarButton.allCases.filter(available.contains)) { button in buttonRow(button) }
+                Button { openFeatures() } label: { Label("Vælg flere funktioner", systemImage: "square.grid.2x2") }
             }
             Section("Knappernes størrelse") {
                 Picker(selection: $controls.size) {
@@ -82,36 +85,15 @@ struct ActionBarSettingsPage: View {
         .accessibilityAddTraits(controls.style == style ? .isSelected : [])
     }
 
-    @ViewBuilder private func buttonRow(_ button: ActionBarButton) -> some View {
-        let isAvailable = available.contains(button)
-        Toggle(isOn: Binding(get: { isAvailable && !controls.hiddenButtons.contains(button) },
+    private func buttonRow(_ button: ActionBarButton) -> some View {
+        Toggle(isOn: Binding(get: { !controls.hiddenButtons.contains(button) },
                              set: { on in
                                  if on { controls.hiddenButtons.remove(button) } else { controls.hiddenButtons.insert(button) }
                              })) {
             HStack(spacing: 10) {
                 IconTile(symbol: button.symbol, color: button.color, size: 26)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(button.title)
-                    if !isAvailable {
-                        Text("Slå \(button.featureName) til først.").font(.callout).foregroundStyle(.secondary)
-                    }
-                }
+                Text(button.title)
             }
-        }
-        .disabled(!isAvailable)
-    }
-}
-
-extension ActionBarButton {
-    /// Navnet på funktionen, som den hedder på dens egen side.
-    var featureName: String {
-        switch self {
-        case .read: return "oplæsning"
-        case .writing: return "Skrivehjælp (siden Oplæsning)"
-        case .screenText: return "Læs tekst fra skærmen (siden Oplæsning)"
-        case .spelling: return "stavehjælpen (siden Stavning)"
-        case .mailReply: return "Mail-svar (siden Mail)"
-        case .sparring: return "Sparring om mailen (siden Mail)"
         }
     }
 }

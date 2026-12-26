@@ -220,9 +220,30 @@ public enum ScreenshotTool {
                                              controls: ActionBarSettings(defaults: defaults), purposes: purposeDemo)
         welcomePurpose.showPurposeStepForPreview()
         shoot("velkomst-formaal", size: nil, OnboardingView(model: welcomePurpose, settings: settings) {})
-        purposeDemo.choose(.study)
-        shoot("velkomst-formaal-studie", size: nil, OnboardingView(model: welcomePurpose, settings: settings) {})
-        purposeDemo.choose(.readOnly)
+        purposeDemo.toggle(.school)
+        shoot("velkomst-formaal-skole", size: nil, OnboardingView(model: welcomePurpose, settings: settings) {})
+        // Sådan ser vinduet ud for hver slags bruger (AP-87): kun det, der passer, må være med.
+        for (name, chosen) in [("skole", [UsePurpose.school]), ("arbejde", [.work]), ("studie-og-arbejde", [.study, .work]), ("laese", [.readOnly])] {
+            let personDefaults = UserDefaults(suiteName: suite + "." + name)!
+            defer { personDefaults.removePersistentDomain(forName: suite + "." + name) }
+            let ai = AIServices(defaults: personDefaults)
+            let spelling = SpellingSettings(defaults: personDefaults, ai: ai), writing = WritingHelpSettings(defaults: personDefaults)
+            let screen = ScreenTextSettings(defaults: personDefaults), mail = MailReplySettings(defaults: personDefaults)
+            let buttons = ActionBarSettings(defaults: personDefaults)
+            buttons.isEnabled = true
+            let person = PurposeSettings(defaults: personDefaults, spelling: spelling, writing: writing, screenText: screen,
+                                         mail: mail, alreadySetUp: true)
+            chosen.forEach(person.toggle)
+            for page in [MainPage.features, .shortcut, .buttons, .spelling, .exam]
+            where (page != .spelling || spelling.isEnabled) && (page != .exam || person.offersExam(examIsOn: false)) {
+                model.page = page
+                shoot("person-\(name)-\(page.rawValue)", size: NSSize(width: 780, height: page == .features ? 820 : 1100),
+                      MainView(model: model, settings: settings, catalog: catalog, downloader: downloader, spelling: spelling,
+                               ai: ai, mail: mail, screenText: screen, controls: buttons, writing: writing,
+                               exam: ExamModeSettings(defaults: personDefaults), shortcutRegistrationFailed: false, purposes: person))
+            }
+        }
+        purposeDemo.toggle(.readOnly)
 
         _ = sessions.start(text: demoText, sourceAppName: "Safari")
         shoot("afspiller", size: nil, PlayerView(sessions: sessions, settings: settings) {})

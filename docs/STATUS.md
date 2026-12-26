@@ -5,7 +5,21 @@ Sidst opdateret: 2026-12-26 af udfører (Claude Opus 5.6).
 
 ## Lige nu
 
-- **AP-86 Hjemmesiden (brugerens ønske 24. december), anden udgave 26. december:** bygget i `site/`, ikke offentlig.
+- **AP-87 Kun det, du skal bruge (brugerens ønske 26. december):** velkomsten og siden Funktioner spørger "Hvad skal du bruge
+  Baymow til?" med fire valg, og man kan vælge flere. Resten vises ikke: en elev møder aldrig mail, nøgler, ChatGPT eller
+  hjælp via internet, heller ikke som undtagelse på siden Eksamen, og en på arbejde møder ikke eksamen. Mail kan vælges under
+  Arbejde, men er slået fra fra start. Eksamenstilstand vises øverst i menulinjen, når den er til. Hjemmesiden har samme valg.
+  Bygget og testet (246 tests) – afventer brugerens afprøvning.
+- **AP-88 Bedre stemmer:** lytteside med 11 nye danske stemmer ved siden af Sara (`tools/lytteprove/nye-stemmer.html`).
+  Intet er hentet eller bygget ind. Afventer brugerens lytning.
+- **AP-90 Baymow mod Macens egen oplæsning (målt):** på almindelige sætninger læser Macen lige så rigtigt som Baymow med samme
+  stemme (29 mod 27 af 36 uden fejl). På svær tekst (brøker, §, romertal, valuta, links) laver Baymow omkring halvt så mange
+  fejl. Sig derfor ikke, at Baymow læser bedre end Macen. Se `TEKNISK-VURDERING.md`.
+- **AP-89 og AP-91 (testere og andre platforme):** plan i `PROJEKTPLAN.md`, "Vejen videre". Ikke startet.
+- **Afventer brugerens beslutning:** 13 optagelser af Apples stemmer ligger i `stemmeproever/` i det offentlige kodearkiv. Apples
+  vilkår forbyder at offentliggøre dem. De bør fjernes; de ligger også i historikken.
+- **AP-86 Hjemmesiden (brugerens ønske 24. december), anden udgave 26. december:** bygget i `site/`, ikke offentlig. Brugeren
+  er tilfreds med retningen (26. december).
   Brugeren så første udgave og bad om hvid bund, mindre rod, mere at prøve og mulighed for at høre stemmerne. Nu er bunden
   helt hvid, de syv funktioner er eksempler, man kan prøve, og afsnittet "Hør stemmerne" viser, hvilke stemmer browseren har.
   Safari giver kun den lille Sara; Chrome giver også den forbedrede og Magnus. Afventer brugerens gennemsyn og ja til
@@ -13,11 +27,11 @@ Sidst opdateret: 2026-12-26 af udfører (Claude Opus 5.6).
 - **AP-85 Siden Funktioner (17. december):** ny side lige under Start: de tre valg fra velkomsten (studie, arbejde,
   bare læse op) og en kontakt for hver del; "Læs op" står altid som slået til. Stavning og Mail forsvinder fra
   sidebjælken, når de er slået fra (men bliver stående, mens man er på siden). Knappen "Vælg funktioner" på Start.
-  Bygget og testet (231 tests) – afventer brugerens afprøvning.
+  Bygget og testet (231 tests) – udvidet og afprøves i AP-87.
 - **AP-84 "Hvad skal du bruge Baymow til?" (brugerens ønske 17. december):** nyt trin 3 i velkomsten. Studie og skole
   (tekst fra skærmen, skrivehjælp, stavning – ingen mail), Arbejde (skrivehjælp, stavning, mail-svar, sparring) eller
   Bare læse op. Valget forvælger; kontakter lader brugeren rette til, før "Videre". Brugere, der allerede har
-  gennemført velkomsten, spørges ikke, og deres valg røres ikke. Bygget og testet (228 tests) – afventer afprøvning.
+  gennemført velkomsten, spørges ikke, og deres valg røres ikke. Bygget og testet (228 tests) – udvidet og afprøves i AP-87.
 - **AP-83 Gør det let at bidrage (brugerens ønske 17. december):** ny forside på GitHub (alle funktioner, hvad der
   bruger internet, kort engelsk afsnit), "Sådan hjælper du" (`CONTRIBUTING.md`, med og uden kode, gode første opgaver)
   og skemaer på GitHub til fejl (også "et ord læses forkert") og idéer. Apple-medlemskabet venter (på sigt); derefter

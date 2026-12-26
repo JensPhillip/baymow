@@ -3,7 +3,14 @@ import SwiftUI
 /// Siden "Eksamen" under Indstillinger (AP-80): slå eksamenstilstand til, og tillad enkelte funktioner.
 struct ExamModeSettingsPage: View {
     @ObservedObject var exam: ExamModeSettings
+    /// Undtagelser, der passer til brugeren (AP-87). En elev får ingen for AI.
+    var offers: (ExamFeature) -> Bool = { _ in true }
     @State private var confirmOff = false
+
+    /// En undtagelse, der allerede er tilladt, vises altid – ellers var der et skjult hul i spærren.
+    static func visibleExceptions(allowed: Set<ExamFeature>, offers: (ExamFeature) -> Bool) -> [ExamFeature] {
+        ExamFeature.allCases.filter { allowed.contains($0) || offers($0) }
+    }
 
     var body: some View {
         Section {
@@ -13,6 +20,7 @@ struct ExamModeSettingsPage: View {
                       isOn: Binding(get: { exam.isOn }, set: { on in
                           if on { exam.isOn = true } else { confirmOff = true }
                       }))
+            Label("Spørg din skole, hvad du må bruge til prøven.", systemImage: "questionmark.bubble")
         }
         .alert("Slå eksamenstilstand fra?", isPresented: $confirmOff) {
             Button("Slå fra", role: .destructive) { exam.isOn = false }
@@ -22,7 +30,7 @@ struct ExamModeSettingsPage: View {
         }
 
         Section {
-            ForEach(ExamFeature.allCases) { feature in
+            ForEach(Self.visibleExceptions(allowed: exam.allowed, offers: offers)) { feature in
                 Toggle(isOn: Binding(get: { exam.allowed.contains(feature) }, set: { on in
                     if on { exam.allowed.insert(feature) } else { exam.allowed.remove(feature) }
                 })) {
@@ -48,7 +56,7 @@ struct ExamModeSettingsPage: View {
                 Label(name, systemImage: "checkmark.circle.fill").foregroundStyle(.green)
             }
         } header: {
-            Label("Virker altid – uden AI og internet", systemImage: "speaker.wave.2")
+            Label("Bruger hverken AI eller internet", systemImage: "speaker.wave.2")
         }
     }
 }

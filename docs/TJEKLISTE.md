@@ -2,6 +2,39 @@
 
 Opdateret 26. december 2026.
 
+## Test nu: Kun det, du skal bruge (AP-87)
+Den afløser testene af AP-84 og AP-85. Dine funktioner ændres først, når du trykker på et kort.
+
+Læg først den nye udgave i Programmer. Kommandoen lukker Baymow og åbner den igen:
+
+```bash
+cd ~/baymow && ./Scripts/build-app.sh --install
+```
+
+- [ ] Åbn Baymow, og gå til **Funktioner**. Tryk "Hør". Passer forklaringen?
+- [ ] Tryk **Arbejde**. Mail bliver stående, fordi du bruger den. **Eksamen** er væk under Indstillinger.
+- [ ] Tryk også **Studie**. Eksamen er der igen.
+- [ ] Tryk **Skole**, og tryk så **Studie** og **Arbejde** fra. Nu må du ikke kunne finde mail, nøgler eller ChatGPT nogen
+      steder. Kig også under Indstillinger → Eksamen.
+- [ ] Slå eksamenstilstand til. Tryk på Baymow øverst på skærmen. Står "Eksamenstilstand er slået til" øverst? Slå den fra.
+- [ ] Sæt det tilbage: vælg **Arbejde** (og Studie, hvis du vil), og slå mail til. Slå også hjælp via internet til igen på
+      siden **Stavning**.
+- [ ] Er ordene rigtige: Skole, Studie, Arbejde og Bare læse op? Skal siden hedde "Funktioner" eller "Værktøjer"?
+
+Vil du også se spørgsmålet i velkomsten? Kommandoen starter den forfra. Dine valg bliver stående.
+
+```bash
+defaults write dk.jpmag.baymow hasCompletedOnboarding -bool false && killall Baymow; open -a Baymow
+```
+
+## Test nu: Hør nye stemmer (AP-88)
+- [ ] Åbn siden i Chrome, så du hører den gode Sara:
+
+  ```bash
+  open -a "Google Chrome" ~/baymow/tools/lytteprove/nye-stemmer.html
+  ```
+- [ ] Er en af de 11 klart bedre end Sara? Skriv nummeret. Er ingen bedre, stopper vi der.
+
 ## Test nu: Hjemmesiden (AP-86)
 Hjemmesiden er ikke slået til på nettet. Det sker først, når du siger ja. Sæt lyden til.
 - [ ] Åbn siden i Safari:
@@ -21,29 +54,6 @@ Hjemmesiden er ikke slået til på nettet. Det sker først, når du siger ja. S�
   ```
 - [ ] Tryk **Hør hele siden**. Er det rart eller forstyrrende, at siden ruller og selv skifter funktion?
 - [ ] Beslut, om siden må blive offentlig.
-
-## Test nu: Siden Funktioner (AP-85)
-- [ ] Åbn Baymow. Lige under Start står **Funktioner**. Tryk "Hør".
-- [ ] Står kontakterne, som du har dem nu (og "Læs op" med et grønt flueben)?
-- [ ] Slå **Ret stavning** fra: siden Stavning forsvinder fra listen til venstre. Slå den til igen: den kommer tilbage.
-- [ ] Gå til siden **Mail**, og slå både mail-svar og sparring fra dér: siden bliver stående, til du går et andet sted hen.
-- [ ] På Start: knappen **Vælg funktioner** fører til siden.
-- [ ] Sæt kontakterne tilbage, som du vil have dem.
-
-## Test nu: "Hvad skal du bruge Baymow til?" (AP-84)
-Du har allerede været igennem velkomsten, så den skal startes forfra. **Bemærk:** dit valg i trinnet ændrer dine
-funktioner. Lige nu har du slået til: tekst fra skærmen, stavning, mail-svar og sparring (skrivehjælp er fra). Du kan
-sætte dem tilbage med kontakterne i trinnet, før du trykker "Videre".
-- [ ] Kør kommandoen nedenfor i Terminal (den får Baymow til at vise velkomsten igen), og åbn Baymow.
-
-  ```bash
-  defaults write dk.jpmag.baymow hasCompletedOnboarding -bool false && killall Baymow; open -a Baymow
-  ```
-- [ ] Trin 3 hedder "Hvad skal du bruge Baymow til?". Tryk "Hør" – passer forklaringen?
-- [ ] Tryk på **Studie og skole**: tekst fra skærmen, "Hør det, du skrev" og stavning slås til; mail er fra.
-- [ ] Tryk på **Arbejde**: mail kommer med, tekst fra skærmen går fra. Tryk på **Bare læse op**: alt går fra.
-- [ ] Slå selv en kontakt til eller fra, og tryk **Videre**. Passer vinduet på din skærm, eller bliver det for højt?
-- [ ] Åbn Baymow bagefter: står funktionerne, som du valgte dem?
 
 ## Læs igennem: siderne til hjælpere (AP-83)
 - [ ] Forsiden på GitHub: https://github.com/JensPhillip/baymow – passer beskrivelsen af Baymow?

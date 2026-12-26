@@ -386,7 +386,7 @@
 
   // ---- Funktionerne: én er åben ad gangen --------------------------------------------------------
   function aabn(panel, fane) {
-    if (!panel || panel.previousElementSibling.getAttribute('aria-expanded') === 'true') return;
+    if (!panel || panel.hidden || panel.previousElementSibling.getAttribute('aria-expanded') === 'true') return;
     const foer = fane?.getBoundingClientRect().top;
     if (laeser && knap && !panel.contains(knap) && knap.closest('.panel')) slut('stoppet');
     alle('.fane').forEach(f => f.setAttribute('aria-expanded', f.nextElementSibling === panel));

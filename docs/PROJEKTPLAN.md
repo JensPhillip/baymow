@@ -227,6 +227,11 @@ vinduer, afspilleren og nye funktioner.
 8. **Apples byggeklodser.** Systemets kontroller, materialer, SF Symbols og farver; virker i lyst og mørkt. Intet
    eget farvetema.
 9. **Dansk, du-form, korte sætninger, ingen fagord.** Skriv "stemme", ikke "motor"; "hent", ikke "download".
+10. **Kun det, der passer til brugeren (AP-87).** Brugeren siger, hvad Baymow skal bruges til (Skole, Studie, Arbejde, Bare
+    læse op – gerne flere), og møder derefter kun de dele, der passer: i menuer, sider, genveje og knapper. Sig aldrig
+    "plugin". En ny funktion skal have en plads i `PurposeFeature` og stå i `offered` for dem, den er til. Kræver den
+    internet eller en nøgle, må den ikke tilbydes under Skole. Noget, der er slået til, må aldrig være skjult –
+    slet ikke eksamenstilstand eller en undtagelse fra den.
 
 Skærmbilleder af vinduerne laves med `Baymow --render-ui <mappe>` (lyst og mørkt), så designet kan kontrolleres
 uden en skærm. Om brugeren forstår det, afgøres stadig af brugeren.
@@ -459,9 +464,14 @@ intet under Kerne, må pakken ikke ændre kernefiler.
 | AP-81 | Word: oplæsningen stopper ved sideskift (markering over flere sider hentes med kopiering) | 6 | Udfører + bruger | MVP | Færdig (afprøvet af brugeren 11. december 2026) |
 | AP-82 | Åbn Baymow, når Macen starter: kontakt nederst på Start (macOS' egne log ind-emner); slået fra som standard | 6 | Udfører + bruger | MVP | Afventer bruger (afprøvning) |
 | AP-83 | Gør det let at bidrage: ny forside (README), "Sådan hjælper du" (CONTRIBUTING), skemaer til fejl og idéer, skabelon til ændringer | 6 | Udfører + bruger | – | Afventer bruger (gennemlæsning) |
-| AP-84 | "Hvad skal du bruge Baymow til?" i velkomsten: Studie og skole / Arbejde / Bare læse op forvælger funktionerne; kontakter til at rette til; intet ændres uden valg | 6 | Udfører + bruger | AP-41 | Afventer bruger (afprøvning) |
-| AP-85 | Siden Funktioner (vælg efter formål eller slå hver del til/fra); Stavning og Mail skjules i sidebjælken, når de er slået fra | 6 | Udfører + bruger | AP-84 | Afventer bruger (afprøvning) |
+| AP-84 | "Hvad skal du bruge Baymow til?" i velkomsten: Studie og skole / Arbejde / Bare læse op forvælger funktionerne; kontakter til at rette til; intet ændres uden valg | 6 | Udfører + bruger | AP-41 | Afløst af AP-87 (afprøves dér) |
+| AP-85 | Siden Funktioner (vælg efter formål eller slå hver del til/fra); Stavning og Mail skjules i sidebjælken, når de er slået fra | 6 | Udfører + bruger | AP-84 | Afløst af AP-87 (afprøves dér) |
 | AP-86 | Hjemmeside i `site/`: hvid side, der læser sig selv højt, 3D-plade, syv funktioner man kan prøve, og et afsnit hvor man hører stemmerne; ingen biblioteker, cookies eller kald til andre værter | 6 | Udfører + bruger | AP-83 | Afventer bruger (gennemsyn og ja til udgivelse) |
+| AP-87 | Kun det, du skal bruge: fire valg (Skole, Studie, Arbejde, Bare læse op), man kan vælge flere; resten skjules i hele appen; samme valg på hjemmesiden; eksamen vises i menulinjen | 6 | Udfører + bruger | AP-85, AP-86 | Afventer bruger (afprøvning) |
+| AP-88 | Bedre stemmer: brugeren lytter til 11 nye danske stemmer på `tools/lytteprove/nye-stemmer.html`; kun en, der er klart bedre end Sara, går videre til stemmeporten | 6 | Bruger, så udfører | – | Afventer bruger (lytning) |
+| AP-89 | Klar til de første testere: vej til kontakt uden GitHub, licenstekster i appen, én side til skole og arbejdsplads, kort testplan med samtykke; 3–5 voksne prøver på brugerens egen Mac | 6 | Udfører + bruger | AP-87 | Ikke startet |
+| AP-90 | Er Baymow bedre end Macens egen oplæsning? Samme stemme med og uden Baymows tekstforberedelse | 6 | Udfører | – | Færdig (målt 26. december 2026): ens på almindelig tekst, omkring halvt så mange fejl på svær tekst |
+| AP-91 | Flere end Mac: prøv Chromebooks og Edges egen oplæsning, før der vælges mellem en side med tekst, en udvidelse til browseren og en Windows-app | 6 | Bruger, så udfører | AP-89 | Ikke startet |
 | AP-52 | Developer ID, notarisering og DMG | 5 | Udfører + bruger | AP-50, B9 | Forberedt: DMG og README; afventer certifikat, app-id og kodearkiv |
 
 ### Fase 0 – Grundlag
@@ -768,6 +778,37 @@ Test installation på en Mac, der aldrig har set appen, herunder at Tilgængelig
 overlever en opdatering.
 
 ---
+
+### Vejen videre: målgruppe, stemmer og udrulning (undersøgt 26. december 2026)
+
+Seks agenter undersøgte emnerne, og tre andre prøvede at modbevise fundene. Kun det, der holdt, står her.
+
+**Målgruppe (AP-87).** Folk vælger ud fra deres hverdag, ikke ud fra funktioner. Grunden til skellet mellem Skole og resten:
+Claude-konti kræver 18 år, ChatGPT kræver en forælders ja under 18, og programmer med tekstskabende AI er forbudt ved
+folkeskolens prøver ([vejledning, oktober 2025](https://uvm.dk/media/hbgnwcn3/251021-vejledning-for-saerlige-proevevilkaar-og-fritagelse-for-folkeskolens-proever-oktober-2025.pdf), side 20–21).
+Forbuddet gælder programmer, der *tilbyder* AI. En skole kan derfor sige nej til Baymow, selv med eksamenstilstand slået til.
+Skriv aldrig, at Baymow er godkendt til prøver. Siger skolerne nej, er næste skridt en udgave helt uden AI.
+
+**Stemmer (AP-88).** Apple har ingen bedre dansk stemme end Sara (Enhanced) på macOS 26, og apps må ikke bruge Siris.
+1. Nu: brugeren lytter. Supertonic 3 (stemme 1–10; Baymows bibliotek kan allerede køre den; 129 MB; udviklingen er stoppet;
+   licens med forbud, der skal følge med) og tiny-voca-da (stemme 11; 9 MB; Apache-2.0; forsøgsudgave). Kitten TTS 2 Mini
+   (Apache-2.0, tre danske stemmer) er nummer tre, men har ingen færdige lydprøver.
+2. Kun for en, brugeren synes er klart bedre: hent den med brugerens ja, og kør stemmeporten. Hold øje med punktummer: den
+   udgave af biblioteket, vi har, deler tekst ved hvert punktum (rettet i 2.0.4, som ikke længere kan køre Piper).
+3. På sigt: en egen fri stemme trænet på CoRal-tts (CC0, ca. 17 timer pr. indtaler), helst sammen med Alexandra Instituttet.
+   Den kan bruges på alle platforme og på hjemmesiden, hvor Apples stemmer ikke må ligge.
+
+**Udrulning (AP-89 og AP-91).**
+1. Først 3–5 voksne på brugerens egen Mac. Så skal ingen forbi Apples advarsel. Del ikke en fil endnu: appen mangler
+   licensteksterne for de indbyggede dele, og filen viser brugerens mailadresse.
+2. Mindst 51 af 98 kommuner bruger Googles skoleløsning med Chrome. Men Chromebook og Edge kan allerede læse op gratis. En
+   udvidelse skal altså være bedre end noget, der følger med. Prøv dem på en lånt maskine, før der bygges.
+3. Windows har kun én dansk stemme på selve computeren (Helle). En Windows-app giver først mening med en egen stemme.
+   Ca. 570 linjer af kernen er ren tekstlogik, som kan skrives om til andre platforme.
+4. Macen kan selv læse markeret tekst højt og gør det lige så rigtigt på almindelig tekst (AP-90). Vis derfor det, Macen ikke
+   har: følg med, tekst fra billeder, "Hør det, du skrev" og kun de dele, man skal bruge.
+5. Sig "gratis oplæsning på din egen Mac". Baymow erstatter ikke AppWriter eller IntoWords, som også har ordforslag og
+   tale-til-tekst, og som skoler ofte allerede betaler for.
 
 ### Fase 6 – Efter MVP: idékatalog
 
