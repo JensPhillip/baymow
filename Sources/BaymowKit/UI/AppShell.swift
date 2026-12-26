@@ -391,8 +391,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         spellingVoices.forEach { $0.stop() }
         guard let voice = catalog.voice(for: language),
               let engine = spellingVoices.first(where: { $0.engineID == voice.engineID }) else { done(); return }
-        let prepared = language == .danish ? DanishTextNormalizer.normalize(text) : text
-        engine.speak(prepared, voice: voice, rate: settings.rate) { event in
+        engine.speak(engine.spokenText(text, language: language), voice: voice, rate: settings.rate) { event in
             switch event {
             case .finished, .failed: Task { @MainActor in done() }
             default: break

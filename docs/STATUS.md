@@ -15,6 +15,10 @@ Sidst opdateret: 2026-12-26 af udfører (Claude Opus 5.6).
 - **AP-90 Baymow mod Macens egen oplæsning (målt):** på almindelige sætninger læser Macen lige så rigtigt som Baymow med samme
   stemme (29 mod 27 af 36 uden fejl). På svær tekst (brøker, §, romertal, valuta, links) laver Baymow omkring halvt så mange
   fejl. Sig derfor ikke, at Baymow læser bedre end Macen. Se `TEKNISK-VURDERING.md`.
+- **AP-92 Tydelige tal (brugerens ja 26. december):** Sara og Magnus sagde tal fra 21 til 99 utydeligt, fordi Baymow skrev dem som ét
+  langt ord ("1927" blev hørt som 1907). Nu får de cifre. 20 nye sætninger: 6 → 19 rigtige. Gælder også "Hør"-knapper og
+  stavehjælp. Rettet uden at ændre kernen; Piper er uberørt. Brugeren har lyttet og fandt, at "8.37." blev
+  sagt som et ordenstal ved dobbelt fart; det er rettet og målt. Godkendt af brugeren 26. december. 255 tests.
 - **AP-89 Klar til de første testere:** i `docs/testere/` ligger en side til skole og arbejdsplads, en testplan og et samtykke (ét
   ark hver, klar til print), en øvetekst, en fil, der nulstiller Baymow mellem testerne, og tre veje til kontakt uden GitHub.
   Licensteksterne for alle ni indbyggede dele ligger nu i appen, og "Om Baymow" linker til dem (hentet 26. december med brugerens

@@ -44,6 +44,14 @@ defaults write dk.jpmag.baymow hasCompletedOnboarding -bool false && killall Bay
   ```
 - [ ] Log ind som test, og prøv de seks opgaver i testplanen selv. Virker stemmen Sara dér?
 
+## Godkendt: Tydelige tal (AP-92)
+- [x] Sider, priser, årstal, datoer og klokkeslæt er til at forstå (26. december).
+- [x] "Bussen går kl. 8.37." blev først læst forkert. Rettet, installeret igen og godkendt.
+- [ ] Ikke hørt endnu: bryllupsdagen og telefonnummeret sidst i teksten her. Skriv, hvis de lyder forkert.
+
+  > Bogen har 57 sider og koster 236 kr. Hun blev født i 1927 og fyldte 91 år den 26. februar. Bussen går kl. 8.37. Det er deres
+  > 56. bryllupsdag. Ring på 28 14 56 90.
+
 ## Test nu: Hør nye stemmer (AP-88)
 - [ ] Åbn siden i Chrome, så du hører den gode Sara:
 

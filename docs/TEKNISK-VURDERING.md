@@ -513,13 +513,45 @@ macOS' `say`, ikke med Alternativ-Esc selv, og kontrolleret med talegenkendelsen
 | Sara (lille), uden Baymow | 24 uden fejl, 2,4 % tegnfejl | 23 uden fejl, 22,0 % tegnfejl |
 | Sara (lille), med Baymow | 23 uden fejl, 2,8 % tegnfejl | 26 uden fejl, 10,9 % tegnfejl |
 
-- **Almindelig tekst: ingen forskel, der betyder noget.** Apples stemmer siger selv tal, datoer og "kr." rigtigt.
+- **De 36 sætninger: ingen klar forskel.** Apples stemmer siger selv de fleste tal, priser og forkortelser rigtigt. I 20 af 36
+  sætninger er lyden fra de to veje helt ens. Ved datoer siger Macen af og til "den den 14. januar"; det gør Baymow ikke.
 - **Svær tekst: færre fejl med Baymow.** Mest ved brøker (3/4), paragraffer (§ 3, stk. 2), romertal, priser i anden valuta og
   links. "1/2 liter" blev uden Baymow hørt som "1-2 liter".
 - **Forbehold:** de 52 tekster er skrevet til at teste netop Baymows regler, så de er til Baymows fordel. Talegenkendelsen hører
-  også forkert: telefonnumre i par blev hørt dårligere med Baymow, men det kan være målingen. Kun lytning afgør det.
+  også forkert, og Alternativ-Esc selv er ikke prøvet. Kun lytning afgør, om det er til at forstå.
+- **Baymow var dårligere til tal fra 21 til 99.** Det er rettet i AP-92, se nedenfor. Tallene i tabellen er fra før rettelsen.
 - **Hvad det betyder:** sig ikke, at Baymow læser bedre end Macen. Grunden til at vælge Baymow er resten: én genvej, der er nem at
   finde, teksten man kan følge med i, tekst fra billeder, "Hør det, du skrev" og kun de dele, man skal bruge.
+
+### Tal, som Apples danske stemmer siger tydeligt (AP-92, målt 26. december 2026)
+
+Baymow skrev 57 som "syvoghalvtreds", og det lange ord siger Sara og Magnus utydeligt. "Født i 1927" blev hørt som 1907.
+Målt med talegenkendelse; kun selve tallet er bedømt. Halvdelen af tallene er de sværeste fra AP-90, så "før" ser værre ud end i
+almindelig tekst.
+
+| Sætninger | Som ét ord (før) | Som tre ord | Som cifre |
+|---|---|---|---|
+| Sara (Enhanced): priser, klokkeslæt, årstal, procent, tusinder, decimaltal (88) | 48 | 85 | **87** |
+| Sara (Enhanced): "Bogen har … sider", alle tal 21–99 (72) | 48 | – | **65** |
+| Sara (Enhanced): telefonnumre i par (8) | 2 | 6 | **8** |
+| Sara (Enhanced): "25. januar" og "25. fødselsdag", 21–59 (46) | 14 | 36 | – |
+| Sara (Enhanced): ordenstal 41–98 (24) | 2 | 11 | **24** |
+| Magnus (Enhanced): klokkeslæt, årstal, procent, tusinder, decimaltal (68) | 41 | – | **66** |
+| Sara (lille): de samme (68) | 41 | – | **68** |
+
+- **Reglen:** 21–99 skrives med cifre ("to hundrede og 57 kroner"). Ordenstal til og med 39 skrives i tre ord ("fem og tyvende"),
+  fordi Macen af og til siger "den den 25. januar" ved cifre. Fra 40 skrives "53.".
+- **Kun Apples stemmer.** Reglen ligger i `AppleSpeechEngine.danishOverrides`. Piper får ordene som før.
+- **Hele appen før og efter:** 20 nye sætninger, der ikke blev brugt til at vælge reglen: 6 → 19 rigtige. Stemmetestens 36: 27 → 28
+  uden fejl. De 52 svære: 27 → 30. Ingen sætning blev dårligere.
+- **Tal lige før et punktum (fundet af brugeren):** er farten over 1×, siger Apples stemmer "37." sidst i teksten som "syvogtredivte".
+  Baymow skriver derfor "37 .". Lyden er sammenlignet direkte med "37!", som ikke kan være et ordenstal: ens for alle 72 tal ved 2× med
+  alle tre stemmer. En stikprøve på 10 tal ved 1×, 2× og 3×, sidst i og midt i teksten, var også ens.
+- **Lærdom:** talegenkendelsen skriver "37." både for tallet og for ordenstallet, og Apples stemmer læser tekst forskelligt ved
+  forskellig fart. Mål derfor også ved 2×, og sammenlign lyden, når to udtaler skrives ens.
+- **Ikke løst:** telefonnummeret "36 57 81 27" blev stadig hørt forkert. Baymow holder ingen pause mellem parrene. Og "63 sider" og
+  "82 sider" blev hørt som "tre sider" og "fire sider": s'et i "tres" og "firs" flyder sammen med det næste ord. Sådan siger
+  stemmen det også uden Baymow.
 
 ## 4. Udviklingsplan og godkendelse
 

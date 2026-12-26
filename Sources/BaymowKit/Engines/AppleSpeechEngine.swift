@@ -50,11 +50,31 @@ public final class AppleSpeechEngine: NSObject, SpeechEngine {
         language == .danish ? Self.danishOverrides : [:]
     }
 
-    /// Tom med vilje. For Apples danske stemme (Sara) blev otte stavemåder fundet i ordprøven
+    /// Tal fra 21 til 99 skrives med cifre igen: "seksogtyve" → "26" (AP-92). Apples danske stemmer siger det lange ord
+    /// utydeligt, men tallet rigtigt. Målt med Sara (Enhanced) i priser, klokkeslæt, årstal og procent: 48 af 88 sætninger
+    /// rigtige med ordet, 87 af 88 med cifre. Resten af tallet står stadig som ord ("to hundrede og 26 kroner").
+    /// Ordenstal: "femogtyvende" → "fem og tyvende" til og med 39, for "den 25. januar" med cifre siges af og til
+    /// "den den femogtyvende". Fra 40 cifre: "53." (målt: 2 af 24 rigtige med ordet, 24 af 24 med cifre).
+    ///
+    /// Engelske ord er ikke med. Otte stavemåder blev fundet i ordprøven
     /// (azure→asjur, nice→najs, like→lajk, messenger→messendjer, chatgpt→"tjat ge pe te", docs→doks,
     /// touchscreen→tutsjskrin, checkout→check-out), men på hele sætninger gav de ingen målbar
     /// forbedring (17 → 18 af 30, inden for målestøjen). Se docs/afleveringer/AP-24.md.
-    static let danishOverrides: [String: String] = [:]
+    static let danishOverrides: [String: String] = {
+        var list: [String: String] = [:]
+        for number in 21...99 where number % 10 != 0 {
+            let word = DanishTextNormalizer.cardinal(number)
+            list[word] = String(number)
+            // Sidst i teksten siges "37." som "syvogtredivte", når farten er over 1×. Med mellemrum siges tallet, og pausen
+            // bliver (fundet af brugeren; målt ved 1×, 2× og 3×).
+            list[word + "."] = "\(number) ."
+        }
+        for number in 21...99 where number >= 40 || number % 10 != 0 {
+            let word = DanishTextNormalizer.ordinal(number)
+            list[word] = number < 40 ? word.replacingOccurrences(of: "og", with: " og ") : "\(number)."
+        }
+        return list
+    }()
 
     public func speak(_ text: String, voice: Voice, rate: Double, onEvent: @escaping (SpeechEvent) -> Void) {
         // Afbrydes en igangværende oplæsning, kasseres synthesizeren. En ny instans er den

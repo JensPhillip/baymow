@@ -2,6 +2,15 @@ import Foundation
 import NaturalLanguage
 import BaymowCore
 
+public extension SpeechEngine {
+    /// Teksten, som netop denne stemme skal have den: tal og forkortelser skrevet ud og motorens egne ord rettet – det
+    /// samme, som kernen gør ved markeret tekst. Bruges af alt, der taler uden om kernen ("Hør"-knapper, stavehjælp).
+    @MainActor func spokenText(_ text: String, language: Language = .danish) -> String {
+        guard language == .danish else { return text }
+        return PronunciationOverrides.apply(pronunciationOverrides(for: .danish), to: DanishTextNormalizer.normalize(text))
+    }
+}
+
 /// En bid mono-lyd i intervallet -1…1.
 public struct PCMChunk: Sendable {
     public let samples: [Float]

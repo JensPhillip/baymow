@@ -68,7 +68,7 @@ final class MainWindowModel: ObservableObject {
         playToken += 1
         let token = playToken
         playing = id
-        engine.speak(text, voice: voice, rate: settings.rate) { [weak self] event in
+        engine.speak(engine.spokenText(text, language: voice.language), voice: voice, rate: settings.rate) { [weak self] event in
             switch event {
             case .finished, .failed:
                 Task { @MainActor in
@@ -87,14 +87,13 @@ final class MainWindowModel: ObservableObject {
     }
 
     func playSample(_ voice: Voice, id: String? = nil) {
-        let text = voice.language == .danish ? DanishTextNormalizer.normalize(voice.language.sampleText) : voice.language.sampleText
-        toggle(id ?? "sample:\(voice.id)", text: text, voice: voice)
+        toggle(id ?? "sample:\(voice.id)", text: voice.language.sampleText, voice: voice)
     }
 
     /// Læser en af Baymows egne forklaringer op med den valgte danske stemme ("Hør"-knappen). Et tryk mere stopper.
     func speakHelp(_ text: String, id: String = "help") {
         guard let voice = catalog.voice(for: .danish) else { return }
-        toggle(id, text: DanishTextNormalizer.normalize(text), voice: voice)
+        toggle(id, text: text, voice: voice)
     }
 
     /// Optager nye taster til en genvej. `apply` gemmer dem, eller returnerer en fejltekst (fx hvis tasterne allerede

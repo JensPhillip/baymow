@@ -142,7 +142,7 @@ final class OnboardingModel: ObservableObject {
               let voice = voices.first(where: { $0.id == VoiceLibrary.mainDanishVoiceID }) ?? voices.first else { return }
         let token = playToken
         playing = id
-        sampleEngine.speak(DanishTextNormalizer.normalize(text), voice: voice, rate: settings.rate) { [weak self] event in
+        sampleEngine.speak(sampleEngine.spokenText(text), voice: voice, rate: settings.rate) { [weak self] event in
             switch event {
             case .finished, .failed:
                 Task { @MainActor in
