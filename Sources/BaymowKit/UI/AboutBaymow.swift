@@ -6,8 +6,8 @@ enum AboutBaymow {
     /// Dele, der bygges ind i appen, og deres licenser. Holdes i trit med docs/LICENSER.md.
     static let components: [(name: String, license: String)] = [
         ("sherpa-onnx", "Apache-2.0"), ("ONNX Runtime", "MIT"), ("eSpeak NG", "GPL-3.0-or-later"),
-        ("piper-phonemize", "MIT"), ("Kaldi-komponenter", "Apache-2.0"), ("OpenFst", "Apache-2.0"),
-        ("KISS FFT", "BSD-3-Clause"), ("SentencePiece", "Apache-2.0"),
+        ("piper-phonemize", "MIT"), ("uni-algo", "MIT"), ("nlohmann/json", "MIT"), ("Kaldi-komponenter", "Apache-2.0"),
+        ("OpenFst", "Apache-2.0"), ("KISS FFT", "BSD-3-Clause"),
     ]
 
     static var creditsText: String {
@@ -27,12 +27,35 @@ enum AboutBaymow {
         return lines.joined(separator: "\n")
     }
 
-    static func show() {
-        let credits = NSAttributedString(string: creditsText, attributes: [
+    /// Mappen med de fulde licenstekster (AP-89), som `Scripts/build-app.sh` lægger i appen. `nil` uden for den færdige
+    /// app, fx i tests.
+    static func licenseFolder(in bundle: Bundle = .main) -> URL? {
+        guard let folder = bundle.resourceURL?.appendingPathComponent("Licenser", isDirectory: true),
+              FileManager.default.fileExists(atPath: folder.path) else { return nil }
+        return folder
+    }
+
+    /// Teksten i vinduet. Findes licensteksterne, står der et link øverst, som viser dem i Finder.
+    static func credits(licenseFolder: URL?) -> NSAttributedString {
+        let attributes: [NSAttributedString.Key: Any] = [
             .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
             .foregroundColor: NSColor.labelColor,
-        ])
+        ]
+        let credits = NSMutableAttributedString()
+        if let licenseFolder {
+            credits.append(NSAttributedString(string: "Vis licensteksterne", attributes: [
+                .font: NSFont.systemFont(ofSize: NSFont.systemFontSize), .link: licenseFolder,
+            ]))
+            credits.append(NSAttributedString(string: "\n\n", attributes: attributes))
+        }
+        credits.append(NSAttributedString(string: creditsText, attributes: attributes))
+        return credits
+    }
+
+    static func show() {
         NSApp.activate(ignoringOtherApps: true)
-        NSApp.orderFrontStandardAboutPanel(options: [.applicationName: "Baymow", .credits: credits])
+        NSApp.orderFrontStandardAboutPanel(options: [
+            .applicationName: "Baymow", .credits: credits(licenseFolder: licenseFolder()),
+        ])
     }
 }

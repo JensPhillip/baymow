@@ -469,7 +469,7 @@ intet under Kerne, må pakken ikke ændre kernefiler.
 | AP-86 | Hjemmeside i `site/`: hvid side, der læser sig selv højt, 3D-plade, syv funktioner man kan prøve, og et afsnit hvor man hører stemmerne; ingen biblioteker, cookies eller kald til andre værter | 6 | Udfører + bruger | AP-83 | Afventer bruger (gennemsyn og ja til udgivelse) |
 | AP-87 | Kun det, du skal bruge: fire valg (Skole, Studie, Arbejde, Bare læse op), man kan vælge flere; resten skjules i hele appen; samme valg på hjemmesiden; eksamen vises i menulinjen | 6 | Udfører + bruger | AP-85, AP-86 | Afventer bruger (afprøvning) |
 | AP-88 | Bedre stemmer: brugeren lytter til 11 nye danske stemmer på `tools/lytteprove/nye-stemmer.html`; kun en, der er klart bedre end Sara, går videre til stemmeporten | 6 | Bruger, så udfører | – | Afventer bruger (lytning) |
-| AP-89 | Klar til de første testere: vej til kontakt uden GitHub, licenstekster i appen, én side til skole og arbejdsplads, kort testplan med samtykke; 3–5 voksne prøver på brugerens egen Mac | 6 | Udfører + bruger | AP-87 | Ikke startet |
+| AP-89 | Klar til de første testere: vej til kontakt uden GitHub, licenstekster i appen, én side til skole og arbejdsplads, kort testplan med samtykke; 3–5 voksne prøver på brugerens egen Mac | 6 | Udfører + bruger | AP-87 | Afventer bruger (siderne i `docs/testere/` og licensteksterne er klar; gennemlæsning, valg af kontakt og selve testene mangler) |
 | AP-90 | Er Baymow bedre end Macens egen oplæsning? Samme stemme med og uden Baymows tekstforberedelse | 6 | Udfører | – | Færdig (målt 26. december 2026): ens på almindelig tekst, omkring halvt så mange fejl på svær tekst |
 | AP-91 | Flere end Mac: prøv Chromebooks og Edges egen oplæsning, før der vælges mellem en side med tekst, en udvidelse til browseren og en Windows-app | 6 | Bruger, så udfører | AP-89 | Ikke startet |
 | AP-52 | Developer ID, notarisering og DMG | 5 | Udfører + bruger | AP-50, B9 | Forberedt: DMG og README; afventer certifikat, app-id og kodearkiv |
@@ -799,8 +799,8 @@ Skriv aldrig, at Baymow er godkendt til prøver. Siger skolerne nej, er næste s
    Den kan bruges på alle platforme og på hjemmesiden, hvor Apples stemmer ikke må ligge.
 
 **Udrulning (AP-89 og AP-91).**
-1. Først 3–5 voksne på brugerens egen Mac. Så skal ingen forbi Apples advarsel. Del ikke en fil endnu: appen mangler
-   licensteksterne for de indbyggede dele, og filen viser brugerens mailadresse.
+1. Først 3–5 voksne på brugerens egen Mac. Så skal ingen forbi Apples advarsel. Del ikke en fil endnu: filen
+   viser brugerens mailadresse. (Licensteksterne er på plads siden AP-89.)
 2. Mindst 51 af 98 kommuner bruger Googles skoleløsning med Chrome. Men Chromebook og Edge kan allerede læse op gratis. En
    udvidelse skal altså være bedre end noget, der følger med. Prøv dem på en lånt maskine, før der bygges.
 3. Windows har kun én dansk stemme på selve computeren (Helle). En Windows-app giver først mening med en egen stemme.

@@ -27,6 +27,23 @@ Vil du også se spørgsmålet i velkomsten? Kommandoen starter den forfra. Dine 
 defaults write dk.jpmag.baymow hasCompletedOnboarding -bool false && killall Baymow; open -a Baymow
 ```
 
+## Gør klar til de første testere (AP-89)
+- [ ] Læs de tre sider igennem. Passer de?
+
+  ```bash
+  open ~/baymow/docs/testere/skole-og-arbejdsplads.pdf ~/baymow/docs/testere/testplan.pdf ~/baymow/docs/testere/samtykke.pdf
+  ```
+- [ ] Vælg, hvordan folk kan få fat i dig: `docs/testere/kontakt.md`. Jeg anbefaler en mailadresse kun til Baymow.
+- [ ] Læg den nyeste Baymow i Programmer (kommandoen står øverst på denne liste).
+- [ ] Tryk på Baymow øverst på skærmen → **Om Baymow** → **Vis licensteksterne**. Åbner der en mappe med tekster?
+- [ ] Lav brugeren **test** i Systemindstillinger → Brugere og grupper. Vælg typen Standard.
+- [ ] Læg øveteksten og nulstil-filen i mappen Delt:
+
+  ```bash
+  cp ~/baymow/docs/testere/oevetekst.html ~/baymow/docs/testere/nulstil.command /Users/Shared/
+  ```
+- [ ] Log ind som test, og prøv de seks opgaver i testplanen selv. Virker stemmen Sara dér?
+
 ## Test nu: Hør nye stemmer (AP-88)
 - [ ] Åbn siden i Chrome, så du hører den gode Sara:
 

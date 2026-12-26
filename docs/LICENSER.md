@@ -9,20 +9,33 @@ Baymow eller en ændret udgave, skal give modtageren den samme frihed og kildeko
 ## Det, der bygges ind i appen
 
 Baymow linker disse biblioteker statisk fra `Vendor/sherpa-onnx/lib` (sherpa-onnx v1.13.8, se `Scripts/fetch-vendor.sh`).
-Licenserne er dem, projekterne selv oplyser.
+Licenserne er dem, projekterne selv oplyser. Listen er kontrolleret mod den færdige app 26. december 2026 (`nm`).
 
-| Del | Bruges til | Licens |
-|---|---|---|
-| sherpa-onnx | Afvikling af Piper-stemmer | Apache-2.0 (`Vendor/sherpa-onnx/LICENSE`) |
-| ONNX Runtime | Kører stemmemodellen | MIT |
-| eSpeak NG (inkl. ucd-tools) | Udtale (tekst til lyde) for Piper | GPL-3.0-or-later |
-| piper-phonemize | Bindeled mellem eSpeak NG og Piper | MIT |
-| Kaldi-komponenter (kaldi-native-fbank, kaldi-decoder, kaldifst) | Hjælpebiblioteker i sherpa-onnx | Apache-2.0 |
-| OpenFst | Hjælpebibliotek i sherpa-onnx | Apache-2.0 |
-| KISS FFT | Lydberegning i sherpa-onnx | BSD-3-Clause |
-| SentencePiece | Hjælpebibliotek i sherpa-onnx | Apache-2.0 |
+De fulde licenstekster ligger i `Resources/Licenser/`. `Scripts/build-app.sh` lægger dem i appen, og "Om Baymow" linker til dem.
+De er hentet uændret 26. december 2026 fra projekternes egne sider på GitHub, i de udgaver sherpa-onnx v1.13.8 er bygget med
+(står i dens mappe `cmake/`). To undtagelser: `KISS-FFT.txt` er projektets to filer sat efter
+hinanden, og `GPL-3.0.txt` er Baymows egen `LICENSE` (samme tekst som eSpeak NG's, kun med https i adresserne).
+
+| Del | Bruges til | Licens | Fuld tekst i appen | Hentet fra |
+|---|---|---|---|---|
+| sherpa-onnx 1.13.8 | Afvikling af Piper-stemmer | Apache-2.0 | `Apache-2.0.txt` | k2-fsa/sherpa-onnx, `v1.13.8` |
+| ONNX Runtime 1.28.2 | Kører stemmemodellen | MIT | `ONNX-Runtime.txt` og `ONNX-Runtime-dele.txt` (de dele, den selv er bygget af, bl.a. Eigen under MPL-2.0) | microsoft/onnxruntime, `v1.28.2` |
+| eSpeak NG (inkl. ucd-tools) | Udtale (tekst til lyde) for Piper | GPL-3.0-or-later | `GPL-3.0.txt` og `Unicode-data.txt` (tabellerne i ucd-tools) | csukuangfj/espeak-ng, `ed530aa` |
+| piper-phonemize | Bindeled mellem eSpeak NG og Piper | MIT | `piper-phonemize.txt` | csukuangfj/piper-phonemize, `f3ff95a` |
+| uni-algo | Bogstaver og accenter i piper-phonemize | MIT (eller fri af ophavsret) | `uni-algo.txt` | Samme sted, `licenses/uni-algo` |
+| nlohmann/json 3.12.0 | Læser indstillingsfiler i sherpa-onnx | MIT | `nlohmann-json.txt` | nlohmann/json, `v3.12.0` |
+| Kaldi-komponenter (kaldi-native-fbank 1.22.3, kaldifst 1.8.0) | Hjælpebiblioteker i sherpa-onnx | Apache-2.0 | `Apache-2.0.txt` og `kaldifst.txt` (har sin egen note om ophavsret) | csukuangfj/kaldi-native-fbank, `v1.22.3`; k2-fsa/kaldifst, `v1.8.0` |
+| OpenFst 1.8.5 | Hjælpebibliotek i sherpa-onnx | Apache-2.0 | `Apache-2.0.txt` og `OpenFst.txt` (ophavslinjen) | csukuangfj/openfst, `v1.8.5-2026-07-09` |
+| KISS FFT | Lydberegning i sherpa-onnx | BSD-3-Clause | `KISS-FFT.txt` | mborgerding/kissfft, `febd4ca` |
+
+Ingen af projekterne har en NOTICE-fil. eSpeak NG har også en BSD-tekst for en del,
+der kun bruges på Windows; den er ikke med i Baymow. Dens Apache-tekst er den samme som `Apache-2.0.txt`.
+Skiftes sherpa-onnx til en ny udgave, skal teksterne hentes igen fra de udgaver, den bruger.
 
 Alle er forenelige med GPL-3.0. eSpeak NG er grunden til, at Baymow skal være GPL, så længe Piper er bygget ind.
+
+`Vendor` indeholder også kaldi-decoder, simple-sentencepiece (stod her før som "SentencePiece") og PortAudio. Ingen kode fra dem
+ender i den færdige app, så de kræver ingen licenstekst.
 
 ## Det, brugeren selv henter
 
@@ -48,9 +61,7 @@ Apples stemmer må ikke optages og lægges på siden eller i kodearkivet (`.giti
 
 ## Før appen udgives (AP-52)
 
-- MIT-, BSD- og Apache-licenserne kræver, at deres licenstekster og ophavsretslinjer følger med den færdige app.
-  De skal hentes fra hvert projekt i præcis den version, der er bygget ind, og lægges i appens Resources sammen
-  med en henvisning fra "Om Baymow". De står ikke her endnu, fordi de skal tages fra kilden – ikke skrives af hukommelsen.
+- Licensteksterne for alle indbyggede dele følger med i appen (AP-89). En test fejler, hvis en del på listen mangler sin tekst.
 - Kildekoden skal være tilgængelig for den, der får appen (GPL). Det enkleste er et offentligt kodearkiv og et link i "Om Baymow".
 - Tager projektet imod kode fra andre, og skal en lukket udgave kunne sælges senere, kræver det en bidragsaftale (CLA)
   før bidraget flettes ind (se `PROJEKTPLAN.md`, "Licens og indtjening").

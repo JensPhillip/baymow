@@ -1,0 +1,26 @@
+LICENSER I BAYMOW
+
+Baymow er fri software under GNU General Public License version 3 eller senere.
+Du må bruge, ændre og give Baymow videre på samme vilkår.
+Teksten ligger i GPL-3.0.txt her i mappen.
+Kildekoden ligger på https://github.com/JensPhillip/baymow
+
+Baymow er bygget med disse dele fra andre frie projekter.
+Til højre står de filer her i mappen, der hører til hver del:
+
+sherpa-onnx 1.13.8       Apache-2.0          Apache-2.0.txt
+ONNX Runtime 1.28.2      MIT                 ONNX-Runtime.txt og ONNX-Runtime-dele.txt
+eSpeak NG                GPL-3.0-or-later    GPL-3.0.txt og Unicode-data.txt
+piper-phonemize          MIT                 piper-phonemize.txt
+uni-algo                 MIT                 uni-algo.txt
+nlohmann/json 3.12.0     MIT                 nlohmann-json.txt
+Kaldi-komponenter        Apache-2.0          Apache-2.0.txt og kaldifst.txt
+OpenFst 1.8.5            Apache-2.0          Apache-2.0.txt og OpenFst.txt
+KISS FFT                 BSD-3-Clause        KISS-FFT.txt
+
+Kaldi-komponenter er kaldi-native-fbank 1.22.3 og kaldifst 1.8.0.
+ONNX-Runtime-dele.txt er ONNX Runtimes egen liste over de dele, den er bygget af.
+En af dem er Eigen (Mozilla Public License 2.0). Kildekoden til Eigen ligger på
+https://gitlab.com/libeigen/eigen
+
+Apples stemmer er en del af macOS og følger ikke med Baymow.

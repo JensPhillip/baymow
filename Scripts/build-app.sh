@@ -23,6 +23,11 @@ cp Resources/Info.plist "$APP/Contents/Info.plist"
 mkdir -p "$APP/Contents/Resources"
 cp LICENSE "$APP/Contents/Resources/LICENSE"
 cp docs/LICENSER.md "$APP/Contents/Resources/LICENSER.md"
+# De fulde licenstekster for de indbyggede dele (AP-89). "Om Baymow" linker til mappen.
+ditto Resources/Licenser "$APP/Contents/Resources/Licenser"
+for file in Resources/Licenser/*; do
+  cmp -s "$file" "$APP/Contents/Resources/Licenser/$(basename "$file")" || { echo "Licensteksten kom ikke med: $file" >&2; exit 1; }
+done
 
 # Developer ID (til udgivelse) foretrækkes frem for Apple Development (kun til egen Mac).
 IDENTITY="${CODESIGN_IDENTITY:-$(security find-identity -v -p codesigning | awk -F'"' '/Developer ID Application/ {print $2; exit}')}"
