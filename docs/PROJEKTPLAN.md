@@ -472,6 +472,7 @@ intet under Kerne, må pakken ikke ændre kernefiler.
 | AP-89 | Klar til de første testere: vej til kontakt uden GitHub, licenstekster i appen, én side til skole og arbejdsplads, kort testplan med samtykke; 3–5 voksne prøver på brugerens egen Mac | 6 | Udfører + bruger | AP-87 | Afventer bruger (siderne i `docs/testere/` og licensteksterne er klar; gennemlæsning, valg af kontakt og selve testene mangler) |
 | AP-90 | Er Baymow bedre end Macens egen oplæsning? Samme stemme med og uden Baymows tekstforberedelse | 6 | Udfører | – | Færdig (målt 26. december 2026): ens på almindelig tekst, omkring halvt så mange fejl på svær tekst, og en talfejl, som er rettet i AP-92 |
 | AP-92 | Tydelige tal: Sara og Magnus får tal fra 21 til 99 som cifre i stedet for ét langt ord; ordenstal på samme måde. Uden om kernen; Piper uberørt | 6 | Udfører + bruger | AP-90 | Færdig (godkendt af brugeren 26. december 2026) |
+| AP-93 | Pausen bliver, når en sætning slutter med "kr.", "osv." og lignende. Kerneændring med brugerens ja | 6 | Udfører + bruger | AP-92 | Færdig (godkendt af brugeren 26. december 2026) |
 | AP-91 | Flere end Mac: prøv Chromebooks og Edges egen oplæsning, før der vælges mellem en side med tekst, en udvidelse til browseren og en Windows-app | 6 | Bruger, så udfører | AP-89 | Ikke startet |
 | AP-52 | Developer ID, notarisering og DMG | 5 | Udfører + bruger | AP-50, B9 | Forberedt: DMG og README; afventer certifikat, app-id og kodearkiv |
 

@@ -19,6 +19,9 @@ Sidst opdateret: 2026-12-26 af udfører (Claude Opus 5.6).
   langt ord ("1927" blev hørt som 1907). Nu får de cifre. 20 nye sætninger: 6 → 19 rigtige. Gælder også "Hør"-knapper og
   stavehjælp. Rettet uden at ændre kernen; Piper er uberørt. Brugeren har lyttet og fandt, at "8.37." blev
   sagt som et ordenstal ved dobbelt fart; det er rettet og målt. Godkendt af brugeren 26. december. 255 tests.
+- **AP-93 Pausen efter "kr." og "osv." (brugerens ja 26. december):** sluttede en sætning med en forkortelse, forsvandt punktummet, og
+  stemmen læste videre uden pause. Rettet i kernen og målt i lyden. 257 tests. Godkendt af brugeren efter lytning 26. december. Fundet
+  undervejs og ikke rettet: navnet "Mia." sidst i en sætning læses som "milliarder" (se `afleveringer/AP-93.md`).
 - **AP-89 Klar til de første testere:** i `docs/testere/` ligger en side til skole og arbejdsplads, en testplan og et samtykke (ét
   ark hver, klar til print), en øvetekst, en fil, der nulstiller Baymow mellem testerne, og tre veje til kontakt uden GitHub.
   Licensteksterne for alle ni indbyggede dele ligger nu i appen, og "Om Baymow" linker til dem (hentet 26. december med brugerens

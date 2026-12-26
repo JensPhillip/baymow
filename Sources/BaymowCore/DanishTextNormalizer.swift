@@ -191,6 +191,11 @@ public enum DanishTextNormalizer {
         (#"\bpct\b\.?"#, "procent"),
     ]
 
+    /// Forkortelser, der kan stå sidst i en sætning, når den næste begynder med stort: "Det koster 20 kr. Hun kom."
+    /// Kun dem: efter "bl.a.", "dr." og "ca." er et stort bogstav som regel et navn ("bl.a. Peter").
+    /// Tre store bogstaver er som regel en valuta ("5 mia. CHF") og ikke en ny sætning.
+    private static let sentenceEnd = #"\b(?i:osv|m\.v|mv|m\.fl|mfl|o\.lign|kr|stk|pct|mio|mia)\.(?=["”’»]?\s["“„”»«(]?(?!\p{Lu}{3}\b)\p{Lu})"#
+
     /// Regenter og paver: "Christian IV" → "Christian den Fjerde".
     private static let regents = "Christian|Frederik|Margrethe|Erik|Valdemar|Knud|Oluf|Christoffer|Kristian|Karl|Gustav|"
         + "Henrik|Ludvig|Louis|Henry|Elizabeth|Elisabeth|Charles|George|Edward|Richard|Wilhelm|Olav|Haakon|Harald|"
@@ -229,6 +234,8 @@ public enum DanishTextNormalizer {
 
         text = text.replacingOccurrences(of: "&", with: " og ")
         text = text.replacingOccurrences(of: "§§", with: "paragrafferne ").replacingOccurrences(of: "§", with: "paragraf ")
+        // Punktummet i "20 kr. Hun" hører både til forkortelsen og til sætningen. Sætningen får sit eget, så pausen bliver.
+        text = replace(sentenceEnd, in: text) { g in g[0] + "." }
         // "stk. 2" (i love) er "stykke to"; "5 stk." er "fem stykker".
         text = replace(#"(\d)\s?stk\."#, in: text, caseInsensitive: true) { g in "\(g[1]) stykker" }
         text = replace(#"\bstk\.\s?(?=\d)"#, in: text, caseInsensitive: true) { _ in "stykke " }

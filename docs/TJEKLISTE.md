@@ -52,6 +52,11 @@ defaults write dk.jpmag.baymow hasCompletedOnboarding -bool false && killall Bay
   > Bogen har 57 sider og koster 236 kr. Hun blev født i 1927 og fyldte 91 år den 26. februar. Bussen går kl. 8.37. Det er deres
   > 56. bryllupsdag. Ring på 28 14 56 90.
 
+## Godkendt: Pausen efter "kr." og "osv." (AP-93)
+- [x] Der er en lille pause efter "kroner" og efter "og så videre" (26. december).
+
+  > Det koster 236 kr. Hun kom senere. Husk pas, penge osv. Vi ses i morgen.
+
 ## Test nu: Hør nye stemmer (AP-88)
 - [ ] Åbn siden i Chrome, så du hører den gode Sara:
 

@@ -125,6 +125,38 @@ final class DanishTextNormalizerTests: XCTestCase {
         XCTAssertEqual(DanishTextNormalizer.normalize("Hvad koster det? 20 kr."), "Hvad koster det? tyve kroner")
     }
 
+    /// Slutter en sætning med en forkortelse, er punktummet også sætningens. Uden det læser stemmen videre uden pause.
+    func testSentenceEndingWithAbbreviationKeepsItsPause() {
+        let cases: [(String, String)] = [
+            ("Det koster 20 kr. Hun kom.", "Det koster tyve kroner. Hun kom."),
+            ("Det koster 249,95 kr. Hun kom.", "Det koster to hundrede og niogfyrre kroner og femoghalvfems. Hun kom."),
+            ("Husk pas, penge osv. Vi ses.", "Husk pas, penge og så videre. Vi ses."),
+            ("Der er kaffe m.v. Alle kan komme.", "Der er kaffe med videre. Alle kan komme."),
+            ("Bo, Ida m.fl. I går kom de.", "Bo, Ida med flere. I går kom de."),
+            ("Vi har stole o.lign. Kom bare.", "Vi har stole og lignende. Kom bare."),
+            ("Vi købte 5 stk. De var gode.", "Vi købte fem stykker. De var gode."),
+            ("Det steg 5 pct. Det er meget.", "Det steg fem procent. Det er meget."),
+            ("Huset kostede 3 mio. Det er dyrt.", "Huset kostede tre millioner. Det er dyrt."),
+            ("Han sagde: \"Det koster 20 kr.\" Hun gik.", "Han sagde: \"Det koster tyve kroner.\" Hun gik."),
+            ("Det koster 20 kr. \"Godt,\" sagde hun.", "Det koster tyve kroner. \"Godt,\" sagde hun."),
+        ]
+        for (written, spoken) in cases { XCTAssertEqual(DanishTextNormalizer.normalize(written), spoken) }
+    }
+
+    /// Midt i en sætning må forkortelsen ikke give en pause.
+    func testAbbreviationInsideSentenceGivesNoPause() {
+        let cases: [(String, String)] = [
+            ("Huslejen er 8.500 kr. om måneden.", "Huslejen er otte tusind fem hundrede kroner om måneden."),
+            ("Billetten koster 50 kr. 3 gange om ugen.", "Billetten koster halvtreds kroner tre gange om ugen."),
+            ("Vi så bl.a. Peter og dr. Hansen.", "Vi så blandt andet Peter og doktor Hansen."),
+            ("Der kom ca. 5 pct. flere.", "Der kom cirka fem procent flere."),
+            ("Det kostede 3 mio. EUR.", "Det kostede tre millioner euro."),
+            ("Det kostede 5 mia. CHF.", "Det kostede fem milliarder CHF."),
+            ("Pas, penge osv.", "Pas, penge og så videre"),
+        ]
+        for (written, spoken) in cases { XCTAssertEqual(DanishTextNormalizer.normalize(written), spoken) }
+    }
+
     /// Tilfælde fundet ved afprøvning af almindelige sætninger (AP-22), som ikke hører til i stemmetesten.
     func testEverydayEdgeCases() {
         let cases: [(String, String)] = [

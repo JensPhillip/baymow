@@ -222,3 +222,14 @@ testdokument med to sider: Word har én `AXTextArea` pr. side, og den fokuserede
 tegn). Med rettelsen: kopiering, 101 tegn. En markering på én side hentes stadig med Tilgængelighed (målt: 12 tegn).
 Kontrakt: Ingen tests ændret. Måleværktøjet `--capture-probe` skriver kun metode og antal tegn.
 Godkendt af: brugeren (meldte fejlen og gav lov til at undersøge Word 2026-12-11).
+
+## 2026-12-26 · AP-93 · Pausen, når en sætning slutter med en forkortelse
+Hvad: `DanishTextNormalizer` lader sætningens punktum blive, når "osv.", "m.v.", "mv.", "m.fl.", "mfl.", "o.lign.", "kr.",
+"stk.", "pct.", "mio." eller "mia." står lige før et stort bogstav: "Det koster 20 kr. Hun kom." → "Det koster tyve kroner.
+Hun kom." Før forsvandt punktummet sammen med forkortelsen, og stemmen læste videre uden pause.
+Hvorfor: Fundet under AP-92. Fejlen har været der fra starten og gjaldt alle stemmer. Forkortelser, der som regel står foran et
+navn ("bl.a. Peter", "dr. Hansen"), er ikke med, og heller ikke valuta ("5 mia. CHF"), tal ("50 kr. 3 gange") eller små bogstaver.
+Målt: længste stilhed i lyden med Sara, lille Sara og Magnus, 6 sætninger: 0-100 ms før, 200-440 ms efter ved 1×; 0-50 ms før,
+90-220 ms efter ved 2×. Piper: 30-105 ms før, 135-190 ms efter (almindeligt punktum: 175 ms). 15.088 linjer dansk tekst fra projektet før og efter: 14 ændret, alle kun med et punktum lagt til.
+Kontrakt: 2 nye tests i `DanishTextNormalizerTests`. Ingen eksisterende tests ændret.
+Godkendt af: brugeren ("ja, ret pausen", 2026-12-26).
