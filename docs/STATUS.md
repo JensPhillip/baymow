@@ -16,8 +16,8 @@ Sidst opdateret: 2026-12-26 af udfører (Claude Opus 5.6).
   stemme (29 mod 27 af 36 uden fejl). På svær tekst (brøker, §, romertal, valuta, links) laver Baymow omkring halvt så mange
   fejl. Sig derfor ikke, at Baymow læser bedre end Macen. Se `TEKNISK-VURDERING.md`.
 - **AP-89 og AP-91 (testere og andre platforme):** plan i `PROJEKTPLAN.md`, "Vejen videre". Ikke startet.
-- **Afventer brugerens beslutning:** 13 optagelser af Apples stemmer ligger i `stemmeproever/` i det offentlige kodearkiv. Apples
-  vilkår forbyder at offentliggøre dem. De bør fjernes; de ligger også i historikken.
+- **Optagelser af Apples stemmer (26. december):** de 13 filer i `stemmeproever/` er fjernet fra kodearkivet efter brugerens ja
+  og ligger nu kun på brugerens Mac. De findes stadig i ældre versioner på GitHub. At fjerne dem dér er en særskilt beslutning.
 - **AP-86 Hjemmesiden (brugerens ønske 24. december), anden udgave 26. december:** bygget i `site/`, ikke offentlig. Brugeren
   er tilfreds med retningen (26. december).
   Brugeren så første udgave og bad om hvid bund, mindre rod, mere at prøve og mulighed for at høre stemmerne. Nu er bunden

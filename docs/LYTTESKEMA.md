@@ -6,7 +6,7 @@ forståelighed og mindst **3** i naturlighed (stemmeporten, `PROJEKTPLAN.md` afs
 
 ## Sådan gør du
 
-1. Åbn mappen `stemmeproever/<stemmens navn>/`. Der ligger tre lydfiler pr. stemme: en nyhed, en
+1. Åbn mappen `stemmeproever/<stemmens navn>/` (optagelser af Apples stemmer ligger kun på brugerens Mac). Der ligger tre lydfiler pr. stemme: en nyhed, en
    mail med dato, klokkeslæt og beløb, og en fagtekst med lange ord.
 2. Hør alle tre uden at læse teksten samtidig. (Teksterne ligger i `tools/lytteprove/tekster/`.)
 3. Giv 1–5 for hvert punkt, og skriv gerne et par ord.

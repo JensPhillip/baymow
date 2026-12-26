@@ -5,6 +5,9 @@ build/
 # Hentes med Scripts/fetch-vendor.sh
 Vendor/sherpa-onnx/lib/
 Vendor/piper-da-test/
+# Optagelser af Apples stemmer må ikke offentliggøres. De bliver kun på denne Mac.
+stemmeproever/*apple*
+stemmeproever/engelske-ord/*.wav
 # Python-miljøer til stemmetesten
 tools/**/env/
 tools/**/__pycache__/
