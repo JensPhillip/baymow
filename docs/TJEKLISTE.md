@@ -4,6 +4,7 @@ Opdateret 27. december 2026.
 
 ## Du bestemmer selv (AP-98)
 - [x] Det er let nok at vælge præcis det, man vil have (27. december).
+- [ ] Åbn baymow.com på din telefon uden wifi. Kommer siden frem, og kan du slå delene til og fra?
 - [ ] Vælg **Den store gås** under Indstillinger → Ikon. Er den, som du vil have den, i Dock?
 
 ## Gør klar til de første testere (AP-89)
