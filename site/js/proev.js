@@ -1,4 +1,4 @@
-// Eksemplerne under "Vælg det, du vil bruge". De viser kun idéen: intet sendes, og ingen AI er med.
+// Eksemplerne under "Du bestemmer selv". De viser kun idéen: intet sendes, og ingen AI er med.
 // js/baymow.js læser op. Her styres kun det, man kan trykke, skrive og trække i.
 (() => {
   'use strict';
@@ -8,32 +8,38 @@
     ja: 'Hej Mette. Ja, jeg kommer på torsdag kl. 14. Venlig hilsen Ali',
     nej: 'Hej Mette. Jeg kan desværre ikke komme på torsdag. Kan vi finde en anden dag? Venlig hilsen Ali',
   };
-  const ANTAL = ['ingen', 'én', 'to', 'tre', 'fire', 'fem', 'seks', 'syv'];
+  const ANTAL = ['Ingen', 'Én', 'To', 'Tre', 'Fire'];
   const RETTET = 'Alle ord er rettet.', RET = 'Ret alle', FORFRA = 'Prøv igen';
 
   const find = v => document.querySelector(v), alle = v => [...document.querySelectorAll(v)];
   const roligt = matchMedia('(prefers-reduced-motion: reduce)');
   const stop = () => window.Baymow?.stop();
 
-  // ---- Hvad skal du bruge Baymow til? Vis kun det, der passer. Uden valg vises alt. ---------------------
-  // data-for="skole studie" = vises til de valg. data-kun="skole" = vises kun, når det er det eneste valg.
-  const formaal = alle('.formaal-kort'), status = find('#formaal-status');
-  for (const kort of formaal) kort.addEventListener('click', () => {
-    const top = kort.getBoundingClientRect().top;
+  // ---- Hvad skal Baymow kunne? Kortene er eksempler, der sætter kontakterne. Intet bliver skjult. ---------------
+  // Samme eksempler som i appen (Purpose.swift). Ingen af dem slår internet til.
+  const EKSEMPLER = {
+    skole: ['skaerm', 'skriv', 'stavning', 'eksamen'], studie: ['skaerm', 'skriv', 'stavning', 'eksamen'],
+    arbejde: ['skaerm', 'skriv', 'stavning'], laes: [],
+  };
+  const kort = alle('.formaal-kort'), dele = alle('.del'), status = find('#formaal-status');
+  let eksempel = null;
+  const erTil = d => d.getAttribute('aria-checked') === 'true';
+  function saet(skalVaereTil) {
     stop();
-    const paa = kort.getAttribute('aria-pressed') !== 'true', alene = kort.dataset.formaal === 'laes';
-    for (const k of formaal) {
-      if (k === kort) k.setAttribute('aria-pressed', paa);
-      else if (paa && (alene || k.dataset.formaal === 'laes')) k.setAttribute('aria-pressed', false);   // "Bare læse op" står alene
-    }
-    const valgt = formaal.filter(k => k.getAttribute('aria-pressed') === 'true').map(k => k.dataset.formaal);
-    for (const e of alle('[data-for]')) e.hidden = valgt.length > 0 && !valgt.some(v => e.dataset.for.split(' ').includes(v));
-    for (const e of alle('[data-kun]')) e.hidden = valgt.length !== 1 || valgt[0] !== e.dataset.kun;
-    if (find('.fane[aria-expanded="true"]').hidden) window.Baymow?.aabn(find('.panel'));
-    const antal = alle('.fane').filter(f => !f.hidden).length;
-    status.textContent = valgt.length ? `Du ser ${ANTAL[antal]} funktioner.` : '';
-    scrollBy({ top: kort.getBoundingClientRect().top - top, behavior: 'instant' });
+    for (const d of dele) d.setAttribute('aria-checked', skalVaereTil(d));
+    // Kortet er kun valgt, så længe kontakterne passer til det.
+    const passer = eksempel && dele.every(d => erTil(d) === EKSEMPLER[eksempel].includes(d.dataset.del));
+    for (const k of kort) k.setAttribute('aria-pressed', Boolean(passer) && k.dataset.formaal === eksempel);
+    const antal = dele.filter(erTil).length;
+    status.textContent = antal === dele.length ? 'Resten er også slået til.' : `${ANTAL[antal]} af de andre er slået til.`;
+  }
+  for (const k of kort) k.addEventListener('click', () => {
+    eksempel = k.dataset.formaal;
+    saet(d => EKSEMPLER[eksempel].includes(d.dataset.del));
   });
+  for (const valgt of dele) valgt.addEventListener('click', () => saet(d => (d === valgt) !== erTil(d)));
+  find('#alt-til').addEventListener('click', () => saet(() => true));
+  find('#alt-fra').addEventListener('click', () => { eksempel = null; saet(() => false); });
 
   // ---- Læs op og Knapper på skærmen: vælg en linje, som så er markeret med blåt --------------------
   for (const linje of alle('.linje')) linje.addEventListener('click', () => {

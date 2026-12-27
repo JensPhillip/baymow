@@ -61,7 +61,7 @@ Opdateret 27. december 2026.
   ```bash
   open ~/baymow/build/deling/se-det-hele.html
   ```
-- [ ] Log ind som test på din Mac, eller lån en anden, og følg `docs/HENT.md` med filen `build/deling/Baymow-0.1.0.dmg`. Passer trinnene?
+- [ ] Log ind som test på din Mac, eller lån en anden, og følg `docs/HENT.md` med filen `build/deling/Baymow-0.2.0.dmg`. Passer trinnene?
 
 ## Afgjort: Hør nye stemmer (AP-88)
 Ingen af de 11 er bedre end Sara (26. december). Næste: lyt til Googles og Microsofts danske stemmer på deres egne sider.

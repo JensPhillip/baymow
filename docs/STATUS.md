@@ -6,7 +6,7 @@ Sidst opdateret: 2026-12-27 af udfører (Claude Opus 5.6).
 ## Lige nu
 
 - **AP-87 Kun det, du skal bruge (26. december):** afløst af AP-98. Tilbage er, at Stavning, Mail, AI og nøgler og genvejene kun vises,
-  når de bruges, og at eksamenstilstand står øverst i menulinjen, når den er til. Hjemmesiden viser stadig funktionerne efter valget.
+  når de bruges, og at eksamenstilstand står øverst i menulinjen, når den er til.
 - **AP-88 Bedre stemmer:** lytteside med 11 nye danske stemmer ved siden af Sara (`tools/lytteprove/nye-stemmer.html`).
   Brugeren lyttede 26. december: ingen er bedre end Sara. Intet er hentet. Brugeren overvejer nu stemmer via internettet som et
   alternativ ved siden af Sara (ElevenLabs, Google eller Microsoft) med egen nøgle. Noteret som mulig videreudvikling (I18); nu holder vi os til kernen.
@@ -20,6 +20,8 @@ Sidst opdateret: 2026-12-27 af udfører (Claude Opus 5.6).
 - **AP-93 Pausen efter "kr." og "osv." (brugerens ja 26. december):** sluttede en sætning med en forkortelse, forsvandt punktummet, og
   stemmen læste videre uden pause. Rettet i kernen og målt i lyden. 257 tests. Godkendt af brugeren efter lytning 26. december. Fundet
   undervejs og ikke rettet: navnet "Mia." sidst i en sætning læses som "milliarder" (se `afleveringer/AP-93.md`).
+- **AP-99 Prøveudgave 0.2.0 (brugerens ja 27. december):** ny prøveudgave på GitHub med gåsen og de frie valg. Hjemmesiden viser de samme
+  kontakter og skjuler ikke længere noget. Mangler at blive prøvet på en anden Mac. Se `afleveringer/AP-99.md`.
 - **AP-98 Brugeren bestemmer selv (brugerens ønske 27. december):** Baymow vælger ikke længere for nogen. Ikonet har sit eget trin i
   velkomsten, og Funktioner og Ikon er faner under Indstillinger. Alle dele kan ses og slås til og fra i enhver blanding, også alle på én
   gang. Skole, Studie, Arbejde og Bare læse op er kun eksempler, der sætter kontakterne. Det afløser reglen fra AP-87 om, at en elev aldrig
@@ -27,7 +29,7 @@ Sidst opdateret: 2026-12-27 af udfører (Claude Opus 5.6).
   tredje ikon til, den store gås; den enkle er stadig standard. Film og billeder på GitHub er lavet på ny. Se `afleveringer/AP-98.md`.
 - **AP-97 Gåsen og det diskrete ikon i appen (brugerens ja 27. december):** gåsen er nu programmets ikon og står i menulinjen, i Dock, på
   knapperne og i velkomsten. Man kan vælge et gråt ikon, der kun viser tekst med en afspil-knap. Når Baymow er lukket, og i Finder, vises
-  altid gåsen. Brugeren har set, at ikonerne skifter rigtigt. Prøveudgaven 0.1.0 har stadig det gamle mærke. Se `afleveringer/AP-97.md`.
+  altid gåsen. Brugeren har set, at ikonerne skifter rigtigt. Gåsen er med fra prøveudgave 0.2.0. Se `afleveringer/AP-97.md`.
 - **AP-96 Hjemmesiden på baymow.com og logo-forslag (brugerens ja 27. december):** siden ligger på https://baymow.com hos Vercel og
   har fået knappen "Hent prøveudgaven". Ret siden i `site/`, og læg den ud med `./Scripts/udgiv-side.sh` efter brugerens ja; den er
   ikke koblet til GitHub. Brugeren har valgt idéen med gåsen (citationstegn hedder også

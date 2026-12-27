@@ -61,7 +61,7 @@
   <nav class="menu" aria-label="Menu">
     <a href="#funktioner">Funktioner</a>
     <a href="#stemmer">Stemmer</a>
-    <a href="#eksamen" data-for="skole studie">Eksamen</a>
+    <a href="#eksamen">Eksamen</a>
     <a href="#privatliv">Privatliv</a>
     <a href="#hjaelp">Hjælp os</a>
   </nav>
@@ -120,20 +120,30 @@
 
 <section id="funktioner" class="indre">
   <div class="hoved">
-    <h2><span class="s">Vælg det, du vil bruge.</span></h2>
-    <button type="button" class="knap rund hoer kun-js" data-laes="afsnit" aria-label="Hør afsnittet: Vælg det, du vil bruge."><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
+    <h2><span class="s">Du bestemmer selv.</span></h2>
+    <button type="button" class="knap rund hoer kun-js" data-laes="afsnit" aria-label="Hør afsnittet: Du bestemmer selv."><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
   </div>
-  <p><span class="s">Du får kun det, du har brug for.</span> <span class="s">Resten ser du ikke.</span></p>
+  <p><span class="s">Slå hver del til eller fra, lige som du vil.</span> <span class="s">Du kan altid ændre det.</span></p>
   <div class="formaal kun-js" role="group" aria-labelledby="sporg">
-    <h3 id="sporg"><span class="s">Hvad skal du bruge Baymow til?</span></h3>
+    <h3 id="sporg"><span class="s">Hvad skal Baymow kunne?</span></h3>
+    <p><span class="s">Start med et eksempel, eller vælg selv.</span></p>
     <div class="formaal-valg">
       <button type="button" class="formaal-kort" data-formaal="skole" aria-pressed="false"><span class="flise groen"><svg class="ikon" aria-hidden="true"><use href="#i-taske"/></svg></span><span><strong class="s">Skole</strong> <span class="formaal-hvem">Folkeskole og gymnasium</span></span></button>
       <button type="button" class="formaal-kort" data-formaal="studie" aria-pressed="false"><span class="flise blaa"><svg class="ikon" aria-hidden="true"><use href="#i-hue"/></svg></span><span><strong class="s">Studie</strong> <span class="formaal-hvem">Efter gymnasiet</span></span></button>
-      <button type="button" class="formaal-kort" data-formaal="arbejde" aria-pressed="false"><span class="flise indigo"><svg class="ikon" aria-hidden="true"><use href="#i-mappe"/></svg></span><span><strong class="s">Arbejde</strong> <span class="formaal-hvem">Tekster og mails</span></span></button>
+      <button type="button" class="formaal-kort" data-formaal="arbejde" aria-pressed="false"><span class="flise indigo"><svg class="ikon" aria-hidden="true"><use href="#i-mappe"/></svg></span><span><strong class="s">Arbejde</strong> <span class="formaal-hvem">Tekster på jobbet</span></span></button>
       <button type="button" class="formaal-kort" data-formaal="laes" aria-pressed="false"><span class="flise orange"><svg class="ikon" aria-hidden="true"><use href="#i-hoer"/></svg></span><span><strong class="s">Bare læse op</strong> <span class="formaal-hvem">Kun oplæsning</span></span></button>
     </div>
-    <p class="lille"><span class="s">Du må gerne vælge flere.</span> <span id="formaal-status" role="status"></span></p>
+    <ul class="dele" role="list">
+      <li><button type="button" class="del" role="switch" aria-checked="false" data-del="skaerm"><span class="flise cyan"><svg class="ikon" aria-hidden="true"><use href="#i-firkant"/></svg></span><span class="del-navn s">Tekst fra skærmen</span><span class="kontakt-spor"><span class="kontakt-knop"></span></span></button></li>
+      <li><button type="button" class="del" role="switch" aria-checked="false" data-del="skriv"><span class="flise groen"><svg class="ikon" aria-hidden="true"><use href="#i-blyant"/></svg></span><span class="del-navn s">Hør det, du skrev</span><span class="kontakt-spor"><span class="kontakt-knop"></span></span></button></li>
+      <li><button type="button" class="del" role="switch" aria-checked="false" data-del="stavning"><span class="flise teal"><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg></span><span class="del-navn s">Ret stavning</span><span class="kontakt-spor"><span class="kontakt-knop"></span></span></button></li>
+      <li><button type="button" class="del" role="switch" aria-checked="false" data-del="mail"><span class="flise indigo"><svg class="ikon" aria-hidden="true"><use href="#i-mail"/></svg></span><span class="del-navn s">Hjælp til mail</span><span class="kontakt-spor"><span class="kontakt-knop"></span></span></button></li>
+      <li><button type="button" class="del" role="switch" aria-checked="false" data-del="eksamen"><span class="flise roed"><svg class="ikon" aria-hidden="true"><use href="#i-hue"/></svg></span><span class="del-navn s">Siden Eksamen</span><span class="kontakt-spor"><span class="kontakt-knop"></span></span></button></li>
+    </ul>
+    <div class="raekke"><button type="button" class="knap" id="alt-til">Slå alt til</button><button type="button" class="knap" id="alt-fra">Slå alt fra</button></div>
+    <p class="lille"><span class="s">Læs op er altid slået til.</span> <span id="formaal-status" role="status"></span></p>
   </div>
+  <h3 class="proev-titel kun-js"><span class="s">Prøv delene her.</span></h3>
   <div class="vaerksted" id="vaerksted">
     <button type="button" class="fane" id="f-laes" aria-expanded="true" aria-controls="p-laes"><span class="flise orange"><svg class="ikon" aria-hidden="true"><use href="#i-hoer"/></svg></span><span class="fane-navn">Læs op</span></button>
     <div class="panel" id="p-laes" role="group" aria-labelledby="f-laes">
@@ -212,7 +222,7 @@
           <button type="button" class="linje" aria-pressed="false"><span class="d">Tag din computer med.</span></button>
           <button type="button" class="linje" aria-pressed="false"><span class="d">Der er kaffe og te.</span></button>
           </div>
-          <div class="bjaelke" role="group" aria-label="Knapper på skærmen"><svg class="ikon maerke" aria-hidden="true"><use href="#i-maerke"/></svg><button type="button" class="bjaelke-knap" data-laes="linje"><span class="flise orange"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg></span><span class="knap-tekst">Læs op</span></button><button type="button" class="bjaelke-knap" data-aabn="p-skaerm"><span class="flise cyan"><svg class="ikon" aria-hidden="true"><use href="#i-firkant"/></svg></span>Fra skærmen</button><button type="button" class="bjaelke-knap" data-aabn="p-stavning" data-for="skole studie arbejde"><span class="flise teal"><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg></span>Ret stavning</button></div>
+          <div class="bjaelke" role="group" aria-label="Knapper på skærmen"><svg class="ikon maerke" aria-hidden="true"><use href="#i-maerke"/></svg><button type="button" class="bjaelke-knap" data-laes="linje"><span class="flise orange"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg></span><span class="knap-tekst">Læs op</span></button><button type="button" class="bjaelke-knap" data-aabn="p-skaerm"><span class="flise cyan"><svg class="ikon" aria-hidden="true"><use href="#i-firkant"/></svg></span>Fra skærmen</button><button type="button" class="bjaelke-knap" data-aabn="p-stavning"><span class="flise teal"><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg></span>Ret stavning</button></div>
         </div>
       </div>
       <div class="panel-tekst">
@@ -221,8 +231,8 @@
         <p class="maerkat"><svg class="ikon" aria-hidden="true"><use href="#i-uden-net"/></svg><span class="s">Uden internet</span></p>
       </div>
     </div>
-    <button type="button" class="fane" id="f-stavning" data-for="skole studie arbejde" aria-expanded="false" aria-controls="p-stavning"><span class="flise teal"><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg></span><span class="fane-navn">Ret stavning</span></button>
-    <div class="panel" id="p-stavning" data-for="skole studie arbejde" role="group" aria-labelledby="f-stavning">
+    <button type="button" class="fane" id="f-stavning" aria-expanded="false" aria-controls="p-stavning"><span class="flise teal"><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg></span><span class="fane-navn">Ret stavning</span></button>
+    <div class="panel" id="p-stavning" role="group" aria-labelledby="f-stavning">
       <div class="flade teal kun-js">
         <div class="vindue">
           <p class="opgave">Tryk på et ord med rød streg.</p>
@@ -234,12 +244,11 @@
       <div class="panel-tekst">
         <h3><span class="s">Ret stavning</span></h3>
         <p><span class="s">Få rettet din egen tekst.</span></p>
-        <p data-for="studie arbejde" class="maerkat net"><svg class="ikon" aria-hidden="true"><use href="#i-net"/></svg><span class="s">Internet kun, hvis du vælger det</span></p>
-        <p data-kun="skole" class="maerkat" hidden><svg class="ikon" aria-hidden="true"><use href="#i-uden-net"/></svg><span class="s">Uden internet</span></p>
+        <p class="maerkat net"><svg class="ikon" aria-hidden="true"><use href="#i-net"/></svg><span class="s">Internet kun, hvis du vælger det</span></p>
       </div>
     </div>
-    <button type="button" class="fane" id="f-mail" data-for="arbejde" aria-expanded="false" aria-controls="p-mail"><span class="flise indigo"><svg class="ikon" aria-hidden="true"><use href="#i-mail"/></svg></span><span class="fane-navn">Hjælp til mail</span></button>
-    <div class="panel" id="p-mail" data-for="arbejde" role="group" aria-labelledby="f-mail">
+    <button type="button" class="fane" id="f-mail" aria-expanded="false" aria-controls="p-mail"><span class="flise indigo"><svg class="ikon" aria-hidden="true"><use href="#i-mail"/></svg></span><span class="fane-navn">Hjælp til mail</span></button>
+    <div class="panel" id="p-mail" role="group" aria-labelledby="f-mail">
       <div class="flade indigo kun-js">
         <div class="vindue">
           <p class="mail-ind"><b>Mette skriver:</b> <span class="d" id="d-mail">Kan du komme på torsdag <span data-say="klokken fjorten">kl. 14</span>?</span></p>
@@ -287,7 +296,7 @@
   <p class="under"><span class="s">Hver browser har sine egne stemmer.</span> <span class="s">Derfor lyder siden ikke ens alle steder.</span> <span class="s">I Baymow vælger du selv stemmen.</span> <span class="s">Engelske ord kan lyde forkert.</span></p>
 </section>
 
-<section id="eksamen" class="indre" data-for="skole studie">
+<section id="eksamen" class="indre">
   <div class="to">
     <div>
       <div class="hoved">
@@ -302,7 +311,7 @@
       <ul class="tilstande" role="list">
         <li><svg class="ikon" aria-hidden="true"><use href="#i-hoer"/></svg><strong><span class="s">Læs op</span></strong><span class="tilstand naar-fra ok"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Virker</span></span><span class="tilstand naar-til ok"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Virker</span></span></li>
         <li><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg><strong><span class="s">Ret stavning</span></strong><span class="tilstand naar-fra"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Kan bruges</span></span><span class="tilstand naar-til"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Kun stavekontrol uden AI</span></span></li>
-        <li data-for="arbejde"><svg class="ikon" aria-hidden="true"><use href="#i-mail"/></svg><strong><span class="s">Hjælp til mail</span></strong><span class="tilstand naar-fra"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Kan bruges</span></span><span class="tilstand naar-til spaerret"><svg class="ikon" aria-hidden="true"><use href="#i-laas"/></svg><span class="s">Spærret</span></span></li>
+        <li><svg class="ikon" aria-hidden="true"><use href="#i-mail"/></svg><strong><span class="s">Hjælp til mail</span></strong><span class="tilstand naar-fra"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg><span class="s">Kan bruges</span></span><span class="tilstand naar-til spaerret"><svg class="ikon" aria-hidden="true"><use href="#i-laas"/></svg><span class="s">Spærret</span></span></li>
       </ul>
       <p id="eksamen-status" class="skjult" role="status"></p>
     </div>
