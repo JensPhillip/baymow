@@ -1,4 +1,4 @@
-<img src="site/img/ikon-180.png" width="96" alt="Baymows logo: gåsen. To hvide citationstegn som øjne og et orange næb.">
+<img src="site/img/ikon.svg" width="96" alt="Baymows logo: gåsen. To hvide citationstegn som øjne og et orange næb.">
 
 # Baymow
 
