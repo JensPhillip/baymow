@@ -1,15 +1,28 @@
 // Laver den korte film øverst i README: markér → tryk → lyt.
 //
 //   .build/debug/Baymow --render-ui /tmp/ui
-//   swift tools/film/film.swift /tmp/ui/afspiller-lys.png docs/billeder/baymow.gif
+//   swift tools/film/film.swift /tmp/ui/afspiller-lys.png site/index.html docs/billeder/baymow.gif
 //
 // Filmen er tegnet, men afspilleren er et rigtigt billede fra appen, og den gule farve er den samme som i appen.
+// Gåsen hentes fra hjemmesiden, så den kun er tegnet ét sted. Den er ikke udgivet under GPL: se docs/NAVN-OG-LOGO.md.
 import AppKit
 import ImageIO
 import UniformTypeIdentifiers
 
 let arguments = CommandLine.arguments
-guard arguments.count == 3, let player = NSImage(contentsOfFile: arguments[1]) else { fatalError("brug: film.swift <afspiller.png> <ud.gif>") }
+guard arguments.count == 4, let player = NSImage(contentsOfFile: arguments[1]), let page = try? String(contentsOfFile: arguments[2], encoding: .utf8),
+      let start = page.range(of: "<svg class=\"gaasen\""), let end = page.range(of: "</svg>", range: start.upperBound..<page.endIndex)
+else { fatalError("brug: film.swift <afspiller.png> <site/index.html> <ud.gif>") }
+
+/// Den store gås. `open` flytter underbiddet ned, som når den taler på hjemmesiden.
+func goose(open: CGFloat) -> NSImage {
+    let svg = String(page[start.lowerBound..<end.upperBound])
+        .replacingOccurrences(of: "<svg ", with: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"600\" ")
+        .replacingOccurrences(of: "class=\"naeb-ned\"", with: "transform=\"translate(0 \(open))\"")
+    guard svg.contains("translate(0 "), let image = NSImage(data: Data(svg.utf8)) else { fatalError("gåsen kunne ikke læses fra hjemmesiden") }
+    return image
+}
+let quiet = goose(open: 0), talking = goose(open: 5)
 let playerSize = NSSize(width: player.representations[0].pixelsWide, height: player.representations[0].pixelsHigh)
 
 let size = NSSize(width: 1000, height: 490)
@@ -17,15 +30,15 @@ let size = NSSize(width: 1000, height: 490)
 let parts = ["Toget ", "til ", "Aarhus ", "kører ", "kl. 14.30 ", "og ", "tager ", "3 ", "timer. ", "En ", "billet ", "koster ", "249,95 kr. ",
              "Husk ", "at ", "vise ", "den ", "i ", "toget."]
 let text = parts.joined()
-var ranges: [NSRange] = [], start = 0
+var ranges: [NSRange] = [], position = 0
 for part in parts {
-    ranges.append(NSRange(location: start, length: (part.trimmingCharacters(in: .whitespaces) as NSString).length))
-    start += (part as NSString).length
+    ranges.append(NSRange(location: position, length: (part.trimmingCharacters(in: .whitespaces) as NSString).length))
+    position += (part as NSString).length
 }
 
 let blue = NSColor(srgbRed: 0.04, green: 0.36, blue: 0.83, alpha: 1), ink = NSColor(white: 0.11, alpha: 1), grey = NSColor(white: 0.43, alpha: 1)
 
-struct Frame { var step = 1; var selected = 0; var keys = false; var spoken: Int?; var player = false; var delay = 0.1 }
+struct Frame { var step = 1; var selected = 0; var keys = false; var spoken: Int?; var talks = false; var player = false; var delay = 0.1 }
 
 func write(_ string: String, _ font: NSFont, _ color: NSColor, at point: NSPoint) {
     NSAttributedString(string: string, attributes: [.font: font, .foregroundColor: color]).draw(at: point)
@@ -66,6 +79,9 @@ func draw(_ frame: Frame) -> CGImage {
     }
     content.draw(with: NSRect(x: 96, y: 186, width: 812, height: 156), options: [.usesLineFragmentOrigin])
 
+    // Gåsen kigger op nede fra kanten og taler, mens teksten bliver læst.
+    (frame.talks ? talking : quiet).draw(in: NSRect(x: 26, y: 0, width: 168, height: 168))
+
     if frame.keys {
         for (index, key) in ["⌃", "⌥", "S"].enumerated() {
             let down = frame.step == 2 && frame.selected > content.length
@@ -94,10 +110,16 @@ var frames = [Frame(delay: 1.0)]
 for step in 1...7 { frames.append(Frame(selected: length * step / 7, delay: step == 7 ? 0.7 : 0.09)) }
 frames.append(Frame(step: 2, selected: length, keys: true, delay: 0.7))
 frames.append(Frame(step: 2, selected: length + 1, keys: true, delay: 0.6))
-for index in parts.indices { frames.append(Frame(step: 3, selected: length, spoken: index, player: true, delay: 0.14 + 0.035 * Double(parts[index].count) + (parts[index].contains(where: \.isNumber) ? 0.45 : 0))) }
+for index in parts.indices {
+    // Næbbet går op og i igen, mens ordet bliver sagt.
+    let time = 0.14 + 0.035 * Double(parts[index].count) + (parts[index].contains(where: \.isNumber) ? 0.45 : 0), halves = max(1, Int((time / 0.34).rounded()))
+    for turn in 0..<halves * 2 {
+        frames.append(Frame(step: 3, selected: length, spoken: index, talks: turn % 2 == 0, player: true, delay: time / Double(halves * 2)))
+    }
+}
 frames[frames.count - 1].delay = 1.6
 
-let output = URL(fileURLWithPath: arguments[2])
+let output = URL(fileURLWithPath: arguments[3])
 let gif = CGImageDestinationCreateWithURL(output as CFURL, UTType.gif.identifier as CFString, frames.count, nil)!
 CGImageDestinationSetProperties(gif, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
 for frame in frames {

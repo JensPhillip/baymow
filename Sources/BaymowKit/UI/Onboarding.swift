@@ -3,21 +3,22 @@ import SwiftUI
 import Combine
 import BaymowCore
 
-/// Førstegangsopsætningen (AP-41): fem trin fra første start til første oplæsning, uden tekniske ord.
-/// Trinnet "purpose" (AP-84) spørger: hvad skal du bruge Baymow til? Trinnet "controls" (AP-77) spørger: med eller
-/// uden knapper på skærmen?
+/// Førstegangsopsætningen (AP-41): seks trin fra første start til første oplæsning, uden tekniske ord.
+/// Trinnet "purpose" (AP-84) spørger: hvad skal Baymow kunne? Trinnet "controls" (AP-77) spørger: med eller
+/// uden knapper på skærmen? Trinnet "icon" (AP-98): hvordan skal Baymow se ud?
 enum OnboardingStep: Int, CaseIterable, Comparable {
-    case permission, voice, purpose, controls, tryIt, done
+    case permission, voice, purpose, controls, icon, tryIt, done
 
     static func < (a: OnboardingStep, b: OnboardingStep) -> Bool { a.rawValue < b.rawValue }
 
     /// Det trin, brugeren er nået til. Trin, der allerede er klaret (fx adgang givet tidligere), springes over.
     static func current(hasPermission: Bool, hasMainVoice: Bool, skippedVoice: Bool, hasChosenPurpose: Bool = true,
-                        hasChosenControls: Bool = true, hasRead: Bool) -> OnboardingStep {
+                        hasChosenControls: Bool = true, hasChosenIcon: Bool = true, hasRead: Bool) -> OnboardingStep {
         if !hasPermission { return .permission }
         if !hasMainVoice && !skippedVoice { return .voice }
         if !hasChosenPurpose { return .purpose }
         if !hasChosenControls { return .controls }
+        if !hasChosenIcon { return .icon }
         if !hasRead { return .tryIt }
         return .done
     }
@@ -35,11 +36,20 @@ final class OnboardingModel: ObservableObject {
     var step: OnboardingStep {
         OnboardingStep.current(hasPermission: hasPermission, hasMainVoice: hasMainVoice, skippedVoice: skippedVoice,
                                hasChosenPurpose: purposes?.hasChosen ?? true,
-                               hasChosenControls: controls?.hasChosen ?? true, hasRead: hasRead)
+                               hasChosenControls: controls?.hasChosen ?? true,
+                               hasChosenIcon: icon?.hasChosen ?? true, hasRead: hasRead)
     }
 
-    /// Hvad skal du bruge Baymow til? (AP-84). Nil i værktøjer uden funktionerne.
+    /// Et klaret trin, brugeren har åbnet igen med "Skift".
+    @Published var reopened: OnboardingStep?
+    /// Trinnet, der er åbent på skærmen.
+    var shownStep: OnboardingStep { reopened ?? step }
+
+    /// Hvad skal Baymow kunne? (AP-84). Nil i værktøjer uden funktionerne.
     let purposes: PurposeSettings?
+
+    /// Brugeren vælger selv ikon (AP-98). Nil i værktøjer uden valget.
+    let icon: AppIconSettings?
 
     /// Knapper eller ej (AP-77). Nil i værktøjer uden knapbjælke.
     let controls: ActionBarSettings?
@@ -53,7 +63,16 @@ final class OnboardingModel: ObservableObject {
     func choose(_ choice: ControlPreference) {
         objectWillChange.send()
         controls?.choose(buttons: choice == .withButtons)
+        reopened = nil
     }
+
+    func choose(_ choice: AppIconChoice) {
+        icon?.choose(choice)
+        reopened = nil
+    }
+
+    /// Antal trin, skrevet med ord.
+    var stepCount: String { ["Fire", "Fem", "Seks"][(purposes == nil ? 0 : 1) + (icon == nil ? 0 : 1)] }
 
     let settings: SettingsStore
     private let catalog: VoiceCatalog
@@ -65,10 +84,11 @@ final class OnboardingModel: ObservableObject {
     static let sampleText = "Velkommen til Baymow. Når du markerer en tekst og trykker på genvejen, bliver teksten læst højt for dig. Det virker i næsten alle programmer på din Mac."
 
     init(settings: SettingsStore, catalog: VoiceCatalog, sampleEngine: SpeechEngine, controls: ActionBarSettings? = nil,
-         purposes: PurposeSettings? = nil) {
+         purposes: PurposeSettings? = nil, icon: AppIconSettings? = nil) {
         self.settings = settings
         self.controls = controls
         self.purposes = purposes
+        self.icon = icon
         self.catalog = catalog
         self.sampleEngine = sampleEngine
         hasMainVoice = !VoiceLibrary.needsMainVoiceGuide(installed: catalog.voices)
@@ -77,7 +97,11 @@ final class OnboardingModel: ObservableObject {
             self?.hasMainVoice = !VoiceLibrary.needsMainVoiceGuide(installed: voices)
         }.store(in: &cancellables)
         // Klares trinnet, skal vinduet gå videre til næste trin.
-        purposes?.$hasChosen.dropFirst().sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &cancellables)
+        purposes?.$hasChosen.dropFirst().sink { [weak self] _ in
+            self?.objectWillChange.send()
+            self?.reopened = nil
+        }.store(in: &cancellables)
+        icon?.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }.store(in: &cancellables)
     }
 
     /// Kaldes, når vinduet vises: adgangen tjekkes jævnligt, så trin 1 klares af sig selv.
@@ -158,7 +182,7 @@ final class OnboardingModel: ObservableObject {
 
     /// Det, "Hør"-knappen læser op for det trin, brugeren er nået til.
     func explanation(shortcut: Shortcut) -> String {
-        switch step {
+        switch shownStep {
         case .permission:
             return "Første trin. Baymow skal have lov til at se den tekst, du markerer. Tryk på knappen Giv lov. Find Baymow på listen, og slå kontakten til."
         case .voice:
@@ -167,6 +191,8 @@ final class OnboardingModel: ObservableObject {
             return "Tredje trin. " + PurposeSettings.explanation
         case .controls:
             return (purposes == nil ? "Tredje trin." : "Fjerde trin.") + " Vil du have knapper på skærmen? Med knapper står der et lille Baymow logo på skærmen. Hold musen over det, og tryk på en knap. Tasterne på tastaturet virker også. Uden knapper bruger du kun tasterne. Du kan altid skifte under Indstillinger."
+        case .icon:
+            return (purposes == nil ? "Fjerde trin." : "Femte trin.") + " Vælg Baymows ikon. Det er det lille billede, du ser øverst på skærmen og i rækken med programmer. Gåsen er Baymows logo og er standard. Den store gås er hele gåsen med hoved og hals. Det diskrete ikon falder i ét med dine andre programmer. Du kan altid skifte under Indstillinger."
         case .tryIt:
             let button = controls?.isEnabled == true ? " Eller hold musen over Baymow logoet, og tryk på Læs op." : ""
             return "Sidste trin. Markér teksten i feltet med musen. Tryk så på \(shortcut.spokenKeys) på samme tid.\(button)"
@@ -187,15 +213,39 @@ final class OnboardingModel: ObservableObject {
 struct OnboardingView: View {
     @ObservedObject var model: OnboardingModel
     @ObservedObject var settings: SettingsStore
+    /// Pladsen på skærmen. Er trinnet højere, kan man rulle. Nil: tegn det hele (skærmbilleder).
+    var maxHeight: CGFloat?
     let onClose: () -> Void
 
+    @State private var height: CGFloat = 640
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        Group {
+            if let maxHeight {
+                ScrollView {
+                    content.background(GeometryReader { space in
+                        Color.clear.onAppear { height = space.size.height }
+                            .onChange(of: space.size.height) { _, new in height = new }
+                    })
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(height: min(height, maxHeight))
+            } else {
+                content
+            }
+        }
+        .frame(width: 600)
+        .onAppear { model.startWatching() }
+        .onDisappear { model.stopWatching() }
+    }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: 15) {
             HStack(alignment: .center, spacing: 14) {
-                IconTile(symbol: "speaker.wave.2.fill", color: .blue, size: 52)
+                BaymowMark(size: 52)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Velkommen til Baymow").font(.largeTitle.weight(.semibold))
-                    Text(model.purposes == nil ? "Fire små trin, så læser Baymow for dig." : "Fem små trin, så læser Baymow for dig.")
+                    Text("\(model.stepCount) små trin, så læser Baymow for dig.")
                         .font(.title3).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -240,18 +290,26 @@ struct OnboardingView: View {
                 }
             }
             if let purposes = model.purposes {
-                StepCard(number: 3, symbol: "square.grid.2x2.fill", title: "Hvad skal du bruge Baymow til?",
-                         state: state(for: .purpose)) {
+                StepCard(number: 3, symbol: "square.grid.2x2.fill", title: "Hvad skal Baymow kunne?",
+                         state: state(for: .purpose), onEdit: { model.reopened = .purpose }) {
                     PurposeStepView(purposes: purposes)
                 }
             }
             StepCard(number: stepNumber(3), symbol: "hand.tap.fill", title: "Knapper på skærmen?",
-                     state: state(for: .controls)) {
+                     state: state(for: .controls), onEdit: { model.reopened = .controls }) {
                 ControlPreferenceCards(choice: model.controlChoice) { model.choose($0) }
                 Label("Du kan altid skifte under Indstillinger → Knapper.", systemImage: "gearshape")
                     .font(.callout).foregroundStyle(.secondary)
             }
-            StepCard(number: stepNumber(4), symbol: "hand.point.up.left.fill", title: "Prøv det",
+            if let icon = model.icon {
+                StepCard(number: stepNumber(4), symbol: "paintpalette.fill", title: "Vælg dit ikon",
+                         state: state(for: .icon), onEdit: { model.reopened = .icon }) {
+                    AppIconCards(icon: icon) { model.choose($0) }
+                    Label("Du kan altid skifte under Indstillinger → Ikon.", systemImage: "gearshape")
+                        .font(.callout).foregroundStyle(.secondary)
+                }
+            }
+            StepCard(number: stepNumber(model.icon == nil ? 4 : 5), symbol: "hand.point.up.left.fill", title: "Prøv det",
                      state: state(for: .tryIt)) {
                 HStack(spacing: 12) {
                     Label("Markér teksten", systemImage: "character.cursor.ibeam")
@@ -286,16 +344,18 @@ struct OnboardingView: View {
                 .controlSize(.large)
             }
         }
-        .padding(28)
+        .padding(.horizontal, 28)
+        .padding(.vertical, 24)
         .frame(width: 600)
-        .onAppear { model.startWatching() }
-        .onDisappear { model.stopWatching() }
     }
 
-    /// Trinnene efter "Hvad skal du bruge Baymow til?" rykker ét nummer, når det trin er med.
+    /// Trinnene efter "Hvad skal Baymow kunne?" rykker ét nummer, når det trin er med.
     private func stepNumber(_ number: Int) -> Int { model.purposes == nil ? number : number + 1 }
 
     private func state(for step: OnboardingStep) -> StepCard<EmptyView>.State {
+        if let reopened = model.reopened {
+            return step == reopened ? .active : model.step > step ? .done : .waiting
+        }
         if step == .voice && model.skippedVoice && !model.hasMainVoice { return .skipped }
         if model.step > step { return .done }
         return model.step == step ? .active : .waiting
@@ -309,14 +369,17 @@ private struct StepCard<Content: View>: View {
     let symbol: String
     let title: String
     let state: StepCard<EmptyView>.State
+    /// Åbner et klaret trin igen.
+    let onEdit: (() -> Void)?
     @ViewBuilder let content: () -> Content
 
-    init(number: Int, symbol: String, title: String, state: StepCard<EmptyView>.State,
+    init(number: Int, symbol: String, title: String, state: StepCard<EmptyView>.State, onEdit: (() -> Void)? = nil,
          @ViewBuilder content: @escaping () -> Content) {
         self.number = number
         self.symbol = symbol
         self.title = title
         self.state = state
+        self.onEdit = onEdit
         self.content = content
     }
 
@@ -335,6 +398,9 @@ private struct StepCard<Content: View>: View {
                 HStack {
                     Label(title, systemImage: symbol).font(.title3.weight(.semibold))
                     if state == .done { Text("Klaret").font(.callout).foregroundStyle(.green) }
+                    if state == .done, let onEdit {
+                        Button("Skift", action: onEdit).controlSize(.small).accessibilityLabel("Skift: \(title)")
+                    }
                     if state == .skipped { Text("Sprunget over").font(.callout).foregroundStyle(.secondary) }
                 }
                 if state == .active {
@@ -382,25 +448,42 @@ private struct SelectableText: NSViewRepresentable {
 
 /// Velkomstvinduet. Vises ved første start og fra menuen "Kom i gang…".
 @MainActor
-final class OnboardingWindowController {
-    private var window: NSWindow?
+final class OnboardingWindowController: NSObject, NSWindowDelegate {
+    private(set) var window: NSWindow?
     let model: OnboardingModel
 
     init(model: OnboardingModel) { self.model = model }
 
     func show() {
+        prepareWindow(space: NSScreen.main?.visibleFrame.height ?? 800)
+        NSApp.activate(ignoringOtherApps: true)
+        window?.makeKeyAndOrderFront(nil)
+    }
+
+    /// - Parameter space: højden på skærmen uden menulinje og Dock.
+    func prepareWindow(space: CGFloat) {
         if window == nil {
-            let view = OnboardingView(model: model, settings: model.settings) { [weak self] in self?.window?.close() }
+            let view = OnboardingView(model: model, settings: model.settings, maxHeight: space - 40) { [weak self] in self?.window?.close() }
             let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 600, height: 640),
                                   styleMask: [.titled, .closable], backing: .buffered, defer: false)
             window.title = "Kom i gang med Baymow"
             window.isReleasedWhenClosed = false
             window.contentView = NSHostingView(rootView: view)
             window.center()
+            window.delegate = self
             self.window = window
         }
-        NSApp.activate(ignoringOtherApps: true)
-        window?.makeKeyAndOrderFront(nil)
+    }
+
+    /// Trinnene er ikke lige høje. Vokser vinduet ned under skærmens kant, flyttes det op, så "Videre" altid kan nås.
+    func windowDidResize(_ notification: Notification) {
+        guard let window, let space = window.screen?.visibleFrame else { return }
+        let y = Self.bottom(of: window.frame, in: space)
+        if y != window.frame.minY { window.setFrameOrigin(NSPoint(x: window.frame.minX, y: y)) }
+    }
+
+    static func bottom(of frame: NSRect, in space: NSRect) -> CGFloat {
+        min(max(frame.minY, space.minY), max(space.minY, space.maxY - frame.height))
     }
 }
 

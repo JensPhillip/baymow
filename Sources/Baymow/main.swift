@@ -86,6 +86,9 @@ MainActor.assumeIsolated {
     if let index = arguments.firstIndex(of: "--render-ui"), arguments.count > index + 1 {
         exit(ScreenshotTool.run(outputDirectory: arguments[index + 1]))
     }
+    if let index = arguments.firstIndex(of: "--render-icon"), arguments.count > index + 1 {
+        exit(IconTool.run(outputDirectory: arguments[index + 1]))
+    }
     if arguments.contains("--hotkey-selftest") {
         exit(HotkeySelfTest.run())
     }

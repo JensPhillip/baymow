@@ -43,7 +43,7 @@
   // ---- Sidens dele -----------------------------------------------------------------------------
   const find = v => document.querySelector(v), alle = v => [...document.querySelectorAll(v)];
   const html = document.documentElement, status = find('#lydstatus'), stop = find('#stop'), plade = find('#plade'), besked = find('#lydbesked');
-  const hoer = find('#hoer'), hoerAlt = find('#hoer-alt'), knapper = alle('[data-laes]');
+  const hoer = find('#hoer'), hoerAlt = find('#hoer-alt'), gaas = find('#gaas'), knapper = alle('[data-laes]');
   const navneskilt = k => k.querySelector('.knap-tekst');
   const skrevet = new Map(knapper.map(k => [k, navneskilt(k)?.textContent]));
   const roligt = matchMedia('(prefers-reduced-motion: reduce)');
@@ -205,6 +205,7 @@
   function ryd() {
     if (ytring) { ytring = null; optagelse?.pause(); tale?.cancel(); }
     medScene(() => scene?.taler(false));
+    gaas.classList.remove('taler');
     venter = sentKald = ordNu = false;
     ure.forEach(clearTimeout); ure = []; vaekkeure = [];
     mal('saetning'); mal('ord'); aktivtPar();
@@ -250,7 +251,7 @@
     if (!koe[i]) return slut('slut');
     const ruller = rul(koe[i]);
     mal('ord'); mal('saetning', hele(tekst)); aktivtPar(koe[i]);
-    const begynd = () => { medScene(() => scene?.taler(true)); medOptagelse ? spil(tekst, i) : udenLyd ? vis(tekst, i) : sig(tekst, i); };
+    const begynd = () => { medScene(() => scene?.taler(true)); gaas.classList.toggle('taler', afsnit === gaas); medOptagelse ? spil(tekst, i) : udenLyd ? vis(tekst, i) : sig(tekst, i); };
     if (ruller && i) ur(begynd, MS.rul); else begynd();   // den første sætning skal siges direkte i trykket
   }
 

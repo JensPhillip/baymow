@@ -1,31 +1,10 @@
 # Tjekliste: det, du skal teste eller beslutte
 
-Opdateret 26. december 2026.
+Opdateret 27. december 2026.
 
-## Test nu: Kun det, du skal bruge (AP-87)
-Den afløser testene af AP-84 og AP-85. Dine funktioner ændres først, når du trykker på et kort.
-
-Læg først den nye udgave i Programmer. Kommandoen lukker Baymow og åbner den igen:
-
-```bash
-cd ~/baymow && ./Scripts/build-app.sh --install
-```
-
-- [ ] Åbn Baymow, og gå til **Funktioner**. Tryk "Hør". Passer forklaringen?
-- [ ] Tryk **Arbejde**. Mail bliver stående, fordi du bruger den. **Eksamen** er væk under Indstillinger.
-- [ ] Tryk også **Studie**. Eksamen er der igen.
-- [ ] Tryk **Skole**, og tryk så **Studie** og **Arbejde** fra. Nu må du ikke kunne finde mail, nøgler eller ChatGPT nogen
-      steder. Kig også under Indstillinger → Eksamen.
-- [ ] Slå eksamenstilstand til. Tryk på Baymow øverst på skærmen. Står "Eksamenstilstand er slået til" øverst? Slå den fra.
-- [ ] Sæt det tilbage: vælg **Arbejde** (og Studie, hvis du vil), og slå mail til. Slå også hjælp via internet til igen på
-      siden **Stavning**.
-- [ ] Er ordene rigtige: Skole, Studie, Arbejde og Bare læse op? Skal siden hedde "Funktioner" eller "Værktøjer"?
-
-Vil du også se spørgsmålet i velkomsten? Kommandoen starter den forfra. Dine valg bliver stående.
-
-```bash
-defaults write dk.jpmag.baymow hasCompletedOnboarding -bool false && killall Baymow; open -a Baymow
-```
+## Du bestemmer selv (AP-98)
+- [x] Det er let nok at vælge præcis det, man vil have (27. december).
+- [ ] Vælg **Den store gås** under Indstillinger → Ikon. Er den, som du vil have den, i Dock?
 
 ## Gør klar til de første testere (AP-89)
 - [ ] Læs de tre sider igennem. Passer de?
@@ -34,7 +13,11 @@ defaults write dk.jpmag.baymow hasCompletedOnboarding -bool false && killall Bay
   open ~/baymow/docs/testere/skole-og-arbejdsplads.pdf ~/baymow/docs/testere/testplan.pdf ~/baymow/docs/testere/samtykke.pdf
   ```
 - [ ] Vælg, hvordan folk kan få fat i dig: `docs/testere/kontakt.md`. Jeg anbefaler en mailadresse kun til Baymow.
-- [ ] Læg den nyeste Baymow i Programmer (kommandoen står øverst på denne liste).
+- [ ] Læg den nyeste Baymow i Programmer:
+
+  ```bash
+  cd ~/baymow && ./Scripts/build-app.sh --install
+  ```
 - [ ] Tryk på Baymow øverst på skærmen → **Om Baymow** → **Vis licensteksterne**. Åbner der en mappe med tekster?
 - [ ] Lav brugeren **test** i Systemindstillinger → Brugere og grupper. Vælg typen Standard.
 - [ ] Læg øveteksten og nulstil-filen i mappen Delt:
@@ -57,6 +40,21 @@ defaults write dk.jpmag.baymow hasCompletedOnboarding -bool false && killall Bay
 
   > Det koster 236 kr. Hun kom senere. Husk pas, penge osv. Vi ses i morgen.
 
+## Godkendt: Gåsen og det diskrete ikon (AP-97)
+- [x] Ikonerne skifter rigtigt (27. december). Valget skal brugeren selv tage i velkomsten: se AP-98.
+
+## Afgjort: Baymows logo (AP-96)
+- [x] Se de to første forslag (27. december: ingen af dem).
+- [x] Se de fem nye forslag (27. december: gåsen, men roligere og med et diskret ikon ved siden af).
+- [x] Se den rolige gås (27. december: godkendt, også til hjemmesiden). Det diskrete ikon skulle være endnu mere diskret.
+- [x] Se de nye diskrete ikoner (27. december: nr. 1, tekst med afspil).
+
+  ```bash
+  open ~/baymow/build/deling/ikon-diskret.html
+  ```
+- [ ] Åbn https://baymow.com på din telefon. Ser siden rigtig ud?
+- [ ] Gå ned til **Hvorfor en gås?**, og tryk på **Hør**. Bevæger næbbet sig, mens stemmen læser? Siger stemmen "gåseøjne" rigtigt?
+
 ## Test nu: Klar til bidragydere (AP-94)
 - [x] Se det hele på én side, før noget bliver offentligt (ja den 27. december):
 
@@ -75,11 +73,11 @@ Ingen af de 11 er bedre end Sara (26. december). Næste: lyt til Googles og Micr
 - [x] Er en af de 11 klart bedre end Sara? Nej.
 
 ## Test nu: Hjemmesiden (AP-86)
-Hjemmesiden er ikke slået til på nettet. Det sker først, når du siger ja. Sæt lyden til.
+Hjemmesiden ligger på https://baymow.com siden 27. december. Sæt lyden til.
 - [ ] Åbn siden i Safari:
 
   ```bash
-  open -a Safari ~/baymow/site/index.html
+  open -a Safari https://baymow.com
   ```
 - [ ] Er bunden hvid nok, og er siden mindre rodet nu?
 - [ ] Bevæg musen over den orange plade: den drejer lidt. Tryk **Hør**: bølgen svinger, mens stemmen læser.
@@ -89,10 +87,10 @@ Hjemmesiden er ikke slået til på nettet. Det sker først, når du siger ja. S�
 - [ ] Åbn også siden i Chrome. Der skulle være flere stemmer at vælge mellem end i Safari:
 
   ```bash
-  open -a "Google Chrome" ~/baymow/site/index.html
+  open -a "Google Chrome" https://baymow.com
   ```
 - [ ] Tryk **Hør hele siden**. Er det rart eller forstyrrende, at siden ruller og selv skifter funktion?
-- [ ] Beslut, om siden må blive offentlig.
+- [x] Beslut, om siden må blive offentlig (ja den 27. december).
 
 ## Læs igennem: siderne til hjælpere (AP-83)
 - [ ] Forsiden på GitHub: https://github.com/JensPhillip/baymow – passer beskrivelsen af Baymow?

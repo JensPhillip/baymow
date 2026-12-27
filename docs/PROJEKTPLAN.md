@@ -227,11 +227,11 @@ vinduer, afspilleren og nye funktioner.
 8. **Apples byggeklodser.** Systemets kontroller, materialer, SF Symbols og farver; virker i lyst og mørkt. Intet
    eget farvetema.
 9. **Dansk, du-form, korte sætninger, ingen fagord.** Skriv "stemme", ikke "motor"; "hent", ikke "download".
-10. **Kun det, der passer til brugeren (AP-87).** Brugeren siger, hvad Baymow skal bruges til (Skole, Studie, Arbejde, Bare
-    læse op – gerne flere), og møder derefter kun de dele, der passer: i menuer, sider, genveje og knapper. Sig aldrig
-    "plugin". En ny funktion skal have en plads i `PurposeFeature` og stå i `offered` for dem, den er til. Kræver den
-    internet eller en nøgle, må den ikke tilbydes under Skole. Noget, der er slået til, må aldrig være skjult –
-    slet ikke eksamenstilstand eller en undtagelse fra den.
+10. **Brugeren bestemmer selv (AP-98).** Alle dele kan ses og slås til og fra under Indstillinger → Funktioner, i enhver blanding.
+    Skole, Studie, Arbejde og Bare læse op er kun eksempler, der sætter kontakterne. Vælg aldrig på brugerens vegne, heller ikke
+    ikonet. Sig aldrig "plugin". En ny funktion skal have en plads i `PurposeFeature`, så den kan slås til og fra. Kræver den
+    internet eller en nøgle, må intet eksempel slå den til. Sider, genveje og knapper vises kun for det, der er slået til. Noget, der
+    er slået til, må aldrig være skjult – slet ikke eksamenstilstand eller en undtagelse fra den.
 
 Skærmbilleder af vinduerne laves med `Baymow --render-ui <mappe>` (lyst og mørkt), så designet kan kontrolleres
 uden en skærm. Om brugeren forstår det, afgøres stadig af brugeren.
@@ -469,7 +469,7 @@ intet under Kerne, må pakken ikke ændre kernefiler.
 | AP-84 | "Hvad skal du bruge Baymow til?" i velkomsten: Studie og skole / Arbejde / Bare læse op forvælger funktionerne; kontakter til at rette til; intet ændres uden valg | 6 | Udfører + bruger | AP-41 | Afløst af AP-87 (afprøves dér) |
 | AP-85 | Siden Funktioner (vælg efter formål eller slå hver del til/fra); Stavning og Mail skjules i sidebjælken, når de er slået fra | 6 | Udfører + bruger | AP-84 | Afløst af AP-87 (afprøves dér) |
 | AP-86 | Hjemmeside i `site/`: hvid side, der læser sig selv højt, 3D-plade, syv funktioner man kan prøve, og et afsnit hvor man hører stemmerne; ingen biblioteker, cookies eller kald til andre værter | 6 | Udfører + bruger | AP-83 | Afventer bruger (gennemsyn og ja til udgivelse) |
-| AP-87 | Kun det, du skal bruge: fire valg (Skole, Studie, Arbejde, Bare læse op), man kan vælge flere; resten skjules i hele appen; samme valg på hjemmesiden; eksamen vises i menulinjen | 6 | Udfører + bruger | AP-85, AP-86 | Afventer bruger (afprøvning) |
+| AP-87 | Kun det, du skal bruge: fire valg (Skole, Studie, Arbejde, Bare læse op), man kan vælge flere; resten skjules i hele appen; samme valg på hjemmesiden; eksamen vises i menulinjen | 6 | Udfører + bruger | AP-85, AP-86 | Afløst af AP-98 (brugeren vil selv kunne vælge alt frit) |
 | AP-88 | Bedre stemmer: brugeren lytter til 11 nye danske stemmer på `tools/lytteprove/nye-stemmer.html`; kun en, der er klart bedre end Sara, går videre til stemmeporten | 6 | Bruger, så udfører | – | Færdig (brugeren lyttede 26. december 2026: ingen er bedre end Sara; ingen hentes) |
 | AP-89 | Klar til de første testere: vej til kontakt uden GitHub, licenstekster i appen, én side til skole og arbejdsplads, kort testplan med samtykke; 3–5 voksne prøver på brugerens egen Mac | 6 | Udfører + bruger | AP-87 | Afventer bruger (siderne i `docs/testere/` og licensteksterne er klar; gennemlæsning, valg af kontakt og selve testene mangler) |
 | AP-90 | Er Baymow bedre end Macens egen oplæsning? Samme stemme med og uden Baymows tekstforberedelse | 6 | Udfører | – | Færdig (målt 26. december 2026): ens på almindelig tekst, omkring halvt så mange fejl på svær tekst, og en talfejl, som er rettet i AP-92 |
@@ -477,6 +477,9 @@ intet under Kerne, må pakken ikke ændre kernefiler.
 | AP-93 | Pausen bliver, når en sætning slutter med "kr.", "osv." og lignende. Kerneændring med brugerens ja | 6 | Udfører + bruger | AP-92 | Færdig (godkendt af brugeren 26. december 2026) |
 | AP-94 | Klar til bidragydere: film og billede på forsiden, prøveudgave uden ejerens navn og mail, 8 små opgaver, vejledning til at hente. Udgives først efter brugerens ja | 6 | Udfører + bruger | AP-89 | Afventer bruger (brugeren sagde ja til at udgive 27. december 2026; vejledningen mangler at blive prøvet på en anden Mac) |
 | AP-95 | Vilkår for bidrag: bidragydere overdrager rettighederne til ejeren, navn og logo holdes uden for licensen, og intet flettes ind uden et ja | 6 | Udfører + bruger | AP-94 | Færdig (brugerens ja til at lægge vilkårene ud 27. december 2026; ikke læst af en jurist) |
+| AP-96 | Hjemmesiden på baymow.com (Vercel) med knap til prøveudgaven, og forslag til eget logo | 6 | Udfører + bruger | AP-86, AP-94 | Afventer bruger (siden er på nettet 27. december 2026 efter brugerens ja; gåsen er valgt som logo) |
+| AP-97 | Gåsen og et diskret ikon i appen: menulinje, Dock, knapper og velkomst, med et valg i Baymow | 6 | Udfører + bruger | AP-96 | Færdig (brugeren har set, at ikonerne skifter rigtigt, 27. december 2026; valget er lavet om i AP-98) |
+| AP-98 | Brugeren bestemmer selv: eget trin til ikonet i velkomsten, Funktioner og Ikon under Indstillinger, alle dele kan slås frit til og fra, og Skole, Studie og Arbejde er kun eksempler | 6 | Udfører + bruger | AP-87, AP-97 | Færdig (godkendt af brugeren 27. december 2026) |
 | AP-91 | Flere end Mac: prøv Chromebooks og Edges egen oplæsning, før der vælges mellem en side med tekst, en udvidelse til browseren og en Windows-app | 6 | Bruger, så udfører | AP-89 | Ikke startet |
 | AP-52 | Developer ID, notarisering og DMG | 5 | Udfører + bruger | AP-50, B9 | Forberedt: DMG og README; afventer certifikat, app-id og kodearkiv |
 

@@ -6,6 +6,8 @@
     <string>da</string>
     <key>CFBundleExecutable</key>
     <string>Baymow</string>
+    <key>CFBundleIconFile</key>
+    <string>Baymow</string>
     <key>CFBundleIdentifier</key>
     <string>dk.jpmag.baymow</string>
     <key>CFBundleName</key>

@@ -72,11 +72,12 @@ Apples stemmer må ikke optages og lægges på siden eller i kodearkivet (`.giti
 
 | Del | Hvor | Vilkår |
 |---|---|---|
-| Apples symboler (SF Symbols) | Ikoner på knapper og i menuer | Hører til macOS. Apple forbyder dem, og noget der ligner, som app-ikon, logo eller varemærke. Højttaleren i velkomsten er derfor ikke Baymows logo |
+| Apples symboler (SF Symbols) | Ikoner på knapper og i menuer | Hører til macOS. Apple forbyder dem, og noget der ligner, som app-ikon, logo eller varemærke. Baymows logo og det diskrete ikon er derfor vores egne tegninger |
 | Lydprøver med Plapre 3 (syv.ai) | `stemmeproever/5-`, `6-` og `7-` | CC BY 4.0. Nr. 7 bruger en stemme udledt af Røst |
 | Lydprøver med Røst v3 (Alexandra Instituttet) | `stemmeproever/3-` og `4-` | OpenRAIL |
 | Lydprøver med Piper "talesyntese" | `stemmeproever/2-`, `8-` og `piper-talesyntese/` | Som Piper-stemmen ovenfor |
 
 Lydprøverne er til sammenligning. De er ikke en del af appen og ikke udgivet under GPL.
 
-Hjemmesidens mærke (lydbølgen, `site/img/ikon.svg`), tegninger og kode er lavet til Baymow uden dele fra andre.
+Baymows logo (gåsen: `site/img/ikon.svg`, `Sources/BaymowKit/Features/AppIcon/GooseLogo.swift`, `Resources/Baymow.icns`
+og gåsen i billederne og filmen i `docs/billeder/`), det diskrete ikon, hjemmesidens tegninger og kode er lavet til Baymow uden dele fra andre. Logoet er ikke under GPL.

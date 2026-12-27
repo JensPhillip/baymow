@@ -6,7 +6,7 @@
   'use strict';
 
   // ---- Værdier, der kan skrues på ----
-  const FRA = [1, .584, 0], TIL = [1, .176, .333];                     // mærkets gradient: #FF9500 til #FF2D55
+  const FRA = [.137, .216, .416], TIL = [.075, .125, .251];             // logoets mørkeblå, lidt lysere øverst til venstre
   const LINJER = [[-2.75, 2.6, 1.9], [-1.75, 1, 1.5, 2.4], [-.75, 1.6, 2]]; // tekstlinjer: z, så ordenes længder
   const VENSTRE = -2.95, MELLEMRUM = .5, TYK = .23;                    // venstre kant, luft mellem ord, stregens radius
   const BOELGE = [.18, .42, .72, 1, .6, .36, .16].map(h => h * 1.15);  // lydbølgens halve højder
@@ -52,7 +52,7 @@ float blur(float d, float s) { return smoothstep(s, -s, d); }
 vec3 bund(vec2 p) { return pow(mix(fra, til, clamp((p.x + p.y) / 14. + .5, 0., 1.)), vec3(2.2)); }
 // Et roligt fotostudie: lys himmel, en stor lampe bagfra til venstre og en svag fra siden
 vec3 rum(vec3 r) {
-  return mix(vec3(.2, .13, .1), vec3(.5, .52, .56), smoothstep(-.3, .9, r.y))
+  return mix(vec3(.1, .12, .17), vec3(.5, .52, .56), smoothstep(-.3, .9, r.y))
     + 1.6 * smoothstep(.6, .98, dot(r, normalize(vec3(-.5, .75, -.5)))) + .4 * smoothstep(.7, 1., dot(r, normalize(vec3(.85, .4, .35))));
 }
 
@@ -61,7 +61,7 @@ void main() {
     vec2 k = gl_FragCoord.xy / flade * 2. - 1.;
     float s = .32 * blur(rund(W.xz - vec2(.3, .6), 4., 2.4), 1.9) + .34 * blur(rund(W.xz - vec2(.14, .18), 4.05, 2.3), .5);
     s *= smoothstep(1., .5, length(k * k));
-    ud = vec4(vec3(.09, .045, .025) * s, s); return;
+    ud = vec4(vec3(.02, .03, .06) * s, s); return;
   }
   // skygge: lampen er spærret. krog: der kommer kun lidt lys ind. genskin: farve kastet op fra pladen
   vec3 n = normalize(N), v = normalize(oeje - W), genskin = vec3(0), farve = vec3(.94, .93, .915);
@@ -93,7 +93,7 @@ void main() {
     farve = vec3(.97, .965, .955); glans = .7; krog = mix(.68, 1.06, y); genskin = bund(W.xz) * (1. - y) * .3 * farve;
   }
   float kant = .04 + .96 * pow(1. - max(dot(n, v), 0.), 5.);
-  vec3 lys = krog * mix(vec3(.56, .42, .37), vec3(.42, .43, .45), n.y * .5 + .5) + skygge * max(dot(n, LYS), 0.) * vec3(.62, .60, .57);
+  vec3 lys = krog * mix(vec3(.40, .42, .48), vec3(.42, .43, .45), n.y * .5 + .5) + skygge * max(dot(n, LYS), 0.) * vec3(.62, .60, .57);
   vec3 c = farve * lys + genskin + kant * glans * krog * mix(.3, 1., skygge) * rum(reflect(-v, n));
   // En anelse korn, ellers kan man se trin i de bløde overgange
   ud = vec4(pow(c, vec3(1. / 2.2)) + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5) - .5) / 255., 1.);

@@ -40,6 +40,7 @@ public enum ScreenshotTool {
         let demoExam = ExamModeSettings(defaults: defaults)
         let demoAI = AIServices(defaults: defaults)
         let demoControls = ActionBarSettings(defaults: defaults)
+        AppIconSettings.shared = AppIconSettings(defaults: defaults)   // ikke brugerens eget valg af ikon
         defer { defaults.removePersistentDomain(forName: suite) }
         let settings = SettingsStore(defaults: defaults)
         settings.rate = 1.5
@@ -57,11 +58,18 @@ public enum ScreenshotTool {
         let model = MainWindowModel(settings: settings, catalog: catalog, downloader: downloader, sampleEngines: [])
         let onboarding = OnboardingModel(settings: settings, catalog: catalog, sampleEngine: engines[0])
 
-        var failures = 0
+        // BAYMOW_DEL=2/3 tegner hvert tredje billede fra nummer to, så tre kørsler kan deles om arbejdet.
+        let share = (ProcessInfo.processInfo.environment["BAYMOW_DEL"] ?? "1/1").split(separator: "/").compactMap { Int($0) }
+        let (part, parts) = share.count == 2 && share[1] > 0 ? (share[0] - 1, share[1]) : (0, 1)
+        var failures = 0, number = -1
         func shoot<V: View>(_ name: String, size: NSSize?, _ view: V) {
+            number += 1
+            guard number % parts == part else { return }
             for appearance in [("lys", NSAppearance.Name.aqua), ("mørk", NSAppearance.Name.darkAqua)] {
-                if !render(view, size: size, appearance: NSAppearance(named: appearance.1)!,
-                           to: out.appendingPathComponent("\(name)-\(appearance.0).png")) { failures += 1 }
+                autoreleasepool {
+                    if !render(view, size: size, appearance: NSAppearance(named: appearance.1)!,
+                               to: out.appendingPathComponent("\(name)-\(appearance.0).png")) { failures += 1 }
+                }
             }
         }
 
@@ -69,7 +77,7 @@ public enum ScreenshotTool {
             model.page = page
             let pageSpelling = SpellingSettings(defaults: defaults, ai: demoAI), pageMail = MailReplySettings(defaults: defaults)
             let pageScreenText = ScreenTextSettings(defaults: defaults), pageWriting = WritingHelpSettings(defaults: defaults)
-            shoot("hovedvindue-\(page.rawValue)", size: NSSize(width: 780, height: page == .features ? 820 : 600),
+            shoot("hovedvindue-\(page.rawValue)", size: NSSize(width: 780, height: page == .features ? 720 : 600),
                   MainView(model: model, settings: settings, catalog: catalog, downloader: downloader,
                            spelling: pageSpelling, ai: demoAI, mail: pageMail, screenText: pageScreenText, controls: demoControls, writing: pageWriting, exam: demoExam, shortcutRegistrationFailed: false,
                            purposes: PurposeSettings(defaults: defaults, spelling: pageSpelling, writing: pageWriting,
@@ -211,19 +219,34 @@ public enum ScreenshotTool {
         let welcomeControls = OnboardingModel(settings: settings, catalog: catalog, sampleEngine: engines[0], controls: controlsDemo)
         welcomeControls.showControlsStepForPreview()
         shoot("velkomst-knapper", size: nil, OnboardingView(model: welcomeControls, settings: settings) {})
-        // Velkomsten ved trinnet "Hvad skal du bruge Baymow til?" (AP-84): før valget og med "Studie og skole" valgt.
+        // Velkomsten ved trinnet "Hvad skal du bruge Baymow til?" (AP-84): før valget og med eksemplet Skole.
         let purposeDemo = PurposeSettings(defaults: defaults, spelling: SpellingSettings(defaults: defaults, ai: demoAI),
                                           writing: WritingHelpSettings(defaults: defaults),
                                           screenText: ScreenTextSettings(defaults: defaults),
                                           mail: MailReplySettings(defaults: defaults), alreadySetUp: false)
         let welcomePurpose = OnboardingModel(settings: settings, catalog: catalog, sampleEngine: engines[0],
-                                             controls: ActionBarSettings(defaults: defaults), purposes: purposeDemo)
+                                             controls: ActionBarSettings(defaults: defaults), purposes: purposeDemo, icon: .shared)
         welcomePurpose.showPurposeStepForPreview()
         shoot("velkomst-formaal", size: nil, OnboardingView(model: welcomePurpose, settings: settings) {})
-        purposeDemo.toggle(.school)
+        purposeDemo.use(.school)
         shoot("velkomst-formaal-skole", size: nil, OnboardingView(model: welcomePurpose, settings: settings) {})
-        // Sådan ser vinduet ud for hver slags bruger (AP-87): kun det, der passer, må være med.
-        for (name, chosen) in [("skole", [UsePurpose.school]), ("arbejde", [.work]), ("studie-og-arbejde", [.study, .work]), ("laese", [.readOnly])] {
+        // Trinnet "Vælg dit ikon" (AP-98): før valget, og åbnet igen med "Skift".
+        purposeDemo.confirm()
+        welcomePurpose.choose(ControlPreference.withoutButtons)
+        shoot("velkomst-ikon", size: nil, OnboardingView(model: welcomePurpose, settings: settings) {})
+        welcomePurpose.choose(AppIconChoice.discreet)
+        welcomePurpose.reopened = .icon
+        shoot("velkomst-ikon-skift", size: nil, OnboardingView(model: welcomePurpose, settings: settings) {})
+        AppIconSettings.shared.choose(.goose)
+        // Til README og filmen (tools/film): ikonerne hver for sig og ved siden af hinanden.
+        for choice in AppIconChoice.allCases { shoot("ikon-\(choice.rawValue)", size: nil, BaymowMark(size: 128, fixed: choice).padding(8)) }
+        shoot("ikoner", size: nil, HStack(spacing: 56) {
+            ForEach(AppIconChoice.allCases, id: \.self) { choice in
+                VStack(spacing: 12) { BaymowMark(size: 104, fixed: choice); Text(choice.title).font(.title3.weight(.semibold)) }.frame(width: 130)
+            }
+        }.padding(24))
+        // Sådan ser vinduet ud med hvert eksempel (AP-87 og AP-98).
+        for (name, chosen) in [("skole", UsePurpose.school), ("arbejde", .work), ("laese", .readOnly)] {
             let personDefaults = UserDefaults(suiteName: suite + "." + name)!
             defer { personDefaults.removePersistentDomain(forName: suite + "." + name) }
             let ai = AIServices(defaults: personDefaults)
@@ -233,17 +256,17 @@ public enum ScreenshotTool {
             buttons.isEnabled = true
             let person = PurposeSettings(defaults: personDefaults, spelling: spelling, writing: writing, screenText: screen,
                                          mail: mail, alreadySetUp: true)
-            chosen.forEach(person.toggle)
-            for page in [MainPage.features, .shortcut, .buttons, .spelling, .exam]
+            person.use(chosen)
+            for page in [MainPage.features, .icon, .shortcut, .buttons, .spelling, .exam]
             where (page != .spelling || spelling.isEnabled) && (page != .exam || person.offersExam(examIsOn: false)) {
                 model.page = page
-                shoot("person-\(name)-\(page.rawValue)", size: NSSize(width: 780, height: page == .features ? 820 : 1100),
+                shoot("person-\(name)-\(page.rawValue)", size: NSSize(width: 780, height: page == .features ? 720 : 1100),
                       MainView(model: model, settings: settings, catalog: catalog, downloader: downloader, spelling: spelling,
                                ai: ai, mail: mail, screenText: screen, controls: buttons, writing: writing,
                                exam: ExamModeSettings(defaults: personDefaults), shortcutRegistrationFailed: false, purposes: person))
             }
         }
-        purposeDemo.toggle(.readOnly)
+        purposeDemo.use(.readOnly)
 
         _ = sessions.start(text: demoText, sourceAppName: "Safari")
         shoot("afspiller", size: nil, PlayerView(sessions: sessions, settings: settings) {})
@@ -337,7 +360,8 @@ public enum ScreenshotTool {
             RunLoop.main.run(until: Date().addingTimeInterval(0.05))
             hosting.layoutSubtreeIfNeeded()
         }
-        defer { window.orderOut(nil) }
+        // Visningen skal slippes helt. Ellers tegnes alle de gamle vinduer om, hver gang den fælles model ændres.
+        defer { window.orderOut(nil); window.contentView = nil }
         // Hele vinduets indhold (også sidebjælken, der ligger uden for SwiftUI-visningens egne lag).
         let root = window.contentView?.superview ?? hosting
         guard let bitmap = root.bitmapImageRepForCachingDisplay(in: root.bounds) else { return false }

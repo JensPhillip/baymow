@@ -55,22 +55,6 @@ enum ActionBarButton: String, CaseIterable, Identifiable {
     }
 }
 
-/// Baymows mærke. Pladsholder, til der er et rigtigt logo.
-struct BaymowMark: View {
-    var size: CGFloat = 40
-
-    var body: some View {
-        Image(systemName: "waveform")
-            .font(.system(size: size * 0.5, weight: .bold))
-            .foregroundStyle(.white)
-            .frame(width: size, height: size)
-            .background(LinearGradient(colors: [.orange, .pink], startPoint: .topLeading, endPoint: .bottomTrailing),
-                        in: RoundedRectangle(cornerRadius: size * 0.28, style: .continuous))
-            .shadow(color: .black.opacity(0.14), radius: 2, y: 1)
-            .accessibilityLabel("Baymow")
-    }
-}
-
 /// Selve bjælken: store knapper med ikon og (valgfrit) tekst under.
 struct ActionBarView: View {
     let buttons: [ActionBarButton]

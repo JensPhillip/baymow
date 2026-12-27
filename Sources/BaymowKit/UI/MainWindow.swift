@@ -17,7 +17,7 @@ final class MainWindowModel: ObservableObject {
         didSet { if page.isSetting { lastSettingsPage = page } }
     }
     /// Den indstillingsside, "Indstillinger" nederst i sidebjælken åbner (den, brugeren sidst var på).
-    private(set) var lastSettingsPage: MainPage = .shortcut
+    private(set) var lastSettingsPage: MainPage = .features
 
     let settings: SettingsStore
     let catalog: VoiceCatalog
@@ -133,11 +133,11 @@ final class MainWindowModel: ObservableObject {
 
 /// Siderne i hovedvinduet: én ting pr. side, hver med sit ikon (designprincip 4).
 enum MainPage: String, CaseIterable, Identifiable {
-    case start, features, reading, display, voices, spelling, mail, ai, shortcut, buttons, exam
+    case start, reading, display, spelling, mail, features, icon, shortcut, buttons, voices, ai, exam
     var id: String { rawValue }
 
     /// Siderne under "Indstillinger" nederst i sidebjælken (brugerens ønske 23. november 2026).
-    static let settingsPages: [MainPage] = [.shortcut, .buttons, .voices, .ai, .exam]
+    static let settingsPages: [MainPage] = [.features, .icon, .shortcut, .buttons, .voices, .ai, .exam]
     /// Siderne øverst i sidebjælken.
     static let mainPages: [MainPage] = allCases.filter { !$0.isSetting }
     var isSetting: Bool { Self.settingsPages.contains(self) }
@@ -153,8 +153,8 @@ enum MainPage: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Fanerne under Indstillinger (AP-87). "AI og nøgler" vises kun, når noget bruger dem, eller når der er gemt en
-    /// nøgle og brugeren ikke er elev. "Eksamen" vises kun for dem, der går til prøver. Den side, man står på, forsvinder aldrig under en.
+    /// Fanerne under Indstillinger. "AI og nøgler" vises kun, når noget bruger dem, eller når der er gemt en nøgle.
+    /// "Eksamen" vises, når brugeren har valgt den under Funktioner. Den side, man står på, forsvinder aldrig under en.
     static func visibleSettingsPages(ai: Bool, exam: Bool, current: MainPage) -> [MainPage] {
         settingsPages.filter { page in
             switch page {
@@ -178,6 +178,7 @@ enum MainPage: String, CaseIterable, Identifiable {
         case .buttons: return "Knapper"
         case .exam: return "Eksamen"
         case .features: return "Funktioner"
+        case .icon: return "Ikon"
         }
     }
 
@@ -194,6 +195,7 @@ enum MainPage: String, CaseIterable, Identifiable {
         case .buttons: return "hand.tap.fill"
         case .exam: return "graduationcap.fill"
         case .features: return "square.grid.2x2.fill"
+        case .icon: return "paintpalette.fill"
         }
     }
 
@@ -210,6 +212,7 @@ enum MainPage: String, CaseIterable, Identifiable {
         case .buttons: return .mint
         case .exam: return .red
         case .features: return .cyan
+        case .icon: return .brown
         }
     }
 
@@ -226,7 +229,8 @@ enum MainPage: String, CaseIterable, Identifiable {
         case .shortcut: return "Tasterne, der starter Baymow."
         case .buttons: return "Knapper på skærmen i stedet for tasterne."
         case .exam: return "Ingen AI og intet internet."
-        case .features: return "Vælg det, du vil bruge."
+        case .features: return "Slå til og fra, lige som du vil."
+        case .icon: return "Vælg, hvordan Baymow ser ud."
         }
     }
 
@@ -278,7 +282,9 @@ enum MainPage: String, CaseIterable, Identifiable {
         case .exam:
             return "Eksamenstilstand spærrer al kunstig intelligens og alt internet i Baymow. Oplæsning, tekst fra skærmen, skrivehjælp og Macens almindelige stavekontrol virker stadig. Vil du bruge en bestemt funktion under eksamen, kan du tillade den her. Alt andet er spærret. Spørg altid din skole, hvad du må bruge til prøven."
         case .features:
-            return "Her vælger du, hvad Baymow skal kunne. Oplæsning er altid slået til. Tryk på skole, studie, arbejde eller bare læse op. Du må gerne vælge flere. Så ser du kun de dele, der passer til dig. Du kan også slå hver del til og fra."
+            return "Her vælger du, hvad Baymow skal kunne. Slå hver del til eller fra, lige som du vil. Oplæsning er altid slået til. Er du i tvivl, så tryk på et eksempel: skole, studie, arbejde eller bare læse op. Så slår Baymow det til, som mange bruger, og du kan rette til bagefter."
+        case .icon:
+            return "Her vælger du Baymows ikon. Gåsen er Baymows logo og er standard. Den store gås er hele gåsen med hoved og hals. Det diskrete ikon falder i ét med dine andre programmer. Ikonet skifter med det samme øverst på skærmen, i rækken med programmer og på Baymows knapper."
         }
     }
 }
@@ -339,7 +345,7 @@ struct MainView: View {
     private func settingsPages(current: MainPage?) -> [MainPage] {
         MainPage.visibleSettingsPages(
             ai: mail.isEnabled || mail.sparringEnabled || spelling.cloudEnabled
-                || (!ai.savedKeys.isEmpty && purposes?.offersInternetSpelling ?? true),
+                || !ai.savedKeys.isEmpty,
             exam: purposes?.offersExam(examIsOn: exam.isOn) ?? true,
             current: current ?? .start)
     }
@@ -370,7 +376,7 @@ struct MainView: View {
         case .display: return false
         case .buttons: return false
         case .exam: return false
-        case .features: return false
+        case .features, .icon: return false
         }
     }
 
@@ -380,8 +386,7 @@ struct MainView: View {
         case .reading: readingPage
         case .display: displayPage
         case .voices: voicesPage
-        case .spelling: SpellingSettingsPage(settings: spelling, offersInternet: purposes?.offersInternetSpelling ?? true,
-                                              speak: { model.speakHelp($0) }, openAIPage: { model.page = .ai })
+        case .spelling: SpellingSettingsPage(settings: spelling, speak: { model.speakHelp($0) }, openAIPage: { model.page = .ai })
         case .mail: MailSettingsPage(settings: mail, ai: ai, openAIPage: { model.page = .ai })
         case .ai: AISettingsPage(ai: ai, spelling: spelling, mail: mail)
         case .shortcut: shortcutPage
@@ -390,6 +395,7 @@ struct MainView: View {
                                   openFeatures: { model.page = .features })
         case .exam: ExamModeSettingsPage(exam: exam, offers: { purposes?.offersException(for: $0) ?? true })
         case .features: if let purposes { FeaturesPage(purposes: purposes) }
+        case .icon: AppIconPage()
         }
     }
 
@@ -533,7 +539,7 @@ struct MainView: View {
                 Spacer()
                 Button { model.page = .features } label: { Label("Vælg funktioner", systemImage: "square.grid.2x2") }
                     .controlSize(.large)
-                    .help("Åbner siden Funktioner")
+                    .help("Åbner Indstillinger → Funktioner")
                 Button { model.page = .buttons } label: { Label("Skift knapper", systemImage: "hand.tap") }
                     .controlSize(.large)
                     .help("Åbner Indstillinger → Knapper")
@@ -850,7 +856,7 @@ struct MainView: View {
                 return nil
             }
         }
-        // Kun genveje til det, der er slået til (AP-87). Resten vælges på siden Funktioner.
+        // Kun genveje til det, der er slået til (AP-87). Resten vælges under Indstillinger → Funktioner.
         if writing.isEnabled {
             Section {
                 shortcutEditor(.writing, title: "Det, jeg skrev", symbol: "pencil.line", color: .green,
@@ -984,7 +990,7 @@ struct MainSidebar: View {
             .tag(page)
         }
         .listStyle(.sidebar)
-        // "Indstillinger" står fast nederst: genveje, stemmer og AI og nøgler.
+        // "Indstillinger" står fast nederst.
         .safeAreaInset(edge: .bottom) { settingsButton }
     }
 
@@ -992,7 +998,7 @@ struct MainSidebar: View {
         let chosen = model.page.isSetting
         let attention = settingsPages.contains(where: needsAttention)
         return Button {
-            model.page = settingsPages.contains(model.lastSettingsPage) ? model.lastSettingsPage : .shortcut
+            model.page = settingsPages.contains(model.lastSettingsPage) ? model.lastSettingsPage : .features
         } label: {
             HStack(spacing: 10) {
                 IconTile(symbol: "gearshape.fill", color: .gray, size: 26)
@@ -1012,27 +1018,36 @@ struct MainSidebar: View {
         .padding(.horizontal, 10)
         .padding(.bottom, 10)
         .accessibilityAddTraits(chosen ? .isSelected : [])
-        .help("Genveje, stemmer og AI og nøgler")
+        .help("Funktioner, ikon, genveje, knapper og stemmer")
     }
 }
 
-/// Øverst på indstillingssiderne: skift mellem Genveje, Stemmer og AI og nøgler.
+/// Øverst på indstillingssiderne: fanerne, med billede over ordet, så syv kan stå ved siden af hinanden.
 private struct SettingsTabs: View {
     @ObservedObject var model: MainWindowModel
     let pages: [MainPage]
 
     var body: some View {
-        HStack(spacing: 12) {
-            Picker("Indstillinger", selection: $model.page) {
-                ForEach(pages) { page in
-                    Label(page.title, systemImage: page.symbol).tag(page)
+        HStack(spacing: 2) {
+            ForEach(pages) { page in
+                let chosen = model.page == page
+                Button { model.page = page } label: {
+                    VStack(spacing: 4) {
+                        IconTile(symbol: page.symbol, color: page.color, size: 26)
+                        Text(page.title).font(.system(size: 12, weight: chosen ? .semibold : .regular))
+                            .lineLimit(1).minimumScaleFactor(0.8)
+                    }
+                    .padding(.vertical, 6)
+                    .frame(maxWidth: .infinity)
+                    .background(chosen ? Color.primary.opacity(0.1) : .clear, in: RoundedRectangle(cornerRadius: 8))
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(chosen ? [.isButton, .isSelected] : .isButton)
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .fixedSize()
-            Spacer()
         }
+        .frame(maxWidth: 620)
     }
 }
 

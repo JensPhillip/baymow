@@ -5,17 +5,17 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baymow – få tekst læst højt på din Mac</title>
-<meta name="description" content="Baymow er en gratis Mac-app, der læser markeret tekst højt. Lavet til mennesker med ordblindhed. Den er ikke færdig og kan ikke hentes endnu.">
-<link rel="canonical" href="https://jensphillip.github.io/baymow/">
+<meta name="description" content="Baymow er en gratis Mac-app, der læser markeret tekst højt. Lavet til mennesker med ordblindhed. Du kan hente en prøveudgave.">
+<link rel="canonical" href="https://baymow.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="da_DK">
-<meta property="og:url" content="https://jensphillip.github.io/baymow/">
+<meta property="og:url" content="https://baymow.com/">
 <meta property="og:title" content="Baymow – få tekst læst højt på din Mac">
-<meta property="og:description" content="Baymow er en gratis Mac-app, der læser markeret tekst højt. Lavet til mennesker med ordblindhed. Den er ikke færdig og kan ikke hentes endnu.">
-<meta property="og:image" content="https://jensphillip.github.io/baymow/img/deling.jpg">
+<meta property="og:description" content="Baymow er en gratis Mac-app, der læser markeret tekst højt. Lavet til mennesker med ordblindhed. Du kan hente en prøveudgave.">
+<meta property="og:image" content="https://baymow.com/img/deling.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Baymows orange og pink plade med en lydbølge over tasterne control, option og S">
+<meta property="og:image:alt" content="Baymows logo: to citationstegn som øjne og et orange næb. Ved siden af en blå plade med en lydbølge over tasterne control, option og S">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -32,9 +32,9 @@
 
 <!-- Alle ikoner er tegnet til Baymow: 24x24, streg 2.2, runde ender -->
 <svg class="ikonlager" aria-hidden="true" focusable="false">
-  <defs><linearGradient id="baymowfarve" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF9500"/><stop offset="1" stop-color="#FF2D55"/></linearGradient></defs>
-  <symbol id="i-maerke" viewBox="0 0 100 100"><rect width="100" height="100" rx="28" fill="url(#baymowfarve)" stroke="none"/><path d="M20 45.5v9M30 39.5v21M40 32v36M50 25v50M60 35v30M70 41v18M80 46v8" stroke="#fff" stroke-width="6.5"/></symbol>
+  <symbol id="i-maerke" viewBox="0 0 100 100"><rect width="100" height="100" rx="22.5" fill="#17264A" class="maerkebund"/><g transform="translate(10 10) scale(0.8)" stroke="none"><path d="M46.19 23.00C46.19 37.58 37.93 48.11 27.40 52.16L24.16 45.68C30.64 42.44 33.88 38.39 34.53 33.61A10.692 10.692 0 1 1 46.19 23.00ZM78.19 23.00C78.19 37.58 69.93 48.11 59.40 52.16L56.16 45.68C62.64 42.44 65.88 38.39 66.53 33.61A10.692 10.692 0 1 1 78.19 23.00Z" fill="#fff"/><path d="M50 53C56 53 60 58.500 66 60.800C72.500 63.300 80.500 60.500 83 65.500C85 78.500 68.500 87.500 50 87.500C31.500 87.500 15 78.500 17 65.500C19.500 60.500 27.500 63.300 34 60.800C40 58.500 44 53 50 53Z" fill="#F58A2B"/></g></symbol>
   <symbol id="i-hoer" viewBox="0 0 24 24"><path d="M3.5 9.5v5H7l4.8 4v-13L7 9.5zM15.6 9a4.2 4.2 0 0 1 0 6M18.5 6a8.4 8.4 0 0 1 0 12"/></symbol>
+  <symbol id="i-hent" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></symbol>
   <symbol id="i-oeje" viewBox="0 0 24 24"><path d="M2.5 12C4.7 8 8.1 6 12 6s7.3 2 9.5 6c-2.2 4-5.6 6-9.5 6s-7.3-2-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
   <symbol id="i-firkant" viewBox="0 0 24 24"><path d="M4 8V6c0-1.1.9-2 2-2h2M16 4h2c1.1 0 2 .9 2 2v2M20 16v2c0 1.1-.9 2-2 2h-2M8 20H6c-1.1 0-2-.9-2-2v-2M8.5 10h7M8.5 14h4"/></symbol>
@@ -71,13 +71,14 @@
 
 <section id="top" class="indre">
   <div class="top-tekst">
-    <p class="status" id="status"><span class="s">Ikke færdig endnu.</span> <span class="s">Du kan ikke hente den.</span></p>
+    <p class="status" id="status"><span class="s">Prøveudgave.</span> <span class="s">Den er ikke færdig endnu.</span></p>
     <h1 class="markeret"><span class="felt"><span class="s">Baymow læser højt for dig.</span></span></h1>
     <p class="kort"><span class="s">En gratis app til Mac.</span> <span class="s">Markér en tekst.</span> <span class="s">Tryk på tre taster.</span> <span class="s">Lyt.</span></p>
     <div class="knapper kun-js">
       <button type="button" class="knap stor gul" id="hoer" data-laes="overskrift"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
       <button type="button" class="knap stor" id="hoer-alt" data-laes="alt"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør hele siden</span></button>
     </div>
+    <p class="hent"><a class="knap stor" href="https://github.com/JensPhillip/baymow/blob/main/docs/HENT.md"><svg class="ikon" aria-hidden="true"><use href="#i-hent"/></svg>Hent prøveudgaven</a></p>
     <div class="lydlinje kun-js">
       <p id="lydstatus" role="status"></p>
       <p id="stemmenote"><span id="stemmenavn"></span> <a href="#stemmer">Hør flere stemmer</a></p>
@@ -323,12 +324,30 @@
   <details><summary>Godt at vide</summary><p><span class="s">I nogle programmer kopierer Baymow teksten et kort øjeblik.</span> <span class="s">Har du et program, der gemmer alt, du kopierer?</span> <span class="s">Så kan det nå at gemme teksten.</span> <span class="s">Retter du stavning via internet, bliver teksten sendt til ChatGPT eller Claude.</span></p></details>
 </section>
 
+<section id="gaas" class="indre">
+  <div class="gaas-par">
+    <div>
+      <div class="hoved">
+        <h2><span class="s">Hvorfor en gås?</span></h2>
+        <button type="button" class="knap rund hoer kun-js" data-laes="afsnit" aria-label="Hør afsnittet: Hvorfor en gås?"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
+      </div>
+      <p><span class="s">Citationstegn hedder også gåseøjne.</span> <span class="s">Man sætter dem om det, nogen siger.</span> <span class="s">Baymow siger det, du har markeret.</span></p>
+    </div>
+    <svg class="gaasen" viewBox="0 0 100 100" role="img" aria-label="Baymows gås. Øjnene er to citationstegn.">
+      <path fill="#17264A" d="M33 110C36 94 36 80 33 65C29.500 51 27.500 42 28 34C29.500 16 38 5 50 5C62 5 70.500 16 72 34C72.500 42 70.500 51 67 65C64 80 64 94 67 110Z"/>
+      <path fill="#fff" d="M48.64 25.00C48.64 33.64 43.74 39.88 37.50 42.28L35.58 38.44C39.42 36.52 41.34 34.12 41.72 31.29A6.335999999999999 6.335999999999999 0 1 1 48.64 25.00ZM66.84 25.00C66.84 33.64 61.94 39.88 55.70 42.28L53.78 38.44C57.62 36.52 59.54 34.12 59.92 31.29A6.335999999999999 6.335999999999999 0 1 1 66.84 25.00Z"/>
+      <path class="naeb-ned" fill="#C96A17" d="M35 61H65C64.5 70 58.5 72.500 50 72.500C41.500 72.500 35.500 70 35 61Z"/>
+      <path fill="#F58A2B" transform="translate(13 9.6) scale(.74 .72)" d="M50 53C56 53 60 58.500 66 60.800C72.500 63.300 80.500 60.500 83 65.500C85 78.500 68.500 87.500 50 87.500C31.500 87.500 15 78.500 17 65.500C19.500 60.500 27.500 63.300 34 60.800C40 58.500 44 53 50 53Z"/>
+    </svg>
+  </div>
+</section>
+
 <section id="hjaelp" class="indre">
   <div class="hoved">
     <h2><span class="s">Vil du hjælpe?</span></h2>
     <button type="button" class="knap rund hoer kun-js" data-laes="afsnit" aria-label="Hør afsnittet: Vil du hjælpe?"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
   </div>
-  <p><span class="s">Læs op virker.</span> <span class="s">Men du kan ikke hente Baymow endnu.</span> <span class="s">Der er ingen dato.</span></p>
+  <p><span class="s">Prøv Baymow på dine egne tekster.</span> <span class="s">Fortæl os, når den læser noget forkert.</span></p>
   <p class="mere"><span class="s">Du behøver ikke kunne kode.</span> <span class="s">Stavefejl er helt i orden.</span></p>
   <ul class="taster" role="list">
     <li><a class="tast" href="https://github.com/JensPhillip/baymow/issues/new?template=ide.yml"><svg class="ikon" aria-hidden="true"><use href="#i-paere"/></svg><span class="s">Fortæl din idé</span></a></li>
@@ -349,10 +368,10 @@
 <footer class="indre">
   <section lang="en">
     <h2>In English</h2>
-    <p>Baymow is a free, open-source Mac app that reads selected text aloud. It is made for people with dyslexia and focuses on Danish. You cannot download it yet. You can build it yourself or help. Contributions in English are welcome.</p>
+    <p>Baymow is a free, open-source Mac app that reads selected text aloud. It is made for people with dyslexia and focuses on Danish. You can try an early test build, build it yourself or help. Contributions in English are welcome.</p>
   </section>
   <div class="fod">
-    <p>Siden bruger ingen cookies og sporer dig ikke. GitHub viser siden og gemmer din IP-adresse af hensyn til sikkerheden.</p>
+    <p>Siden bruger ingen cookies og sporer dig ikke. Vercel viser siden og behandler din IP-adresse for at vise den, drive den og holde den sikker.</p>
     <p>© 2026 Jens Phillip Magnussen. Baymow er fri software (GPL-3.0 eller nyere). Navnet og logoet hører ikke med til licensen. Baymow er ikke lavet af Apple.</p>
     <ul class="links" role="list">
       <li><a href="https://github.com/JensPhillip/baymow">Kode</a></li>

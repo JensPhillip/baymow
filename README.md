@@ -1,23 +1,31 @@
+<img src="site/img/ikon-180.png" width="96" alt="Baymows logo: gåsen. To hvide citationstegn som øjne og et orange næb.">
+
 # Baymow
 
 Baymow læser tekst højt på din Mac. Den er lavet til mennesker med ordblindhed og til alle, der har lettere ved at
 lytte end at læse. Den er gratis, og alle må se og ændre koden.
 
-![Kort film uden lyd: En tekst bliver markeret, man trykker på tasterne kontrol, alternativ og S, og Baymow læser teksten op. Det ord, der læses, bliver gult.](docs/billeder/baymow.gif)
+![Kort film uden lyd: En tekst bliver markeret, man trykker på tasterne kontrol, alternativ og S, og Baymow læser teksten op. Det ord, der læses, bliver gult, og Baymows gås taler med.](docs/billeder/baymow.gif)
 
 **Markér → tryk ⌃⌥S → lyt.** Det virker i næsten alle programmer: Safari, Chrome, Mail, Word, Noter, PDF'er og
 mange flere. En lille afspiller lader dig sætte på pause, skifte hastighed og starte forfra.
 
+> Se og hør mere på [baymow.com](https://baymow.com).
+>
 > Baymow er under udvikling. Du kan [hente en prøveudgave](docs/HENT.md) eller bygge den selv.
 > **Vi mangler folk, der vil finde ord, den læser forkert.** Du behøver ikke kunne programmere:
 > [Sådan hjælper du](CONTRIBUTING.md).
 
 ## Det, Baymow kan
 
-Du får kun det, du har brug for. Første gang spørger Baymow: "Hvad skal du bruge Baymow til?" – Skole, Studie, Arbejde
-eller Bare læse op. Du kan vælge flere og skifte når som helst. Det, der ikke passer, ser du ikke.
+Du bestemmer selv, hvad Baymow skal kunne. Slå hver del til eller fra, lige som du vil. Er du i tvivl, kan du starte med et
+eksempel: Skole, Studie, Arbejde eller Bare læse op. Du kan altid ændre det under Indstillinger.
 
-<img src="docs/billeder/velkomst.png" width="520" alt="Baymows velkomst med spørgsmålet Hvad skal du bruge Baymow til? og fire valg: Skole, Studie, Arbejde og Bare læse op.">
+<img src="docs/billeder/velkomst.png" width="520" alt="Baymows velkomst med spørgsmålet Hvad skal Baymow kunne? Øverst fire eksempler: Skole, Studie, Arbejde og Bare læse op. Nedenunder en kontakt til hver del.">
+
+Du vælger også selv, hvordan Baymow ser ud. Den enkle gås er standard.
+
+<img src="docs/billeder/ikoner.png" width="420" alt="De tre ikoner, du kan vælge mellem: Gåsen, Den store gås og Diskret.">
 
 Oplæsningen er altid slået til. Resten kan slås til og fra.
 

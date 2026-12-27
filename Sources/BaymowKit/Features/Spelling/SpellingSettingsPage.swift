@@ -5,8 +5,6 @@ import BaymowCore
 /// Siden "Stavning" i hovedvinduet: slå stavehjælpen til, se hvordan den bruges, og om Macens sprogmodel er klar.
 struct SpellingSettingsPage: View {
     @ObservedObject var settings: SpellingSettings
-    /// Skal hjælp via internet nævnes? Ikke for en elev (AP-87).
-    var offersInternet = true
     let speak: (String) -> Void
     /// Åbner siden "AI og nøgler" (nøgler og forbrug).
     var openAIPage: () -> Void = {}
@@ -50,7 +48,7 @@ struct SpellingSettingsPage: View {
         }
 
         Section("Hvor meget skal Baymow rette?") {
-            LevelPicker(settings: settings, offersInternet: offersInternet)
+            LevelPicker(settings: settings)
         }
 
         Section {
@@ -61,7 +59,7 @@ struct SpellingSettingsPage: View {
             }
         }
 
-        if offersInternet { internetHelp }
+        internetHelp
     }
 
     private var internetHelp: some View {
@@ -123,10 +121,9 @@ private struct ColorRow: View {
 /// Tre niveauer med billede og én linje hver. "Klarere sætninger" kræver hjælp via internet og er aldrig standard.
 private struct LevelPicker: View {
     @ObservedObject var settings: SpellingSettings
-    let offersInternet: Bool
 
     var body: some View {
-        ForEach(SpellingLevel.allCases.filter { $0 != .clarity || offersInternet }) { level in
+        ForEach(SpellingLevel.allCases) { level in
             let available = level != .clarity || settings.cloudEnabled
             Button { settings.level = level } label: {
                 HStack(spacing: 12) {

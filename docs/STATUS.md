@@ -1,15 +1,12 @@
 # Status
 
 Opdateres af den, der sidst har arbejdet på projektet. Kort og faktuelt.
-Sidst opdateret: 2026-12-26 af udfører (Claude Opus 5.6).
+Sidst opdateret: 2026-12-27 af udfører (Claude Opus 5.6).
 
 ## Lige nu
 
-- **AP-87 Kun det, du skal bruge (brugerens ønske 26. december):** velkomsten og siden Funktioner spørger "Hvad skal du bruge
-  Baymow til?" med fire valg, og man kan vælge flere. Resten vises ikke: en elev møder aldrig mail, nøgler, ChatGPT eller
-  hjælp via internet, heller ikke som undtagelse på siden Eksamen, og en på arbejde møder ikke eksamen. Mail kan vælges under
-  Arbejde, men er slået fra fra start. Eksamenstilstand vises øverst i menulinjen, når den er til. Hjemmesiden har samme valg.
-  Bygget og testet (246 tests) – afventer brugerens afprøvning.
+- **AP-87 Kun det, du skal bruge (26. december):** afløst af AP-98. Tilbage er, at Stavning, Mail, AI og nøgler og genvejene kun vises,
+  når de bruges, og at eksamenstilstand står øverst i menulinjen, når den er til. Hjemmesiden viser stadig funktionerne efter valget.
 - **AP-88 Bedre stemmer:** lytteside med 11 nye danske stemmer ved siden af Sara (`tools/lytteprove/nye-stemmer.html`).
   Brugeren lyttede 26. december: ingen er bedre end Sara. Intet er hentet. Brugeren overvejer nu stemmer via internettet som et
   alternativ ved siden af Sara (ElevenLabs, Google eller Microsoft) med egen nøgle. Noteret som mulig videreudvikling (I18); nu holder vi os til kernen.
@@ -23,9 +20,22 @@ Sidst opdateret: 2026-12-26 af udfører (Claude Opus 5.6).
 - **AP-93 Pausen efter "kr." og "osv." (brugerens ja 26. december):** sluttede en sætning med en forkortelse, forsvandt punktummet, og
   stemmen læste videre uden pause. Rettet i kernen og målt i lyden. 257 tests. Godkendt af brugeren efter lytning 26. december. Fundet
   undervejs og ikke rettet: navnet "Mia." sidst i en sætning læses som "milliarder" (se `afleveringer/AP-93.md`).
+- **AP-98 Brugeren bestemmer selv (brugerens ønske 27. december):** Baymow vælger ikke længere for nogen. Ikonet har sit eget trin i
+  velkomsten, og Funktioner og Ikon er faner under Indstillinger. Alle dele kan ses og slås til og fra i enhver blanding, også alle på én
+  gang. Skole, Studie, Arbejde og Bare læse op er kun eksempler, der sætter kontakterne. Det afløser reglen fra AP-87 om, at en elev aldrig
+  ser mail og internet: de er slået fra i alle eksempler, men man kan selv slå dem til. Godkendt af brugeren 27. december. Samme dag kom et
+  tredje ikon til, den store gås; den enkle er stadig standard. Film og billeder på GitHub er lavet på ny. Se `afleveringer/AP-98.md`.
+- **AP-97 Gåsen og det diskrete ikon i appen (brugerens ja 27. december):** gåsen er nu programmets ikon og står i menulinjen, i Dock, på
+  knapperne og i velkomsten. Man kan vælge et gråt ikon, der kun viser tekst med en afspil-knap. Når Baymow er lukket, og i Finder, vises
+  altid gåsen. Brugeren har set, at ikonerne skifter rigtigt. Prøveudgaven 0.1.0 har stadig det gamle mærke. Se `afleveringer/AP-97.md`.
+- **AP-96 Hjemmesiden på baymow.com og logo-forslag (brugerens ja 27. december):** siden ligger på https://baymow.com hos Vercel og
+  har fået knappen "Hent prøveudgaven". Ret siden i `site/`, og læg den ud med `./Scripts/udgiv-side.sh` efter brugerens ja; den er
+  ikke koblet til GitHub. Brugeren har valgt idéen med gåsen (citationstegn hedder også
+  gåseøjne), men den skal være rolig nok til en arbejdsplads, og man skal kunne vælge et diskret ikon i stedet. Gåsen er på
+  hjemmesiden efter brugerens ja 27. december. Begge ikoner er bygget ind i appen i AP-97. Se `afleveringer/AP-96.md`.
 - **AP-95 Ejerskab og vilkår for bidrag (brugerens ja 27. december):** brugeren vil beholde mest mulig kontrol, når andre bidrager.
   `docs/BIDRAGSVILKAAR.md` (dansk og engelsk), `docs/NAVN-OG-LOGO.md`, felt i skemaet til ændringer og `Scripts/bidrag-klar.sh`, der ser
-  efter, om alle har sagt ja. `COPYRIGHT.md` siger, hvem der ejer Baymow. Mangler: eget logo (forslag: hjemmesidens lydbølge). Se `afleveringer/AP-95.md`.
+  efter, om alle har sagt ja. `COPYRIGHT.md` siger, hvem der ejer Baymow. Logoet kom i AP-96. Se `afleveringer/AP-95.md`.
 - **AP-94 Klar til bidragydere (brugerens ja til at gøre det klar, 27. december):** film og billede på forsiden, `docs/HENT.md`, en
   prøveudgave uden brugerens navn og mail (`make-dmg.sh --deling`), 8 små opgaver og tekster til opslag. Brugeren sagde ja til at udgive samme dag.
   Udkastene ligger i `build/deling/` (følger ikke med på GitHub). Mangler: at `docs/HENT.md` prøves på en anden Mac. Se `afleveringer/AP-94.md`.
@@ -37,12 +47,12 @@ Sidst opdateret: 2026-12-26 af udfører (Claude Opus 5.6).
 - **AP-91 (andre platforme):** plan i `PROJEKTPLAN.md`, "Vejen videre". Ikke startet.
 - **Optagelser af Apples stemmer (26. december):** de 13 filer i `stemmeproever/` er fjernet fra kodearkivet efter brugerens ja
   og ligger nu kun på brugerens Mac. De findes stadig i ældre versioner på GitHub. At fjerne dem dér er en særskilt beslutning.
-- **AP-86 Hjemmesiden (brugerens ønske 24. december), anden udgave 26. december:** bygget i `site/`, ikke offentlig. Brugeren
+- **AP-86 Hjemmesiden (brugerens ønske 24. december), anden udgave 26. december:** bygget i `site/`, offentlig siden 27. december (AP-96). Brugeren
   er tilfreds med retningen (26. december).
   Brugeren så første udgave og bad om hvid bund, mindre rod, mere at prøve og mulighed for at høre stemmerne. Nu er bunden
   helt hvid, de syv funktioner er eksempler, man kan prøve, og afsnittet "Hør stemmerne" viser, hvilke stemmer browseren har.
-  Safari giver kun den lille Sara; Chrome giver også den forbedrede og Magnus. Afventer brugerens gennemsyn og ja til
-  udgivelse. Opskriften på udgivelse står i `docs/afleveringer/AP-86.md`.
+  Safari giver kun den lille Sara; Chrome giver også den forbedrede og Magnus. Afventer brugerens gennemsyn af
+  detaljerne i `TJEKLISTE.md`.
 - **AP-85 Siden Funktioner (17. december):** ny side lige under Start: de tre valg fra velkomsten (studie, arbejde,
   bare læse op) og en kontakt for hver del; "Læs op" står altid som slået til. Stavning og Mail forsvinder fra
   sidebjælken, når de er slået fra (men bliver stående, mens man er på siden). Knappen "Vælg funktioner" på Start.

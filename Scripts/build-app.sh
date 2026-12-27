@@ -22,6 +22,8 @@ cp Resources/Info.plist "$APP/Contents/Info.plist"
 # Licensen følger med appen (GPL-3.0 kræver det), sammen med oversigten over de dele, Baymow bygger på.
 mkdir -p "$APP/Contents/Resources"
 cp LICENSE "$APP/Contents/Resources/LICENSE"
+# Gåsen (AP-97). Laves med Scripts/lav-ikon.sh, når tegningen ændres.
+cp Resources/Baymow.icns "$APP/Contents/Resources/Baymow.icns"
 cp docs/LICENSER.md "$APP/Contents/Resources/LICENSER.md"
 # De fulde licenstekster for de indbyggede dele (AP-89). "Om Baymow" linker til mappen.
 ditto Resources/Licenser "$APP/Contents/Resources/Licenser"

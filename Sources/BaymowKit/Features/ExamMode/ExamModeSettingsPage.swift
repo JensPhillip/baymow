@@ -3,7 +3,7 @@ import SwiftUI
 /// Siden "Eksamen" under Indstillinger (AP-80): slå eksamenstilstand til, og tillad enkelte funktioner.
 struct ExamModeSettingsPage: View {
     @ObservedObject var exam: ExamModeSettings
-    /// Undtagelser, der passer til brugeren (AP-87). En elev får ingen for AI.
+    /// Undtagelser for det, der er slået til (AP-98).
     var offers: (ExamFeature) -> Bool = { _ in true }
     @State private var confirmOff = false
 

@@ -21,13 +21,14 @@ Baymows logo som navn og logo for din egen udgave (GPL-3.0, afsnit 7, punkt e). 
 Udgiver du en ændret udgave, så giv den et andet navn og logo, og skriv, at den er ændret. Brug også et andet app-id end
 `dk.jpmag.baymow`, så de to udgaver ikke bliver blandet sammen på folks Mac.
 
-**Det nye logo.** Logoet i dag er midlertidigt. Når der kommer et nyt, bliver billedfilerne ikke udgivet under GPL. Du må kun dele dem som en
-del af en uændret Baymow. Det kommer til at stå ved siden af filerne.
+**Logoet er gåsen:** to citationstegn som øjne og et næb, alene eller som hel gås. Citationstegn hedder også gåseøjne. Tegningerne af gåsen er
+ikke udgivet under GPL, heller ikke dem, der ligger inde i hjemmesidens og appens filer (`GooseLogo.swift` og `Baymow.icns`). Du må kun dele
+dem som en del af en uændret Baymow.
 
 ---
 
 **In English:** The code is free under the GPL. The name "Baymow" and its logo are not licensed as the name and logo of your own versions
 (GPL-3.0, section 7(e)). You may share unmodified copies, write about Baymow and truthfully say "based on Baymow". If you publish a
 modified version, give it another name and logo and state that it has been changed. Please also use another app id than
-`dk.jpmag.baymow`. The current logo is temporary. The image files of a new logo will not be released under the GPL and may only be shared as
-part of an unmodified Baymow.
+`dk.jpmag.baymow`. The logo is the goose: two quotation marks as eyes and a beak, alone or as a whole goose.
+The goose drawings, including those in the website and in `GooseLogo.swift` and `Baymow.icns`, are not released under the GPL and may only be shared as part of an unmodified Baymow.

@@ -50,10 +50,10 @@ final class DesignTests: XCTestCase {
         for page in MainPage.allCases { XCTAssertLessThanOrEqual(page.title.split(separator: " ").count, 3, page.title) }
     }
 
-    /// AP-73: Genveje, Knapper (AP-77), Stemmer og AI og nøgler ligger under "Indstillinger" nederst; resten øverst.
+    /// AP-73 og AP-98: Funktioner, Ikon, Genveje, Knapper, Stemmer, AI og nøgler og Eksamen ligger under "Indstillinger" nederst.
     func testSettingsPagesAreGroupedAtTheBottom() {
-        XCTAssertEqual(MainPage.settingsPages, [.shortcut, .buttons, .voices, .ai, .exam])
-        XCTAssertEqual(MainPage.mainPages, [.start, .features, .reading, .display, .spelling, .mail])
+        XCTAssertEqual(MainPage.settingsPages, [.features, .icon, .shortcut, .buttons, .voices, .ai, .exam])
+        XCTAssertEqual(MainPage.mainPages, [.start, .reading, .display, .spelling, .mail])
         XCTAssertEqual(Set(MainPage.mainPages + MainPage.settingsPages), Set(MainPage.allCases))
     }
 
@@ -62,7 +62,7 @@ final class DesignTests: XCTestCase {
         let store = SettingsStore(defaults: UserDefaults(suiteName: "baymow-sidebar-test")!)
         let model = MainWindowModel(settings: store, catalog: VoiceCatalog(engines: [], settings: store),
                                     downloader: ModelDownloader(), sampleEngines: [])
-        XCTAssertEqual(model.lastSettingsPage, MainPage.shortcut)
+        XCTAssertEqual(model.lastSettingsPage, MainPage.features)
         model.page = MainPage.ai
         model.page = MainPage.start
         XCTAssertEqual(model.lastSettingsPage, MainPage.ai)

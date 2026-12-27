@@ -105,7 +105,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private lazy var onboarding = OnboardingWindowController(
         model: OnboardingModel(settings: settings, catalog: catalog, sampleEngine: AppleSpeechEngine(), controls: controls,
-                               purposes: purposes))
+                               purposes: purposes, icon: .shared))
     /// Hvad skal du bruge Baymow til? (AP-84). Har brugeren gennemført velkomsten før, ændres intet.
     private lazy var purposes = PurposeSettings(spelling: spellingSettings, writing: writingSettings,
                                                 screenText: screenTextSettings, mail: mailSettings,
@@ -124,6 +124,12 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         diagnostics.record(.appLaunched)
         buildMainMenu()
         buildStatusItem()
+
+        // Gåsen eller det diskrete ikon (AP-97). Skifter straks i menulinjen og Dock.
+        AppIconSettings.shared.$choice.removeDuplicates().sink { [weak self] choice in
+            self?.statusItem?.button?.image = choice.menuBarImage
+            NSApp.applicationIconImage = choice.dockImage
+        }.store(in: &cancellables)
 
         downloader.onChange = { [weak self] in
             guard let self else { return }
@@ -516,7 +522,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func buildStatusItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.button?.image = NSImage(systemSymbolName: "text.bubble", accessibilityDescription: "Baymow")
+        item.button?.image = AppIconSettings.shared.choice.menuBarImage
 
         let menu = NSMenu()
         // Øverst, når eksamenstilstand er slået til (AP-87), så den ikke bliver glemt, når vinduet er lukket.

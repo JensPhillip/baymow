@@ -2,7 +2,7 @@ import XCTest
 @testable import BaymowKit
 import BaymowCore
 
-/// AP-84 og AP-87: "Hvad skal du bruge Baymow til?" – man kan vælge flere og ser kun det, der passer.
+/// AP-84, AP-87 og AP-98: brugeren slår selv hver del til og fra. Skole, Studie, Arbejde og Bare læse op er kun eksempler.
 @MainActor
 final class PurposeTests: XCTestCase {
     private var defaults: UserDefaults!
@@ -19,225 +19,148 @@ final class PurposeTests: XCTestCase {
                         mail: MailReplySettings(defaults: defaults), alreadySetUp: alreadySetUp)
     }
 
-    private func onFeatures(_ purposes: PurposeSettings) -> Set<PurposeFeature> {
-        Set(PurposeFeature.allCases.filter { purposes.isOn($0) })
-    }
+    // MARK: Helt frit valg
 
-    func testNothingChangesUntilTheUserChooses() {
+    func testNothingIsOnUntilTheUserChooses() {
         let purposes = make()
-        XCTAssertTrue(purposes.purposes.isEmpty)
-        XCTAssertFalse(purposes.hasChosen)
-        XCTAssertEqual(onFeatures(purposes), [], "alt ekstra er slået fra, som før")
-        purposes.confirm()   // "Videre" uden valg gør ingenting
+        XCTAssertEqual(purposes.features, [], "alt ekstra er slået fra, som før")
+        XCTAssertNil(purposes.example)
         XCTAssertFalse(purposes.hasChosen)
     }
 
-    func testStudyHasNoMail() {
+    /// Alle blandinger kan vælges, og de er der stadig efter en genstart.
+    func testEveryCombinationIsPossibleAndRemembered() {
+        let all = PurposeFeature.allCases
         let purposes = make()
-        purposes.toggle(.study)
-        XCTAssertEqual(onFeatures(purposes), [.screenText, .writing, .spelling])
-        XCTAssertFalse(purposes.mail.isEnabled)
-        XCTAssertFalse(purposes.mail.sparringEnabled)
+        for mask in 0..<(1 << all.count) {
+            let wanted = Set(all.enumerated().filter { mask & (1 << $0.offset) != 0 }.map(\.element))
+            for feature in all { purposes.set(feature, wanted.contains(feature)) }
+            XCTAssertEqual(purposes.features, wanted)
+            if mask % 9 == 0 { XCTAssertEqual(make().features, wanted, "efter en genstart") }
+        }
     }
 
-    func testWorkOffersMailButDoesNotTurnItOn() {
+    func testEverythingOnAndOffAtOnce() {
         let purposes = make()
-        purposes.toggle(.work)
-        XCTAssertEqual(onFeatures(purposes), [.screenText, .writing, .spelling])
-        XCTAssertTrue(purposes.offers(.mailReply))
-        XCTAssertTrue(purposes.offers(.sparring))
+        purposes.setAll(true)
+        XCTAssertEqual(purposes.features, Set(PurposeFeature.allCases))
+        purposes.setAll(false)
+        XCTAssertEqual(purposes.features, [])
     }
 
-    func testReadOnlyTurnsEverythingExtraOff() {
+    func testChoosingNothingExtraIsAlsoAChoice() {
         let purposes = make()
-        purposes.toggle(.work)
-        purposes.toggle(.readOnly)
-        XCTAssertEqual(onFeatures(purposes), [])
+        purposes.confirm()
+        XCTAssertTrue(purposes.hasChosen)
+        XCTAssertTrue(make().hasChosen)
+        XCTAssertEqual(make(alreadySetUp: true).features, [], "siden Eksamen må ikke dukke op af sig selv efter velkomsten")
     }
 
-    func testStudentWithAJobGetsBoth() {
+    // MARK: Eksemplerne
+
+    func testExamplesSetTheSwitches() {
         let purposes = make()
-        purposes.toggle(.study)
-        purposes.toggle(.work)
-        XCTAssertEqual(purposes.purposes, [.study, .work])
-        XCTAssertTrue(PurposeFeature.allCases.allSatisfy(purposes.offers))
-        XCTAssertTrue(purposes.offersExam(examIsOn: false))
+        purposes.setAll(true)
+        for example in UsePurpose.allCases {
+            purposes.use(example)
+            XCTAssertEqual(purposes.features, example.features)
+            XCTAssertEqual(purposes.example, example)
+            XCTAssertEqual(make().example, example, "efter en genstart")
+        }
+        XCTAssertEqual(UsePurpose.readOnly.features, [])
     }
 
-    func testRemovingWorkTurnsMailOffAndHidesIt() {
+    func testAnExampleIsOnlyAStart() {
         let purposes = make()
-        purposes.toggle(.work)
+        purposes.use(.school)
         purposes.set(.mailReply, true)
-        purposes.set(.sparring, true)
-        purposes.toggle(.study)
-        XCTAssertTrue(purposes.isOn(.mailReply), "brugerens eget valg bliver stående")
-        purposes.toggle(.work)
-        XCTAssertEqual(purposes.purposes, [.study])
-        XCTAssertEqual(onFeatures(purposes), [.screenText, .writing, .spelling])
-        XCTAssertFalse(purposes.offers(.mailReply))
-        XCTAssertFalse(purposes.offers(.sparring))
-    }
-
-    func testTheLastChoiceCannotBeRemoved() {
-        let purposes = make()
-        purposes.toggle(.school)
-        purposes.toggle(.school)
-        XCTAssertEqual(purposes.purposes, [.school])
-    }
-
-    func testReadOnlyIsNeverCombined() {
-        let purposes = make()
-        purposes.toggle(.readOnly)
-        purposes.toggle(.work)
-        XCTAssertEqual(purposes.purposes, [.work])
-        purposes.toggle(.school)
-        purposes.toggle(.readOnly)
-        XCTAssertEqual(purposes.purposes, [.readOnly])
-        XCTAssertEqual(onFeatures(purposes), [])
-    }
-
-    func testAddingAChoiceKeepsWhatTheUserTurnedOff() {
-        let purposes = make()
-        purposes.toggle(.study)
         purposes.set(.spelling, false)
-        purposes.toggle(.work)
-        XCTAssertFalse(purposes.isOn(.spelling), "brugeren har selv slået stavning fra")
-        purposes.toggle(.study)
-        XCTAssertFalse(purposes.isOn(.spelling))
-        XCTAssertTrue(purposes.isOn(.screenText), "arbejde byder også på tekst fra skærmen")
+        XCTAssertEqual(purposes.features, [.screenText, .writing, .mailReply, .exam])
+        XCTAssertNil(purposes.example, "brugeren har nu sin egen blanding")
+        purposes.set(.mailReply, false)
+        purposes.set(.spelling, true)
+        XCTAssertEqual(purposes.example, .school)
     }
 
-    // MARK: AP-87 – kun det, der passer til brugeren
-
-    func testPupilNeverMeetsMailKeysOrInternet() {
-        let purposes = make()
-        purposes.toggle(.school)
-        XCTAssertEqual(Set(PurposeFeature.allCases.filter(purposes.offers)), [.screenText, .writing, .spelling])
-        XCTAssertFalse(PurposeFeature.allCases.filter(purposes.offers).contains(where: \.usesInternet))
-        XCTAssertFalse(purposes.offersInternetSpelling)
-        XCTAssertTrue(purposes.offersExam(examIsOn: false))
-        XCTAssertEqual(MainPage.visibleSettingsPages(ai: false, exam: true, current: .shortcut), [.shortcut, .buttons, .voices, .exam])
+    /// Internet er altid brugerens eget valg.
+    func testNoExampleTurnsInternetOn() {
+        XCTAssertEqual(Set(PurposeFeature.allCases.filter(\.usesInternet)), [.mailReply, .sparring])
+        for example in UsePurpose.allCases {
+            XCTAssertFalse(example.features.contains(where: \.usesInternet))
+            let purposes = make()
+            purposes.use(example)
+            XCTAssertFalse(purposes.spelling.cloudEnabled)
+        }
     }
 
-    func testChoosingSchoolTurnsInternetSpellingOff() {
+    func testTheSchoolExampleTurnsInternetSpellingOff() {
         let purposes = make()
-        purposes.toggle(.work)
         purposes.spelling.cloudEnabled = true
         purposes.spelling.level = .clarity
-        purposes.toggle(.school)
-        XCTAssertTrue(purposes.spelling.cloudEnabled, "arbejde er stadig valgt")
-        purposes.toggle(.work)
+        purposes.use(.work)
+        XCTAssertTrue(purposes.spelling.cloudEnabled)
+        purposes.use(.school)
         XCTAssertFalse(purposes.spelling.cloudEnabled)
         XCTAssertNotEqual(purposes.spelling.level, .clarity)
+        purposes.spelling.cloudEnabled = true
+        XCTAssertTrue(purposes.spelling.cloudEnabled, "man kan selv slå det til igen")
     }
 
-    func testWorkDoesNotMeetExam() {
-        let purposes = make()
-        purposes.toggle(.work)
-        XCTAssertFalse(purposes.offersExam(examIsOn: false))
-        XCTAssertEqual(MainPage.visibleSettingsPages(ai: true, exam: false, current: .shortcut), [.shortcut, .buttons, .voices, .ai])
+    // MARK: Dem, der allerede bruger Baymow
+
+    func testExistingUsersKeepEverything() {
+        MailReplySettings(defaults: defaults).isEnabled = true
+        let purposes = make(alreadySetUp: true)
+        XCTAssertTrue(purposes.hasChosen)
+        XCTAssertEqual(purposes.features, [.mailReply, .exam])
     }
+
+    func testOldChoicesStillDecideWhetherExamIsShown() {
+        for (old, shown) in [(["school"], true), (["study", "work"], true), (["work"], false), (["readOnly"], false)] {
+            defaults.set(old, forKey: "usePurposes")
+            XCTAssertEqual(make(alreadySetUp: true).showsExamPage, shown, "\(old)")
+        }
+        defaults.removeObject(forKey: "usePurposes")
+        defaults.set("study", forKey: "usePurpose")
+        XCTAssertTrue(make(alreadySetUp: true).showsExamPage)
+        defaults.set("work", forKey: "usePurpose")
+        XCTAssertFalse(make(alreadySetUp: true).showsExamPage)
+    }
+
+    // MARK: Eksamen
 
     func testExamModeCanAlwaysBeTurnedOff() {
         let purposes = make()
-        purposes.toggle(.work)
+        purposes.set(.exam, false)
+        XCTAssertFalse(purposes.offersExam(examIsOn: false))
         XCTAssertTrue(purposes.offersExam(examIsOn: true), "slået til skal den altid kunne ses")
         XCTAssertTrue(MainPage.visibleSettingsPages(ai: false, exam: false, current: .exam).contains(.exam))
     }
 
-    func testAFeatureThatIsOnIsNeverHidden() {
+    /// Kontakten viser kun siden. Den må aldrig se ud, som om den slår eksamenstilstand til.
+    func testShowingTheExamPageDoesNotTurnExamModeOn() {
         let purposes = make()
-        purposes.toggle(.school)
-        purposes.mail.isEnabled = true
-        XCTAssertTrue(purposes.offers(.mailReply))
+        purposes.set(.exam, true)
+        XCTAssertFalse(ExamGate.isOn(defaults))
+        XCTAssertTrue(PurposeFeature.exam.title.contains("siden"))
     }
 
-    func testEveryFeatureCanBeFound() {
-        for feature in PurposeFeature.allCases {
-            XCTAssertTrue(UsePurpose.allCases.contains { $0.offered.contains(feature) }, "\(feature) kan ikke findes")
+    func testExceptionsFollowWhatIsOn() {
+        let purposes = make()
+        func exceptions(_ allowed: Set<ExamFeature> = []) -> [ExamFeature] {
+            ExamModeSettingsPage.visibleExceptions(allowed: allowed, offers: purposes.offersException)
         }
-        for purpose in UsePurpose.allCases { XCTAssertTrue(purpose.features.isSubset(of: purpose.offered)) }
+        XCTAssertEqual(exceptions(), [.voiceDownload])
+        purposes.set(.spelling, true)
+        XCTAssertEqual(exceptions(), [.localAI, .voiceDownload])
+        purposes.spelling.cloudEnabled = true
+        purposes.setAll(true)
+        XCTAssertEqual(exceptions(), ExamFeature.allCases)
+        purposes.setAll(false)
+        XCTAssertEqual(exceptions(Set(ExamFeature.allCases)), ExamFeature.allCases, "en tilladt undtagelse vises altid")
     }
 
-    func testNothingIsHiddenUntilTheUserChooses() {
-        let purposes = make(alreadySetUp: true)
-        XCTAssertTrue(PurposeFeature.allCases.allSatisfy(purposes.offers))
-        XCTAssertTrue(purposes.offersExam(examIsOn: false))
-        XCTAssertTrue(purposes.offersInternetSpelling)
-    }
-
-    func testTheOldSingleChoiceIsKept() {
-        defaults.set("study", forKey: "usePurpose")
-        XCTAssertEqual(make().purposes, [.school], "hed Studie og skole")
-        defaults.set("work", forKey: "usePurpose")
-        XCTAssertEqual(make().purposes, [.work])
-    }
-
-    func testFirstChoiceDoesNotUndoAnExistingSetup() {
-        let purposes = make(alreadySetUp: true)
-        purposes.set(.screenText, true)
-        purposes.set(.mailReply, true)
-        purposes.toggle(.work)
-        XCTAssertTrue(purposes.isOn(.screenText))
-        XCTAssertTrue(purposes.isOn(.mailReply))
-    }
-
-    /// Alle kombinationer af kort: intet, der virker, må være skjult.
-    func testNothingThatIsOnIsHiddenInAnyCombination() {
-        let kort = UsePurpose.allCases
-        for mask in 1..<(1 << kort.count) {
-            defaults.removePersistentDomain(forName: "PurposeTests")
-            let purposes = make()
-            for (i, purpose) in kort.enumerated() where mask & (1 << i) != 0 && !purposes.purposes.contains(purpose) { purposes.toggle(purpose) }
-            XCTAssertTrue(purposes.offersExam(examIsOn: true))
-            for feature in onFeatures(purposes) { XCTAssertTrue(purposes.offers(feature)) }
-            let exceptions = ExamModeSettingsPage.visibleExceptions(allowed: Set(ExamFeature.allCases), offers: purposes.offersException)
-            XCTAssertEqual(exceptions, ExamFeature.allCases, "en tilladt undtagelse vises altid")
-        }
-    }
-
-    func testPupilGetsNoAIExceptionsForExams() {
-        let purposes = make()
-        purposes.toggle(.school)
-        XCTAssertEqual(ExamModeSettingsPage.visibleExceptions(allowed: [], offers: purposes.offersException), [.voiceDownload])
-        purposes.toggle(.study)
-        XCTAssertEqual(ExamModeSettingsPage.visibleExceptions(allowed: [], offers: purposes.offersException),
-                       [.localAI, .spellingCloud, .voiceDownload])
-    }
-
-    func testUserCanAdjustAfterChoosing() {
-        let purposes = make()
-        purposes.toggle(.study)
-        purposes.set(.screenText, false)
-        purposes.set(.mailReply, true)
-        XCTAssertEqual(onFeatures(purposes), [.writing, .spelling, .mailReply])
-    }
-
-    func testChoiceIsStoredInTheFeaturesOwnSettings() {
-        let purposes = make()
-        purposes.toggle(.study)
-        purposes.confirm()
-        XCTAssertTrue(purposes.hasChosen)
-        // En ny opstart læser de samme indstillinger.
-        XCTAssertTrue(SpellingSettings(defaults: defaults).isEnabled)
-        XCTAssertTrue(ScreenTextSettings(defaults: defaults).isEnabled)
-        XCTAssertFalse(MailReplySettings(defaults: defaults).isEnabled)
-        let again = make()
-        XCTAssertEqual(again.purposes, [.study])
-        XCTAssertTrue(again.hasChosen)
-    }
-
-    func testExistingUsersAreNotAskedAndKeepTheirFeatures() {
-        MailReplySettings(defaults: defaults).isEnabled = true
-        let purposes = make(alreadySetUp: true)
-        XCTAssertTrue(purposes.hasChosen)
-        XCTAssertTrue(purposes.purposes.isEmpty)
-        XCTAssertTrue(purposes.mail.isEnabled)
-    }
-
-    func testOnlyMailUsesInternet() {
-        XCTAssertEqual(Set(PurposeFeature.allCases.filter(\.usesInternet)), [.mailReply, .sparring])
-    }
+    // MARK: Velkomsten
 
     func testStepComesAfterVoiceAndBeforeButtons() {
         XCTAssertEqual(OnboardingStep.current(hasPermission: true, hasMainVoice: true, skippedVoice: false,
@@ -248,25 +171,21 @@ final class PurposeTests: XCTestCase {
                                               hasChosenPurpose: true, hasChosenControls: false, hasRead: false), .controls)
     }
 
-    // MARK: AP-85 – siden Funktioner og skjulte sider
+    // MARK: Siderne
 
     func testSpellingAndMailPagesAreHiddenWhenOff() {
-        XCTAssertEqual(MainPage.visibleMainPages(spelling: false, mail: false, current: .start),
-                       [.start, .features, .reading, .display])
+        XCTAssertEqual(MainPage.visibleMainPages(spelling: false, mail: false, current: .start), [.start, .reading, .display])
         XCTAssertEqual(MainPage.visibleMainPages(spelling: true, mail: true, current: .start), MainPage.mainPages)
-        XCTAssertEqual(MainPage.visibleMainPages(spelling: true, mail: false, current: .start),
-                       [.start, .features, .reading, .display, .spelling])
-    }
-
-    func testPageStaysWhileYouAreOnIt() {
+        XCTAssertEqual(MainPage.visibleMainPages(spelling: true, mail: false, current: .start), [.start, .reading, .display, .spelling])
         // Slår man mail fra på siden Mail, forsvinder siden ikke under en.
         XCTAssertTrue(MainPage.visibleMainPages(spelling: false, mail: false, current: .mail).contains(.mail))
         XCTAssertTrue(MainPage.visibleMainPages(spelling: false, mail: false, current: .spelling).contains(.spelling))
     }
 
-    func testFeaturesPageIsAMainPage() {
-        XCTAssertFalse(MainPage.features.isSetting)
-        XCTAssertEqual(MainPage.mainPages.prefix(2), [.start, .features])
+    func testFeaturesAndIconAreUnderSettings() {
+        XCTAssertEqual(MainPage.settingsPages.prefix(2), [.features, .icon])
+        XCTAssertEqual(MainPage.visibleSettingsPages(ai: false, exam: false, current: .features),
+                       [.features, .icon, .shortcut, .buttons, .voices])
     }
 
     func testExplanationIsPlainDanish() {

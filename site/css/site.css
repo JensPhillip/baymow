@@ -1,7 +1,7 @@
 /* Baymows hjemmeside
    Farver og mål, du kan få lyst til at ændre, står øverst.
    Bunden er hvid. Kun det, man kan bruge, har farve:
-   Gul = lyd. Blå = markeret tekst. Orange-pink = Baymow. */
+   Gul = lyd. Blå = markeret tekst. Mørkeblå = Baymow. */
 
 :root {
   color-scheme: light dark;
@@ -29,6 +29,7 @@
   --moerktekst: #FFFFFF;
   --tastside: #DCDCE3;    /* tasternes forkant */
   --skygge: 0 1px 2px rgb(20 20 40 / .06), 0 18px 40px -18px rgb(20 20 40 / .22);
+  --maerkekant: transparent;  /* i mørkt får logoet en tynd kant, så pladen kan ses */
 
   /* Mål */
   --margen: clamp(1.25rem, 4vw, 2.5rem);
@@ -62,6 +63,7 @@
     --moerktekst: #17171B;
     --tastside: #3B3B45;
     --skygge: 0 18px 40px -18px rgb(0 0 0 / .7);
+    --maerkekant: #44598F;
   }
 }
 
@@ -167,6 +169,7 @@ button { font: inherit; letter-spacing: inherit; word-spacing: inherit; color: i
 .toplinje { display: flex; align-items: center; gap: 1.5rem; padding-block: 1.1rem; font-size: 1.125rem; line-height: 1.35; }
 .navn { display: flex; align-items: center; gap: .65rem; font-size: 1.35rem; font-weight: 700; letter-spacing: 0; }
 .maerke { width: 2.5rem; height: 2.5rem; }
+.maerkebund { stroke: var(--maerkekant); stroke-width: 5; }
 .menu { display: none; }
 @media (min-width: 56.25em) {
   .menu { display: flex; margin-left: auto; margin-right: -.9rem; }
@@ -190,6 +193,8 @@ h1 { margin-top: 1.5rem; font-size: clamp(2.75rem, 1.4rem + 6vw, 5.5rem); line-h
 
 .kort { margin-top: 1.5rem; font-size: 1.15em; line-height: 1.5; }
 .knapper { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.hent { margin-top: .75rem; }
+.hent .knap { text-decoration: none; }
 
 /* Status og stemmens navn deler plads, så intet flytter sig */
 .lydlinje { display: grid; margin-top: 1.1rem; min-height: 3.4rem; font-size: 1.125rem; line-height: 1.5; }
@@ -421,6 +426,14 @@ html:not(.js) .fane { display: none; }
 
 /* ---------- Engelsk og sidefod ---------- */
 
+/* ---------- Gåsen ---------- */
+
+.gaasen { display: block; width: min(100%, 20rem); margin-top: 2rem; border-radius: 22.5%; background: #DCE6F2; }
+@media (min-width: 56.25em) {
+  .gaas-par { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .gaasen { width: 20rem; margin-top: 0; }
+}
+
 footer { margin-top: var(--luft); padding-bottom: 7rem; font-size: 1.125rem; color: var(--daemp); }
 footer h2 { font-size: 1.25em; margin-bottom: .6rem; color: var(--blaek); }
 footer p { max-width: 34em; }
@@ -474,6 +487,7 @@ html:not(.klar) * { transition: none !important; }   /* knapperne skal ikke skif
   .kugle::before { transition: scale .4s var(--fjeder); }
   .stemme:not(.mangler):hover .kugle::before { scale: 1.06; }
   .kugle[data-laeser="true"]::before { animation: taler 1.1s ease-in-out infinite alternate, drej 4s linear infinite; }
+  .taler .naeb-ned { animation: snak .17s ease-in-out infinite alternate; }   /* gåsen taler, mens afsnittet læses */
   .boelger i { animation: boelge .5s ease-in-out infinite alternate; }
   .boelger i:nth-child(2) { animation-delay: -.35s; } .boelger i:nth-child(3) { animation-delay: -.15s; } .boelger i:nth-child(4) { animation-delay: -.5s; }
   .panel .vindue { animation: ind .5s var(--fjeder); }
@@ -483,6 +497,7 @@ html:not(.klar) * { transition: none !important; }   /* knapperne skal ikke skif
 }
 @keyframes taler { to { scale: 1.12; } }
 @keyframes drej { to { rotate: 360deg; } }
+@keyframes snak { to { transform: translateY(8px); } }
 @keyframes boelge { to { scale: 1 1; } }
 /* Kun flytning, aldrig usynlig: går bevægelsen i stå, kan man stadig læse det hele */
 @keyframes ind { from { translate: 0 1rem; } }
