@@ -10,12 +10,16 @@ enum AboutBaymow {
         ("OpenFst", "Apache-2.0"), ("KISS FFT", "BSD-3-Clause"),
     ]
 
+    /// Ejeren (AP-95). Samme linje som i COPYRIGHT.md og Info.plist. `make-dmg.sh --deling` tillader kun navnet på netop denne linje.
+    static let copyright = "© 2026 Jens Phillip Magnussen"
+
     static var creditsText: String {
         var lines = [
             "Baymow læser markeret tekst højt – lokalt på din Mac.",
             "",
+            copyright,
             "Fri software under GNU General Public License version 3 eller senere (GPL-3.0-or-later).",
-            "Du må bruge, ændre og videregive Baymow på samme vilkår.",
+            "Du må bruge, ændre og videregive Baymow på samme vilkår. Navnet Baymow og logoet hører ikke med.",
             "",
             "Bygger på:",
         ]

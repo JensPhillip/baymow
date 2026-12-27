@@ -3,6 +3,8 @@
 **Baymow** er fri software udgivet under **GNU General Public License version 3 eller senere** (GPL-3.0-or-later).
 Den fulde tekst står i `LICENSE`. Besluttet af brugeren 18. november 2026 (B8).
 
+© 2026 Jens Phillip Magnussen, som ejer Baymow (se `COPYRIGHT.md`). Navnet og logoet hører ikke med til licensen (se `NAVN-OG-LOGO.md`).
+
 Det betyder kort: alle må bruge, læse, ændre og videregive Baymow – også mod betaling – men den, der videregiver
 Baymow eller en ændret udgave, skal give modtageren den samme frihed og kildekoden. Det er ikke juridisk rådgivning.
 
@@ -63,5 +65,18 @@ Apples stemmer må ikke optages og lægges på siden eller i kodearkivet (`.giti
 
 - Licensteksterne for alle indbyggede dele følger med i appen (AP-89). En test fejler, hvis en del på listen mangler sin tekst.
 - Kildekoden skal være tilgængelig for den, der får appen (GPL). Det enkleste er et offentligt kodearkiv og et link i "Om Baymow".
-- Tager projektet imod kode fra andre, og skal en lukket udgave kunne sælges senere, kræver det en bidragsaftale (CLA)
-  før bidraget flettes ind (se `PROJEKTPLAN.md`, "Licens og indtjening").
+- Bidrag fra andre kræver et ja til `BIDRAGSVILKAAR.md`, før de flettes ind. Så ejer ejeren stadig hele Baymows egen kode.
+- Skal der laves en lukket udgave, skal eSpeak NG (og dermed Piper-stemmen, som den er bygget i dag) tages ud først.
+
+## Det, andre ejer, og som ikke er bygget ind
+
+| Del | Hvor | Vilkår |
+|---|---|---|
+| Apples symboler (SF Symbols) | Ikoner på knapper og i menuer | Hører til macOS. Apple forbyder dem, og noget der ligner, som app-ikon, logo eller varemærke. Højttaleren i velkomsten er derfor ikke Baymows logo |
+| Lydprøver med Plapre 3 (syv.ai) | `stemmeproever/5-`, `6-` og `7-` | CC BY 4.0. Nr. 7 bruger en stemme udledt af Røst |
+| Lydprøver med Røst v3 (Alexandra Instituttet) | `stemmeproever/3-` og `4-` | OpenRAIL |
+| Lydprøver med Piper "talesyntese" | `stemmeproever/2-`, `8-` og `piper-talesyntese/` | Som Piper-stemmen ovenfor |
+
+Lydprøverne er til sammenligning. De er ikke en del af appen og ikke udgivet under GPL.
+
+Hjemmesidens mærke (lydbølgen, `site/img/ikon.svg`), tegninger og kode er lavet til Baymow uden dele fra andre.

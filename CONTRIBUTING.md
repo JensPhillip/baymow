@@ -38,7 +38,6 @@ fortæller, hvad du gerne vil kunne, og hvorfor – ikke nødvendigvis hvordan d
 
 ### Andre ting, du kan gøre
 - **Afprøv Baymow i et program, der ikke står på listen** (fx Slack eller Pages), og fortæl, om det virker.
-- **Tegn et logo.** Baymows logo er en pladsholder.
 - **Fortæl om Baymow** til andre, der har glæde af at få tekst læst op.
 
 ---
@@ -116,6 +115,7 @@ At koden kompilerer, betyder ikke, at den virker.
 2. Kør `./Scripts/check.sh` til "ALT GRØNT".
 3. Send en "Pull request". Skriv kort, hvad du har ændret, hvordan du har kontrolleret det, og hvad du ikke har kunnet
    kontrollere.
+4. Sæt kryds ved [vilkårene for bidrag](docs/BIDRAGSVILKAAR.md). Uden det kan ændringen ikke komme med.
 
 Bruger du en AI-assistent til at kode, så lad den læse [CLAUDE.md](CLAUDE.md) først. Den samler reglerne.
 
@@ -126,7 +126,7 @@ Opgaverne ligger på GitHub. Hver af dem viser, hvad der sker i dag, hvad der sk
 - [Små opgaver med kode](https://github.com/JensPhillip/baymow/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): lær Baymow
   at læse "10 min.", "s. 14", "5. jan." og "2 dl" rigtigt, eller gør velkomsten bedre.
 - [Opgaver uden kode](https://github.com/JensPhillip/baymow/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22): find ord, der læses
-  forkert, prøv Baymow i et nyt program, eller tegn et logo.
+  forkert, eller prøv Baymow i et nyt program.
 
 Skriv en kommentar på opgaven, hvis du tager den, så to ikke laver det samme.
 
@@ -151,8 +151,17 @@ and so are the code comments and documents, but you can write issues and pull re
   first (exam mode); no events from a speech engine after `stop()`.
 - Please open an idea issue before building something large. AI coding assistants should read
   [CLAUDE.md](CLAUDE.md) first.
+- **Terms:** you transfer the rights in your contribution to Baymow's owner, who may also sell it, and you may still use it yourself. You must be 18. Please read the
+  [contributor terms](docs/BIDRAGSVILKAAR.md#contributor-terms-for-baymow) and accept them in your pull request.
 
-## Licens
+## Vilkår
 
-Det, du bidrager med, bliver en del af Baymow under **GNU General Public License version 3 eller senere**
-([LICENSE](LICENSE)). Contributions are licensed under GPL-3.0-or-later.
+Baymow tilhører Jens Phillip Magnussen og er åben under **GNU General Public License version 3 eller senere**. [Se, hvad det betyder](COPYRIGHT.md).
+
+Kommer din kode, tekst eller tegning med i Baymow, får Baymows ejer rettighederne til den og må også sælge den. Du må stadig selv
+bruge det, du har lavet, og du bliver nævnt, hvis du vil. Du får ikke penge for det, heller ikke hvis Baymow en dag tjener penge. For et
+logo gælder noget særligt. Du skal være fyldt 18 år. [Læs vilkårene](docs/BIDRAGSVILKAAR.md), og sig ja til dem, før du sender noget.
+
+Fejl og idéer, du skriver til os, må vi bruge frit, og dem må alle sende. Er der kode, tegninger eller længere tekst med, gælder vilkårene.
+
+Navnet Baymow og logoet må ikke bruges til andre udgaver. [Se, hvad du må](docs/NAVN-OG-LOGO.md).

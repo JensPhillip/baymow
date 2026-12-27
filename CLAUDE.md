@@ -62,6 +62,13 @@ MVP'en: genvej → markeret tekst → session → stemme.
 - Blokerende arbejde (Accessibility, syntese, download) må ikke køre på hovedtråden.
 - Brugerfladen er på dansk og følger designprincipperne i planens afsnit 3 (billede før ord, flag, "Hør"-knapper).
 - Ingen ny afhængighed, download eller konto uden brugerens ja.
+- Bidrag fra andre flettes kun ind, når `./Scripts/bidrag-klar.sh <nummer>` siger KLAR, og brugeren har sagt ja. Skriv i
+  commit-beskeden, hvem der har accepteret `docs/BIDRAGSVILKAAR.md`, og hvilken version. Kopiér aldrig andres kode ind uden om det.
+  Scriptet ser kun på pull requests. Er bidraget sendt på en opgave (f.eks. et logo), så find selv sætningen med ja i kommentarerne.
+  Commit-beskeden skal have linjen `Vilkaar-accepteret: <navn på GitHub>, version <nummer>`, ellers stopper `push.sh`.
+- Baymow tilhører brugeren, og det skal det blive ved med (B11). Alt fra andre (kode, billeder, skrifter, lyd) skal stå i
+  `docs/LICENSER.md` med en licens, der passer med GPL, før det kommer ind. Skriv aldrig offentligt noget, der giver ejerskab eller
+  løfter væk, f.eks. at Baymow altid er gratis. Brug aldrig Apples symboler som logo.
 - Brugeren har valgt at arbejde direkte på `main` (16. november 2026). Send kun til GitHub med `./Scripts/push.sh`, der
   nægter, hvis noget ikke er committet, eller `check.sh` ikke er grøn. Kodearkivet er offentligt.
 

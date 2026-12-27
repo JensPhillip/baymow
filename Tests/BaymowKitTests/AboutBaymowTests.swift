@@ -22,6 +22,16 @@ final class AboutBaymowTests: XCTestCase {
         }
     }
 
+    /// AP-95: ejeren står det samme i appen, i dens oplysninger og i COPYRIGHT.md, og navn og logo holdes uden for licensen.
+    func testOwnerIsNamedTheSameEverywhere() throws {
+        XCTAssertTrue(AboutBaymow.creditsText.contains(AboutBaymow.copyright))
+        XCTAssertTrue(AboutBaymow.creditsText.contains("Navnet Baymow og logoet hører ikke med."))
+        for file in ["COPYRIGHT.md", "README.md", "Resources/Info.plist", "site/index.html"] {
+            let text = try String(contentsOf: project.appendingPathComponent(file), encoding: .utf8)
+            XCTAssertTrue(text.contains(AboutBaymow.copyright), file)
+        }
+    }
+
     // MARK: Licensteksterne i appen (AP-89)
 
     private var project: URL {

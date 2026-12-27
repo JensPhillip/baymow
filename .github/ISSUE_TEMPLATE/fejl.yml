@@ -7,6 +7,8 @@ body:
       value: |
         Tak, fordi du melder en fejl. Stavefejl er helt i orden – skriv, som du plejer.
 
+        Baymow må bruge det, du skriver, frit. Har du kode eller tegninger med, gælder [vilkårene for bidrag](https://github.com/JensPhillip/baymow/blob/main/docs/BIDRAGSVILKAAR.md).
+
         **Skriv aldrig den tekst, du fik læst op, hvis den er privat.** Skriv i stedet et lignende eksempel.
   - type: dropdown
     id: slags

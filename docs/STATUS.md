@@ -23,6 +23,9 @@ Sidst opdateret: 2026-12-26 af udfører (Claude Opus 5.6).
 - **AP-93 Pausen efter "kr." og "osv." (brugerens ja 26. december):** sluttede en sætning med en forkortelse, forsvandt punktummet, og
   stemmen læste videre uden pause. Rettet i kernen og målt i lyden. 257 tests. Godkendt af brugeren efter lytning 26. december. Fundet
   undervejs og ikke rettet: navnet "Mia." sidst i en sætning læses som "milliarder" (se `afleveringer/AP-93.md`).
+- **AP-95 Ejerskab og vilkår for bidrag (brugerens ja 27. december):** brugeren vil beholde mest mulig kontrol, når andre bidrager.
+  `docs/BIDRAGSVILKAAR.md` (dansk og engelsk), `docs/NAVN-OG-LOGO.md`, felt i skemaet til ændringer og `Scripts/bidrag-klar.sh`, der ser
+  efter, om alle har sagt ja. `COPYRIGHT.md` siger, hvem der ejer Baymow. Mangler: eget logo (forslag: hjemmesidens lydbølge). Se `afleveringer/AP-95.md`.
 - **AP-94 Klar til bidragydere (brugerens ja til at gøre det klar, 27. december):** film og billede på forsiden, `docs/HENT.md`, en
   prøveudgave uden brugerens navn og mail (`make-dmg.sh --deling`), 8 små opgaver og tekster til opslag. Brugeren sagde ja til at udgive samme dag.
   Udkastene ligger i `build/deling/` (følger ikke med på GitHub). Mangler: at `docs/HENT.md` prøves på en anden Mac. Se `afleveringer/AP-94.md`.

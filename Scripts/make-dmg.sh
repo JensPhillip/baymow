@@ -14,7 +14,7 @@
 #   ./Scripts/make-dmg.sh --deling
 #
 # Laver build/deling/Baymow-<version>.dmg til at dele uden et Apple-medlemskab. Appen signeres ad hoc, så udviklerens
-# navn og mailadresse ikke står i den. Modtageren skal selv tillade den (docs/HENT.md). Stopper, hvis der er
+# mailadresse ikke står i den. Navnet står kun som ejer ("© 2026 …") i "Om Baymow" og COPYRIGHT.txt (AP-95). Modtageren skal selv tillade den (docs/HENT.md). Stopper, hvis der er
 # personlige spor i filen.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -44,14 +44,23 @@ if [ "${1:-}" = "--deling" ]; then
   while read -r mail; do traces+=("$mail"); done < <(security find-identity -v -p codesigning | grep -oE '[^" ]+@[^" ]+' | sort -u || true)
   for trace in "${traces[@]}"; do
     [ -n "$trace" ] || continue
-    if grep -rqaF -- "$trace" "$staging/Baymow.app"; then echo "Stoppet: der er personlige spor i appen." >&2; exit 1; fi
+    if ! TRACE="$trace" python3 - "$staging/Baymow.app" <<'PY'
+import os, sys
+spor, ejer = os.environ["TRACE"], "© 2026 Jens Phillip Magnussen"
+for mappe, _, filer in os.walk(sys.argv[1]):
+    for fil in filer:
+        data = open(os.path.join(mappe, fil), "rb").read()
+        for kode in ("utf-8", "utf-16-le", "utf-16-be"):  # ejerlinjen er tilladt, alt andet ikke
+            if spor.encode(kode) in data.replace(ejer.encode(kode), b""): sys.exit(1)
+PY
+    then echo "Stoppet: der er personlige spor i appen." >&2; exit 1; fi
   done
   ln -s /Applications "$staging/Programmer"
-  cp LICENSE "$staging/LICENSE.txt"
+  cp LICENSE "$staging/LICENSE.txt"; cp COPYRIGHT.md "$staging/COPYRIGHT.txt"
   rm -f "$DMG"
   hdiutil create -quiet -volname "Baymow $VERSION" -srcfolder "$staging" -fs HFS+ -format UDZO "$DMG"
   (cd build/deling && shasum -a 256 "$(basename "$DMG")" > "$(basename "$DMG").sha256")
-  echo "Bygget: $DMG ($(du -h "$DMG" | cut -f1)) · uden navn og mailadresse · IKKE godkendt af Apple"
+  echo "Bygget: $DMG ($(du -h "$DMG" | cut -f1)) · uden mailadresse · IKKE godkendt af Apple"
   cat "$DMG.sha256"
   exit 0
 fi

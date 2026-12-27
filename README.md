@@ -91,6 +91,11 @@ welcome – see [CONTRIBUTING.md](CONTRIBUTING.md#in-english).
 
 ## Licens
 
-Baymow er fri software under **GNU General Public License version 3 eller senere** ([LICENSE](LICENSE)).
+© 2026 Jens Phillip Magnussen. Baymow er fri software under **GNU General Public License version 3 eller senere** ([LICENSE](LICENSE)).
+[Hvem ejer Baymow, og hvad må du?](COPYRIGHT.md)
+
 Baymow bygger på andre frie projekter; de og deres licenser står i [docs/LICENSER.md](docs/LICENSER.md) og under
 "Om Baymow" i appen.
+
+Navnet Baymow og logoet hører ikke med til licensen: [Det må du bruge dem til](docs/NAVN-OG-LOGO.md). Vil du bidrage, så læs
+[vilkårene for bidrag](docs/BIDRAGSVILKAAR.md).

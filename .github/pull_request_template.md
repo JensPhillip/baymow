@@ -13,3 +13,11 @@
 ## Ikke kontrolleret
 
 <!-- Fx lyd, du ikke har lyttet til, eller programmer, du ikke har prøvet. -->
+
+## Vilkår
+
+<!-- Sæt kryds ved at skrive x mellem klammerne: [x]. Er I flere om ændringen, skal de andre skrive samme sætning i en kommentar. -->
+
+- [ ] Jeg accepterer [bidragsvilkårene](https://github.com/JensPhillip/baymow/blob/main/docs/BIDRAGSVILKAAR.md), version 1. / I accept the contributor terms, version 1.
+
+Er noget lavet af andre eller med AI? Skriv hvad: 

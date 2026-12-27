@@ -7,6 +7,8 @@ body:
       value: |
         Tak for din idé. Fortæl gerne, hvad du vil kunne, og hvorfor. Du behøver ikke vide, hvordan det skal bygges.
         Stavefejl er helt i orden.
+
+        Baymow må bruge det, du skriver, frit. Har du kode eller tegninger med, gælder [vilkårene for bidrag](https://github.com/JensPhillip/baymow/blob/main/docs/BIDRAGSVILKAAR.md).
   - type: textarea
     id: hvad
     attributes:

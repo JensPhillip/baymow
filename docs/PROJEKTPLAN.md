@@ -387,6 +387,7 @@ Spørg ikke om navne, småstrukturer og andre valg, der er nemme at lave om.
 | B8 | Baymow er **open source under GPL-3.0-or-later**, med mulighed for at tjene penge senere; koden skal kunne gennemskues udefra | Truffet af brugeren 17.–18. november 2026. Licens bekræftet 18. november. Se `docs/LICENSER.md` |
 | B9 | Appen hedder **Baymow**. App-id: **`dk.jpmag.baymow`** (underdomænet baymow.jpmag.dk, som brugeren ejer) – til afprøvning, mens produktet modnes; kan skiftes til et eget domæne senere | Navn truffet 16. november; app-id truffet af brugeren 21. november 2026. Indstillinger flyttes automatisk fra `dk.baymow.app` |
 | B10 | Baymow er **først og fremmest gratis og åbent**, og andre skal kunne bidrage. At tjene mange penge er ikke et mål | Truffet af brugeren 26. december 2026. Brugeren overvejer bedre stemmer fra en udbyder, betalt af den enkelte (egen nøgle eller et lille beløb). De skal være et alternativ for dem, der ønsker det, og ikke erstatte Sara. Efter lytning 26. december er brugerens rækkefølge ElevenLabs, Google, Microsoft. Bygges ikke nu, se I18; se TEKNISK-VURDERING, "Kontrolleret 26. december 2026" |
+| B11 | **Ejerskabet og kontrollen bliver altid hos brugeren.** Andre må bruge Baymow under licensen. Logoet laves selv, så det tilhører projektet | Truffet af brugeren 27. december 2026. Se `COPYRIGHT.md`, `docs/BIDRAGSVILKAAR.md` og `docs/NAVN-OG-LOGO.md` (AP-95) |
 
 ---
 
@@ -401,8 +402,8 @@ Arkitektens anbefaling, ikke juridisk rådgivning:
   hjemmesiden), mens koden er gratis at bygge selv; frivillige bidrag og sponsorater; betalte tilvalg, der
   kører hos en tjeneste (fx cloud-stemmer senere, jf. B6); support eller licenser til skoler og kommuner.
 - **Hold døren åben for dobbeltlicens.** Vil man senere kunne sælge en lukket udgave til en virksomhed,
-  skal man eje ophavsretten til al koden. Tager projektet imod bidrag udefra, bør bidragydere derfor
-  skrive under på en bidragsaftale (CLA), før deres kode flettes ind.
+  skal man eje ophavsretten til al koden. Bidragydere skal derfor sige ja til `docs/BIDRAGSVILKAAR.md`, før deres
+  kode flettes ind (B11, AP-95).
 - Licensfilen (`LICENSE`), `docs/LICENSER.md` og "Om Baymow" er lavet i AP-50 (18. november 2026).
 
 ## 6. Arbejdspakker
@@ -475,6 +476,7 @@ intet under Kerne, må pakken ikke ændre kernefiler.
 | AP-92 | Tydelige tal: Sara og Magnus får tal fra 21 til 99 som cifre i stedet for ét langt ord; ordenstal på samme måde. Uden om kernen; Piper uberørt | 6 | Udfører + bruger | AP-90 | Færdig (godkendt af brugeren 26. december 2026) |
 | AP-93 | Pausen bliver, når en sætning slutter med "kr.", "osv." og lignende. Kerneændring med brugerens ja | 6 | Udfører + bruger | AP-92 | Færdig (godkendt af brugeren 26. december 2026) |
 | AP-94 | Klar til bidragydere: film og billede på forsiden, prøveudgave uden ejerens navn og mail, 8 små opgaver, vejledning til at hente. Udgives først efter brugerens ja | 6 | Udfører + bruger | AP-89 | Afventer bruger (brugeren sagde ja til at udgive 27. december 2026; vejledningen mangler at blive prøvet på en anden Mac) |
+| AP-95 | Vilkår for bidrag: bidragydere overdrager rettighederne til ejeren, navn og logo holdes uden for licensen, og intet flettes ind uden et ja | 6 | Udfører + bruger | AP-94 | Færdig (brugerens ja til at lægge vilkårene ud 27. december 2026; ikke læst af en jurist) |
 | AP-91 | Flere end Mac: prøv Chromebooks og Edges egen oplæsning, før der vælges mellem en side med tekst, en udvidelse til browseren og en Windows-app | 6 | Bruger, så udfører | AP-89 | Ikke startet |
 | AP-52 | Developer ID, notarisering og DMG | 5 | Udfører + bruger | AP-50, B9 | Forberedt: DMG og README; afventer certifikat, app-id og kodearkiv |
 
