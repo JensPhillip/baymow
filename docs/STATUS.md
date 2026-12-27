@@ -20,8 +20,8 @@ Sidst opdateret: 2026-12-27 af udfører (Claude Opus 5.6).
 - **AP-93 Pausen efter "kr." og "osv." (brugerens ja 26. december):** sluttede en sætning med en forkortelse, forsvandt punktummet, og
   stemmen læste videre uden pause. Rettet i kernen og målt i lyden. 257 tests. Godkendt af brugeren efter lytning 26. december. Fundet
   undervejs og ikke rettet: navnet "Mia." sidst i en sætning læses som "milliarder" (se `afleveringer/AP-93.md`).
-- **AP-99 Prøveudgave 0.2.0 (brugerens ja 27. december):** ny prøveudgave på GitHub med gåsen og de frie valg. Hjemmesiden viser de samme
-  kontakter og skjuler ikke længere noget. Mangler at blive prøvet på en anden Mac. Se `afleveringer/AP-99.md`.
+- **AP-99 Prøveudgave 0.2.0 (brugerens ja 27. december):** ny prøveudgave på GitHub med gåsen og de frie valg. Hjemmesiden fik
+  kontakter som i appen, men brugeren fandt dem unødvendige, så kortene fra før er tilbage samme dag. Mangler at blive prøvet på en anden Mac. Se `afleveringer/AP-99.md`.
 - **AP-98 Brugeren bestemmer selv (brugerens ønske 27. december):** Baymow vælger ikke længere for nogen. Ikonet har sit eget trin i
   velkomsten, og Funktioner og Ikon er faner under Indstillinger. Alle dele kan ses og slås til og fra i enhver blanding, også alle på én
   gang. Skole, Studie, Arbejde og Bare læse op er kun eksempler, der sætter kontakterne. Det afløser reglen fra AP-87 om, at en elev aldrig

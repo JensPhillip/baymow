@@ -277,17 +277,7 @@ html:not(.js) .par + .par { margin-top: .75rem; }
 .formaal-kort strong { display: block; }
 .formaal-hvem { font-size: 1rem; color: var(--daemp); }
 .formaal-kort[aria-pressed="true"] { border-color: var(--blaek); background: var(--svag); }
-.dele { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .25rem 1.5rem; margin: 1.25rem 0 .75rem; }
-.del { display: flex; align-items: center; gap: min(1rem, 4vw); width: 100%; min-height: 3.5rem; padding: .5rem .75rem; border: 0; border-radius: 1.25rem; background: none; font-weight: 600; text-align: left; line-height: 1.3; cursor: pointer; }
-.del-navn { flex: 1; min-width: 0; }
-.del .kontakt-spor { flex: none; width: 3.75rem; height: 2.25rem; padding: .2rem; }
-.del .kontakt-knop { width: 1.6rem; height: 1.6rem; }
-.del[aria-checked="true"] .kontakt-spor { background: var(--blaek); border-color: var(--blaek); }
-.del[aria-checked="true"] .kontakt-knop { background: var(--ark); transform: translateX(1.45rem); }
-.formaal .raekke + .lille { margin-top: .9rem; }
-.proev-titel { margin-top: 2.5rem; font-size: 1.25rem; }
 .vaerksted { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; margin-top: 2rem; }
-.proev-titel + .vaerksted { margin-top: 1rem; }
 html:not(.js) .vaerksted { gap: 1.5rem; }
 .fane-navn, .stemme > div { min-width: 0; }
 .fane {
@@ -475,7 +465,7 @@ footer::before { content: ""; display: block; margin-bottom: 2.5rem; border-top:
 /* ---------- Mus ---------- */
 
 @media (hover: hover) and (pointer: fine) {
-  .knap:not(.gul, .rund, .valg[aria-pressed="true"], #stop, [data-laeser="true"]):hover, .menu a:hover, .fane:hover, .del:hover, .linje:not([aria-pressed="true"]):hover, .bjaelke-knap:hover { background: color-mix(in srgb, var(--blaek) 8%, var(--ark)); }
+  .knap:not(.gul, .rund, .valg[aria-pressed="true"], #stop, [data-laeser="true"]):hover, .menu a:hover, .fane:hover, .linje:not([aria-pressed="true"]):hover, .bjaelke-knap:hover { background: color-mix(in srgb, var(--blaek) 8%, var(--ark)); }
   :is(.gul, .rund):not([data-laeser="true"]):hover { background: #FFC91F; border-color: #FFC91F; }
   .js .ord:not(.fejl, .rettet):hover { background: var(--lyd); color: #17171B; }
   .js .fejl:hover { background: color-mix(in srgb, var(--spaer) 14%, var(--ark)); }
@@ -523,8 +513,8 @@ html:not(.klar) * { transition: none !important; }   /* knapperne skal ikke skif
   .fane[aria-expanded="true"], .formaal-kort[aria-pressed="true"], .valgt { outline: 3px solid Highlight; }
   .ord { text-decoration: underline; }
   .kontakt-knop { background: ButtonText; forced-color-adjust: none; }
-  :is([aria-checked="true"], .del[aria-checked="true"]) .kontakt-spor { background: Highlight; forced-color-adjust: none; }
-  :is([aria-checked="true"], .del[aria-checked="true"]) .kontakt-knop { background: HighlightText; }
+  [aria-checked="true"] .kontakt-spor { background: Highlight; forced-color-adjust: none; }
+  [aria-checked="true"] .kontakt-knop { background: HighlightText; }
   .billede { forced-color-adjust: none; }
   ::highlight(saetning) { background-color: Canvas; color: CanvasText; }
   ::highlight(ord) { background-color: Highlight; color: HighlightText; }
