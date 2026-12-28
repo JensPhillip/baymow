@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baymow – få tekst læst højt på din Mac</title>
-<meta name="description" content="Baymow er en gratis Mac-app, der læser markeret tekst højt. Lavet til mennesker med ordblindhed. Du kan hente en prøveudgave.">
+<title>Baymow – gratis oplæsning på Mac til ordblinde</title>
+<meta name="description" content="Baymow er en gratis app til Mac, der læser markeret tekst højt på dansk. Lavet til mennesker med ordblindhed. Hent prøveudgaven.">
 <link rel="canonical" href="https://baymow.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="da_DK">
 <meta property="og:url" content="https://baymow.com/">
-<meta property="og:title" content="Baymow – få tekst læst højt på din Mac">
-<meta property="og:description" content="Baymow er en gratis Mac-app, der læser markeret tekst højt. Lavet til mennesker med ordblindhed. Du kan hente en prøveudgave.">
+<meta property="og:title" content="Baymow – gratis oplæsning på Mac til ordblinde">
+<meta property="og:description" content="Baymow er en gratis app til Mac, der læser markeret tekst højt på dansk. Lavet til mennesker med ordblindhed. Hent prøveudgaven.">
 <meta property="og:image" content="https://baymow.com/img/deling.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,6 +22,37 @@
 <meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/ikon-180.png">
+<!-- Fakta om Baymow til søgemaskiner. Skal passe til det, der står på siden -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://baymow.com/#website",
+      "url": "https://baymow.com/",
+      "name": "Baymow",
+      "inLanguage": "da"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://baymow.com/#app",
+      "name": "Baymow",
+      "url": "https://baymow.com/",
+      "description": "Gratis app til Mac, der læser markeret tekst højt på dansk. Lavet til mennesker med ordblindhed. Prøveudgave.",
+      "image": "https://baymow.com/img/deling.jpg",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14 eller nyere",
+      "processorRequirements": "Apple Silicon (M1 eller nyere)",
+      "downloadUrl": "https://github.com/JensPhillip/baymow/releases",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "sameAs": "https://github.com/JensPhillip/baymow",
+      "author": { "@type": "Person", "name": "Jens Phillip Magnussen" },
+      "offers": { "@type": "Offer", "price": 0, "priceCurrency": "DKK" }
+    }
+  ]
+}
+</script>
 <script src="js/start.js"></script>
 <link rel="stylesheet" href="css/site.css">
 <script src="js/scene.js" defer></script>
@@ -73,7 +104,7 @@
   <div class="top-tekst">
     <p class="status" id="status"><span class="s">Prøveudgave.</span> <span class="s">Den er ikke færdig endnu.</span></p>
     <h1 class="markeret"><span class="felt"><span class="s">Baymow læser højt for dig.</span></span></h1>
-    <p class="kort"><span class="s">En gratis app til Mac.</span> <span class="s">Markér en tekst.</span> <span class="s">Tryk på tre taster.</span> <span class="s">Lyt.</span></p>
+    <p class="kort"><span class="s">En gratis app til Mac.</span> <span class="s">Lavet til mennesker med ordblindhed.</span> <span class="s">Markér en tekst.</span> <span class="s">Tryk på tre taster.</span> <span class="s">Lyt.</span></p>
     <div class="knapper kun-js">
       <button type="button" class="knap stor gul" id="hoer" data-laes="overskrift"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
       <button type="button" class="knap stor" id="hoer-alt" data-laes="alt"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør hele siden</span></button>
@@ -374,6 +405,7 @@
     <p>Siden bruger ingen cookies og sporer dig ikke. Vercel viser siden og behandler din IP-adresse for at vise den, drive den og holde den sikker.</p>
     <p>© 2026 Jens Phillip Magnussen. Baymow er fri software (GPL-3.0 eller nyere). Navnet og logoet hører ikke med til licensen. Baymow er ikke lavet af Apple.</p>
     <ul class="links" role="list">
+      <li><a href="/oversigt">Oversigt</a></li>
       <li><a href="https://github.com/JensPhillip/baymow">Kode</a></li>
       <li><a href="https://github.com/JensPhillip/baymow/blob/main/LICENSE">Licens</a></li>
       <li><a href="https://github.com/JensPhillip/baymow/blob/main/docs/LICENSER.md">Andres licenser</a></li>

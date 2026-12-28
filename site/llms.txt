@@ -1,0 +1,29 @@
+# Baymow
+
+> Baymow er en gratis app til Mac, der læser markeret tekst højt. Den er lavet til mennesker med ordblindhed og har fokus på dansk. Markér en tekst, tryk på control, option og S, og lyt. Koden er åben (GPL-3.0 eller nyere).
+
+Baymow er en prøveudgave. Den er ikke færdig, og den kan have fejl. Apple har ikke kontrolleret den, så Macen siger nej, første gang man åbner den. Vejledningen til at hente viser, hvad man gør.
+
+- Krav: macOS 14 eller nyere på en Mac med M1 eller nyere. Findes ikke til Windows, iPhone eller iPad.
+- Tal, datoer, beløb og forkortelser læses, som man siger dem: "kl. 14.30" bliver til "klokken fjorten tredive".
+- Ordet kan blive gult, mens det læses.
+- Tekst fra skærmen: træk en firkant om tekst i et billede. Kræver macOS 15.2 eller nyere.
+- Man kan høre den sætning, man lige har skrevet, og få rettet sin stavning.
+- Hjælp til mail er et tilvalg i Apple Mail. Det bruger internet og ens egen nøgle til ChatGPT eller Claude, og man betaler selv firmaet.
+- Eksamenstilstand spærrer for AI og internet. Spørg skolen, hvad man må bruge.
+- Oplæsningen sker på Macen. Teksten bliver ikke gemt. Baymow bruger kun internet, når man selv vælger det.
+
+## Sider
+
+- [Forsiden](https://baymow.com/): prøv funktionerne, og hør stemmerne
+- [Oversigt](https://baymow.com/oversigt): links til det hele
+
+## Hent og hjælp
+
+- [Hent prøveudgaven](https://github.com/JensPhillip/baymow/blob/main/docs/HENT.md): trin for trin
+- [Kode og beskrivelse](https://github.com/JensPhillip/baymow)
+- [Sådan hjælper du](https://github.com/JensPhillip/baymow/blob/main/CONTRIBUTING.md): også uden at kunne kode
+
+## In English
+
+Baymow is a free, open-source macOS app that reads selected text aloud. It is made for people with dyslexia and focuses on Danish, with English support. It requires macOS 14 or later on Apple Silicon. A test build is available; it is not notarized by Apple. Reading aloud happens on the Mac.

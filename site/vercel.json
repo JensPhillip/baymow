@@ -1,5 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     { "source": "/", "has": [{ "type": "host", "value": "www.baymow.com" }], "destination": "https://baymow.com/", "permanent": true },
     { "source": "/:sti*", "has": [{ "type": "host", "value": "www.baymow.com" }], "destination": "https://baymow.com/:sti*", "permanent": true }

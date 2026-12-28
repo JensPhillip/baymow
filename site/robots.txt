@@ -1,0 +1,7 @@
+# Alle må læse og vise hele baymow.com: søgemaskiner (fx Googlebot og Bingbot) og AI-tjenester
+# (fx OAI-SearchBot og GPTBot fra ChatGPT, Claude-SearchBot og ClaudeBot fra Claude, PerplexityBot).
+# Reglen gælder også dem, der ikke er nævnt.
+User-agent: *
+Allow: /
+
+Sitemap: https://baymow.com/sitemap.xml

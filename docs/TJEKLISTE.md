@@ -1,6 +1,20 @@
 # Tjekliste: det, du skal teste eller beslutte
 
-Opdateret 27. december 2026.
+Opdateret 28. december 2026.
+
+## Bliv fundet på nettet (AP-100)
+Først når den nye udgave af hjemmesiden er lagt ud.
+- [ ] Åbn https://baymow.com/oversigt. Er det let at finde det, du leder efter?
+- [ ] **Google:** gå til https://search.google.com/search-console, og log ind med din Google-konto.
+  1. Vælg **Domæne**, og skriv `baymow.com`.
+  2. Google viser en kode, der begynder med `google-site-verification`. Kopiér den.
+  3. Åbn Vercel → Domains → baymow.com. Tilføj en DNS-post af typen **TXT**, og sæt koden ind som værdi. Lad navnet være tomt.
+  4. Gå tilbage til Google, og tryk **Bekræft**. Der kan gå lidt tid, før det virker.
+  5. Vælg **Sitemaps**, skriv `https://baymow.com/sitemap.xml`, og tryk **Send**.
+  6. Skriv `https://baymow.com/` i feltet øverst, og bed Google om at indeksere siden.
+  7. Se efter i indstillingerne, at siden er med i Googles AI-svar ("Search generative AI features").
+- [ ] **Bing:** gå til https://www.bing.com/webmasters, og vælg at hente siden fra Google Search Console.
+- [ ] Vent et par uger. Søg på "baymow". Kommer siden frem?
 
 ## Du bestemmer selv (AP-98)
 - [x] Det er let nok at vælge præcis det, man vil have (27. december).
