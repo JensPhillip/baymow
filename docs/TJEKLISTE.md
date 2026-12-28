@@ -2,6 +2,10 @@
 
 Opdateret 28. december 2026.
 
+## Godkendt: De to nye sider (AP-101)
+- [x] Siderne Hent og Spørgsmål og svar må komme på nettet (28. december).
+- [ ] Åbn https://baymow.com i Safari, og tryk **Hent prøveudgaven**. Ser den nye side rigtig ud?
+
 ## Bliv fundet på nettet (AP-100)
 Den nye udgave af hjemmesiden er på nettet siden 28. december.
 - [ ] Åbn https://baymow.com/oversigt. Er det let at finde det, du leder efter?

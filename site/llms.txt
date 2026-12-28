@@ -16,11 +16,12 @@ Baymow er en prøveudgave. Den er ikke færdig, og den kan have fejl. Apple har 
 ## Sider
 
 - [Forsiden](https://baymow.com/): prøv funktionerne, og hør stemmerne
+- [Spørgsmål og svar](https://baymow.com/spoergsmaal): korte svar om pris, skole, eksamen og privatliv
+- [Hent prøveudgaven](https://baymow.com/hent): trin for trin
 - [Oversigt](https://baymow.com/oversigt): links til det hele
 
-## Hent og hjælp
+## Kode og hjælp
 
-- [Hent prøveudgaven](https://github.com/JensPhillip/baymow/blob/main/docs/HENT.md): trin for trin
 - [Kode og beskrivelse](https://github.com/JensPhillip/baymow)
 - [Sådan hjælper du](https://github.com/JensPhillip/baymow/blob/main/CONTRIBUTING.md): også uden at kunne kode
 
