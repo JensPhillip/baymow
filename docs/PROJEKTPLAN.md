@@ -481,7 +481,7 @@ intet under Kerne, må pakken ikke ændre kernefiler.
 | AP-97 | Gåsen og et diskret ikon i appen: menulinje, Dock, knapper og velkomst, med et valg i Baymow | 6 | Udfører + bruger | AP-96 | Færdig (brugeren har set, at ikonerne skifter rigtigt, 27. december 2026; valget er lavet om i AP-98) |
 | AP-98 | Brugeren bestemmer selv: eget trin til ikonet i velkomsten, Funktioner og Ikon under Indstillinger, alle dele kan slås frit til og fra, og Skole, Studie og Arbejde er kun eksempler | 6 | Udfører + bruger | AP-87, AP-97 | Færdig (godkendt af brugeren 27. december 2026) |
 | AP-99 | Prøveudgave 0.2.0 med gåsen og de frie valg, og hjemmesiden følger med | 6 | Udfører + bruger | AP-94, AP-98 | Afventer bruger (prøves på en anden Mac) |
-| AP-100 | baymow.com skal kunne findes: sitemap.xml med fast fremgangsmåde, siden Oversigt, robots.txt, llms.txt, fakta til søgemaskiner og besked til Bing ved udgivelse | 6 | Udfører + bruger | AP-96 | Afventer bruger (ja til udgivelse, og tilmelding hos Google) |
+| AP-100 | baymow.com skal kunne findes: sitemap.xml med fast fremgangsmåde, siden Oversigt, robots.txt, llms.txt, fakta til søgemaskiner og besked til Bing ved udgivelse | 6 | Udfører + bruger | AP-96 | Afventer bruger (på nettet 28. december 2026 efter brugerens ja; tilmelding hos Google mangler) |
 | AP-91 | Flere end Mac: prøv Chromebooks og Edges egen oplæsning, før der vælges mellem en side med tekst, en udvidelse til browseren og en Windows-app | 6 | Bruger, så udfører | AP-89 | Ikke startet |
 | AP-52 | Developer ID, notarisering og DMG | 5 | Udfører + bruger | AP-50, B9 | Forberedt: DMG og README; afventer certifikat, app-id og kodearkiv |
 

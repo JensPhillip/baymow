@@ -7,8 +7,8 @@ Sidst opdateret: 2026-12-28 af udfører (Claude Opus 5.6).
 
 - **AP-100 baymow.com skal kunne findes (brugerens ønske 28. december):** sitemap.xml, siden Oversigt, robots.txt (alle må læse siden, også
   AI-tjenester), llms.txt og fakta til søgemaskiner. Ordet "ordblindhed" stod ikke i den danske tekst på forsiden; nu gør det. Er en side ændret eller ny,
-  så kør `./Scripts/lav-sitemap.sh`; `udgiv-side.sh` stopper, hvis listen er forældet, og giver Bing og andre besked. Bygget og prøvet på
-  udviklerens Mac. Ikke udgivet: afventer brugerens ja og tilmelding hos Google (`TJEKLISTE.md`). Se `afleveringer/AP-100.md`.
+  så kør `./Scripts/lav-sitemap.sh`; `udgiv-side.sh` stopper, hvis listen er forældet, og giver Bing og andre besked. Udgivet
+  28. december efter brugerens ja og kontrolleret på baymow.com. Afventer, at brugeren tilmelder siden hos Google (`TJEKLISTE.md`). Se `afleveringer/AP-100.md`.
 - **AP-87 Kun det, du skal bruge (26. december):** afløst af AP-98. Tilbage er, at Stavning, Mail, AI og nøgler og genvejene kun vises,
   når de bruges, og at eksamenstilstand står øverst i menulinjen, når den er til.
 - **AP-88 Bedre stemmer:** lytteside med 11 nye danske stemmer ved siden af Sara (`tools/lytteprove/nye-stemmer.html`).
