@@ -7,7 +7,7 @@ Sidst opdateret: 2026-12-28 af udfører (Claude Opus 5.6).
 
 - **AP-101 To nye sider på hjemmesiden (brugerens ja 28. december):** `site/hent.html` (vejledningen fra `HENT.md`) og `site/spoergsmaal.html`
   (otte spørgsmål med korte svar). Hent-knappen på forsiden åbner nu `/hent`. Vejledningen til at hente står både i `HENT.md` og
-  `site/hent.html`: ændres den ene, skal den anden også. Se `afleveringer/AP-101.md`.
+  `site/hent.html`: ændres den ene, skal den anden også. Udgivet og kontrolleret på baymow.com. Se `afleveringer/AP-101.md`.
 - **AP-100 baymow.com skal kunne findes (brugerens ønske 28. december):** sitemap.xml, siden Oversigt, robots.txt (alle må læse siden, også
   AI-tjenester), llms.txt og fakta til søgemaskiner. Ordet "ordblindhed" stod ikke i den danske tekst på forsiden; nu gør det. Er en side ændret eller ny,
   så kør `./Scripts/lav-sitemap.sh`; `udgiv-side.sh` stopper, hvis listen er forældet, og giver Bing og andre besked. Udgivet
