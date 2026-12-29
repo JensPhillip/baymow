@@ -12,11 +12,14 @@
 <meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/img/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/ikon-180.png">
+<script src="/js/start.js"></script>
 <link rel="stylesheet" href="/css/site.css">
+<script src="/js/baymow.js" defer></script>
 </head>
 <body>
 
 <svg class="ikonlager" aria-hidden="true" focusable="false">
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></symbol>
   <symbol id="i-hoer" viewBox="0 0 24 24"><path d="M3.5 9.5v5H7l4.8 4v-13L7 9.5zM15.6 9a4.2 4.2 0 0 1 0 6M18.5 6a8.4 8.4 0 0 1 0 12"/></symbol>
   <symbol id="i-oeje" viewBox="0 0 24 24"><path d="M2.5 12C4.7 8 8.1 6 12 6s7.3 2 9.5 6c-2.2 4-5.6 6-9.5 6s-7.3-2-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
   <symbol id="i-pris" viewBox="0 0 24 24"><path d="M3.5 11.6V5.5c0-1.1.9-2 2-2h6.1c.5 0 1 .2 1.4.6l7.3 7.3c.8.8.8 2 0 2.8l-6.1 6.1c-.8.8-2 .8-2.8 0L4.1 13c-.4-.4-.6-.9-.6-1.4z"/><path d="M8.3 8.3h.01" stroke-width="3.4"/></symbol>
@@ -33,39 +36,47 @@
 </header>
 
 <main class="indre oversigt">
-  <h1>Spørgsmål og svar</h1>
-  <p class="under">Baymow er en gratis app til Mac. Den læser tekst højt og er lavet til mennesker med ordblindhed.</p>
+  <h1><span class="s">Spørgsmål og svar</span></h1>
+  <div class="knapper kun-js">
+    <button type="button" class="knap stor gul" id="hoer-alt" data-laes="alt"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør hele siden</span></button>
+  </div>
+  <p class="under"><span class="s">Baymow er en gratis app til Mac.</span> <span class="s">Den læser tekst højt og er lavet til mennesker med ordblindhed.</span></p>
 
   <!-- Svarene må kun sige det, der står i README.md, docs/HENT.md, docs/TEKNISK-VURDERING.md eller på forsiden -->
   <ul class="punkter sporgsmaal" role="list">
-    <li><span class="flise orange"><svg class="ikon" aria-hidden="true"><use href="#i-hoer"/></svg></span><h2>Hvordan får jeg min Mac til at læse dansk tekst højt?</h2>
-      <p>Markér en tekst. Tryk på tasterne control, option og S. Så læser Baymow teksten højt. Det virker i næsten alle programmer, også Safari, Mail, Word og PDF’er.</p></li>
-    <li><span class="flise lilla"><svg class="ikon" aria-hidden="true"><use href="#i-oeje"/></svg></span><h2>Kan min Mac ikke selv læse højt?</h2>
-      <p>Jo. Din Mac kan selv læse markeret tekst højt. Baymow samler flere ting ét sted. Du kan følge med i teksten, få læst tekst i billeder og høre det, du selv har skrevet. Du vælger selv, hvad du vil bruge.</p></li>
-    <li><span class="flise blaa"><svg class="ikon" aria-hidden="true"><use href="#i-pris"/></svg></span><h2>Hvad koster Baymow?</h2>
-      <p>Baymow er gratis. Du kan vælge at få hjælp fra ChatGPT eller Claude til mail og stavning. Så betaler du selv det firma.</p></li>
-    <li><span class="flise graa"><svg class="ikon" aria-hidden="true"><use href="#i-mac"/></svg></span><h2>Virker Baymow på Windows, iPad eller iPhone?</h2>
-      <p>Nej, kun på Mac. Du skal bruge en Mac med M1 eller nyere og <span class="hel">macOS 14</span> eller nyere.</p></li>
-    <li><span class="flise roed"><svg class="ikon" aria-hidden="true"><use href="#i-hue"/></svg></span><h2>Må man bruge Baymow i skolen og til eksamen?</h2>
-      <p>Spørg skolen, hvad du må bruge. Er det skolens Mac, så spørg også, før du henter Baymow. Du kan slå eksamenstilstand til. Så spærrer Baymow for AI og internet, men den læser stadig op. Du kan selv tillade AI og internet igen.</p></li>
-    <li><span class="flise groen"><svg class="ikon" aria-hidden="true"><use href="#i-laas"/></svg></span><h2>Gemmer Baymow det, jeg får læst op?</h2>
-      <p>Nej. Baymow læser op på din Mac. Teksten bliver ikke gemt og ikke sendt nogen steder hen. Vælger du hjælp til mail eller stavning via internet, bliver den tekst sendt til ChatGPT eller Claude. <a href="/#privatliv">Læs mere om privatliv</a></p></li>
-    <li><span class="flise cyan"><svg class="ikon" aria-hidden="true"><use href="#i-firkant"/></svg></span><h2>Kan Baymow læse tekst i et billede?</h2>
-      <p>Ja. Tryk på tasterne control, option og T. Træk en firkant om teksten. Det kræver <span class="hel">macOS 15.2</span> eller nyere.</p></li>
-    <li><span class="flise teal"><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg></span><h2>Kan Baymow hjælpe mig med at skrive?</h2>
-      <p>Ja. Du kan høre den sætning, du lige har skrevet. Du kan også få forslag til at rette din stavning. Baymow kan tage fejl, så du vælger selv, om du vil bruge forslaget.</p></li>
+    <li><span class="flise orange"><svg class="ikon" aria-hidden="true"><use href="#i-hoer"/></svg></span><h2><span class="s">Hvordan får jeg min Mac til at læse dansk tekst højt?</span></h2>
+      <p><span class="s">Markér en tekst.</span> <span class="s">Tryk på tasterne control, option og S.</span> <span class="s">Så læser Baymow teksten højt.</span> <span class="s">Det virker i næsten alle programmer, også Safari, Mail, Word og <span data-say="P D F’er">PDF’er</span>.</span></p></li>
+    <li><span class="flise lilla"><svg class="ikon" aria-hidden="true"><use href="#i-oeje"/></svg></span><h2><span class="s">Kan min Mac ikke selv læse højt?</span></h2>
+      <p><span class="s">Jo.</span> <span class="s">Din Mac kan selv læse markeret tekst højt.</span> <span class="s">Baymow samler flere ting ét sted.</span> <span class="s">Du kan følge med i teksten, få læst tekst i billeder og høre det, du selv har skrevet.</span> <span class="s">Du vælger selv, hvad du vil bruge.</span></p></li>
+    <li><span class="flise blaa"><svg class="ikon" aria-hidden="true"><use href="#i-pris"/></svg></span><h2><span class="s">Hvad koster Baymow?</span></h2>
+      <p><span class="s">Baymow er gratis.</span> <span class="s">Du kan vælge at få hjælp fra ChatGPT eller Claude til mail og stavning.</span> <span class="s">Så betaler du selv det firma.</span></p></li>
+    <li><span class="flise graa"><svg class="ikon" aria-hidden="true"><use href="#i-mac"/></svg></span><h2><span class="s">Virker Baymow på Windows, iPad eller iPhone?</span></h2>
+      <p><span class="s">Nej, kun på Mac.</span> <span class="s">Du skal bruge en Mac med M1 eller nyere og <span class="hel">macOS 14</span> eller nyere.</span></p></li>
+    <li><span class="flise roed"><svg class="ikon" aria-hidden="true"><use href="#i-hue"/></svg></span><h2><span class="s">Må man bruge Baymow i skolen og til eksamen?</span></h2>
+      <p><span class="s">Spørg skolen, hvad du må bruge.</span> <span class="s">Er det skolens Mac, så spørg også, før du henter Baymow.</span> <span class="s">Du kan slå eksamenstilstand til.</span> <span class="s">Så spærrer Baymow for AI og internet, men den læser stadig op.</span> <span class="s">Du kan selv tillade AI og internet igen.</span></p></li>
+    <li><span class="flise groen"><svg class="ikon" aria-hidden="true"><use href="#i-laas"/></svg></span><h2><span class="s">Gemmer Baymow det, jeg får læst op?</span></h2>
+      <p><span class="s">Nej.</span> <span class="s">Baymow læser op på din Mac.</span> <span class="s">Teksten bliver ikke gemt og ikke sendt nogen steder hen.</span> <span class="s">Vælger du hjælp til mail eller stavning via internet, bliver den tekst sendt til ChatGPT eller Claude.</span> <span class="s"><a href="/#privatliv">Læs mere om privatliv</a></span></p></li>
+    <li><span class="flise cyan"><svg class="ikon" aria-hidden="true"><use href="#i-firkant"/></svg></span><h2><span class="s">Kan Baymow læse tekst i et billede?</span></h2>
+      <p><span class="s">Ja.</span> <span class="s">Tryk på tasterne control, option og T.</span> <span class="s">Træk en firkant om teksten.</span> <span class="s">Det kræver <span class="hel">macOS 15.2</span> eller nyere.</span></p></li>
+    <li><span class="flise teal"><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg></span><h2><span class="s">Kan Baymow hjælpe mig med at skrive?</span></h2>
+      <p><span class="s">Ja.</span> <span class="s">Du kan høre den sætning, du lige har skrevet.</span> <span class="s">Du kan også få forslag til at rette din stavning.</span> <span class="s">Baymow kan tage fejl, så du vælger selv, om du vil bruge forslaget.</span></p></li>
   </ul>
 
   <section aria-labelledby="proev">
-    <h2 id="proev">Vil du prøve Baymow?</h2>
-    <p>Det er en prøveudgave. Den er ikke færdig, og den kan have fejl.</p>
-    <p class="hent"><a class="knap stor" href="/hent"><svg class="ikon" aria-hidden="true"><use href="#i-hent"/></svg>Hent prøveudgaven</a></p>
+    <h2 id="proev"><span class="s">Vil du prøve Baymow?</span></h2>
+    <p><span class="s">Det er en prøveudgave.</span> <span class="s">Den er ikke færdig, og den kan have fejl.</span></p>
+    <p class="hent"><a class="knap stor" href="/hent"><svg class="ikon" aria-hidden="true"><use href="#i-hent"/></svg><span class="s">Hent prøveudgaven</span></a></p>
     <ul class="links under" role="list">
       <li><a href="/">Forsiden</a></li>
       <li><a href="/oversigt">Oversigt</a></li>
     </ul>
   </section>
 </main>
+
+<!-- Som på forsiden: beskeden står ved Stop, og skærmlæseren får den kun ét sted -->
+<p id="lydstatus" class="skjult" role="status"></p>
+<p id="lydbesked" class="kun-js" aria-hidden="true" hidden></p>
+<button type="button" id="stop" class="knap stor kun-js" hidden><svg class="ikon" aria-hidden="true"><use href="#i-stop"/></svg>Stop<span class="boelger" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 
 </body>
 </html>

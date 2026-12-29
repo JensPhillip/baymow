@@ -12,11 +12,16 @@
 <meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/img/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/ikon-180.png">
+<script src="/js/start.js"></script>
 <link rel="stylesheet" href="/css/site.css">
+<script src="/js/baymow.js" defer></script>
 </head>
 <body>
 
 <svg class="ikonlager" aria-hidden="true" focusable="false">
+  <symbol id="i-hoer" viewBox="0 0 24 24"><path d="M3.5 9.5v5H7l4.8 4v-13L7 9.5zM15.6 9a4.2 4.2 0 0 1 0 6M18.5 6a8.4 8.4 0 0 1 0 12"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-oeje" viewBox="0 0 24 24"><path d="M2.5 12C4.7 8 8.1 6 12 6s7.3 2 9.5 6c-2.2 4-5.6 6-9.5 6s-7.3-2-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
   <symbol id="i-hent" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
   <symbol id="i-mac" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="2"/><path d="M2.5 19h19"/></symbol>
   <symbol id="i-taske" viewBox="0 0 24 24"><path d="M6 20.5h12c.8 0 1.5-.7 1.5-1.5v-7.5a7.5 7.5 0 0 0-15 0V19c0 .8.7 1.5 1.5 1.5zM9.5 4.3V3.5c0-.8.7-1.5 1.5-1.5h2c.8 0 1.5.7 1.5 1.5v.8M8.5 9.5h7M8 20.5V16c0-.8.7-1.5 1.5-1.5h5c.8 0 1.5.7 1.5 1.5v4.5"/></symbol>
@@ -28,45 +33,49 @@
 
 <!-- Samme vejledning som docs/HENT.md. Ændres den ene, skal den anden også -->
 <main class="indre oversigt">
-  <h1>Hent Baymow</h1>
-  <p class="under">Det er en prøveudgave. Den er ikke færdig, og den kan have fejl.</p>
+  <h1><span class="s">Hent Baymow</span></h1>
+  <div class="knapper kun-js">
+    <button type="button" class="knap stor gul" id="hoer-alt" data-laes="alt"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør hele siden</span></button>
+  </div>
+  <p class="under"><span class="s">Det er en prøveudgave.</span> <span class="s">Den er ikke færdig, og den kan have fejl.</span></p>
   <ul class="loefter" role="list">
-    <li><span class="flise graa"><svg class="ikon" aria-hidden="true"><use href="#i-mac"/></svg></span><p>Du skal bruge en Mac med M1 eller nyere og <span class="hel">macOS 14</span> eller nyere.</p></li>
-    <li><span class="flise groen"><svg class="ikon" aria-hidden="true"><use href="#i-taske"/></svg></span><p>Er det skolens eller arbejdets Mac? Så spørg dem først.</p></li>
+    <li><span class="flise graa"><svg class="ikon" aria-hidden="true"><use href="#i-mac"/></svg></span><p><span class="s">Du skal bruge en Mac med M1 eller nyere og <span class="hel">macOS 14</span> eller nyere.</span></p></li>
+    <li><span class="flise groen"><svg class="ikon" aria-hidden="true"><use href="#i-taske"/></svg></span><p><span class="s">Er det skolens eller arbejdets Mac?</span> <span class="s">Så spørg dem først.</span></p></li>
   </ul>
 
   <section aria-labelledby="trin">
-    <h2 id="trin">Sådan gør du</h2>
+    <h2 id="trin"><span class="s">Sådan gør du</span></h2>
+    <!-- Tallet står i sin egen <span>, ellers farver Safari det ikke gult. Det siges som "Trin 1" -->
     <ol class="punkter" role="list">
-      <li><span class="flise blaa nummer">1</span><h3>Hent filen</h3>
-        <div><p>Filen ligger på GitHub. Hent den øverste fil, der slutter på <strong>.dmg</strong>.</p>
-        <p class="hent"><a class="knap stor" href="https://github.com/JensPhillip/baymow/releases" target="_blank" rel="noopener"><svg class="ikon" aria-hidden="true"><use href="#i-hent"/></svg>Gå til GitHub</a></p>
-        <p class="note">GitHub åbner i en ny fane. Så kan du finde tilbage hertil.</p></div></li>
-      <li><span class="flise blaa nummer">2</span><h3>Læg Baymow i Programmer</h3>
-        <p>Åbn filen. Træk <strong>Baymow</strong> over på <strong>Programmer</strong>.</p></li>
-      <li><span class="flise blaa nummer">3</span><h3>Åbn Baymow</h3>
-        <p>Åbn Baymow i Programmer. Din Mac siger nu nej. Det er, som det skal være. Luk beskeden. Tryk ikke på ”Flyt til papirkurv”.</p></li>
-      <li><span class="flise blaa nummer">4</span><h3>Åbn Systemindstillinger</h3>
-        <p>Vælg <strong>Anonymitet &amp; sikkerhed</strong>.</p></li>
-      <li><span class="flise blaa nummer">5</span><h3>Giv lov</h3>
-        <p>Rul ned til <strong>Sikkerhed</strong>. Tryk på <strong>Åbn alligevel</strong> ud for Baymow. Knappen er der i cirka en time, efter du prøvede at åbne Baymow.</p></li>
-      <li><span class="flise blaa nummer">6</span><h3>Skriv koden til din Mac</h3>
-        <p>Nu åbner Baymow og viser dig resten. Næste gang åbner den som alle andre programmer.</p></li>
+      <li><span class="flise blaa nummer"><span class="s" data-say="Trin 1.">1</span></span><h3><span class="s">Hent filen</span></h3>
+        <div><p><span class="s">Filen ligger på GitHub.</span> <span class="s">Hent den øverste fil, der slutter på <strong>.dmg</strong>.</span></p>
+        <p class="hent"><a class="knap stor" href="https://github.com/JensPhillip/baymow/releases" target="_blank" rel="noopener"><svg class="ikon" aria-hidden="true"><use href="#i-hent"/></svg><span class="s">Gå til GitHub</span></a></p>
+        <p class="note"><span class="s">GitHub åbner i en ny fane.</span> <span class="s">Så kan du finde tilbage hertil.</span></p></div></li>
+      <li><span class="flise blaa nummer"><span class="s" data-say="Trin 2.">2</span></span><h3><span class="s">Læg Baymow i Programmer</span></h3>
+        <p><span class="s">Åbn filen.</span> <span class="s">Træk <strong>Baymow</strong> over på <strong>Programmer</strong>.</span></p></li>
+      <li><span class="flise blaa nummer"><span class="s" data-say="Trin 3.">3</span></span><h3><span class="s">Åbn Baymow</span></h3>
+        <p><span class="s">Åbn Baymow i Programmer.</span> <span class="s">Din Mac siger nu nej.</span> <span class="s">Det er, som det skal være.</span> <span class="s">Luk beskeden.</span> <span class="s">Tryk ikke på ”Flyt til papirkurv”.</span></p></li>
+      <li><span class="flise blaa nummer"><span class="s" data-say="Trin 4.">4</span></span><h3><span class="s">Åbn Systemindstillinger</span></h3>
+        <p><span class="s">Vælg <strong>Anonymitet &amp; sikkerhed</strong>.</span></p></li>
+      <li><span class="flise blaa nummer"><span class="s" data-say="Trin 5.">5</span></span><h3><span class="s">Giv lov</span></h3>
+        <p><span class="s">Rul ned til <strong>Sikkerhed</strong>.</span> <span class="s">Tryk på <strong>Åbn alligevel</strong> ud for Baymow.</span> <span class="s">Knappen er der i cirka en time, efter du prøvede at åbne Baymow.</span></p></li>
+      <li><span class="flise blaa nummer"><span class="s" data-say="Trin 6.">6</span></span><h3><span class="s">Skriv koden til din Mac</span></h3>
+        <p><span class="s">Nu åbner Baymow og viser dig resten.</span> <span class="s">Næste gang åbner den som alle andre programmer.</span></p></li>
     </ol>
   </section>
 
   <section aria-labelledby="hvorfor">
-    <h2 id="hvorfor">Hvorfor siger min Mac nej?</h2>
-    <p>Apple har ikke kontrolleret Baymow. Det kræver et betalt medlemskab, som projektet ikke har endnu.</p>
-    <p class="mere">Apple råder dig til kun at gøre det her med programmer, du stoler på. Det er et godt råd. Du kan <a href="https://github.com/JensPhillip/baymow">se hele koden</a>, og du kan <a href="https://github.com/JensPhillip/baymow#byg-selv">bygge Baymow selv</a>.</p>
-    <p class="mere"><a href="https://support.apple.com/da-dk/guide/mac-help/mh40616/mac">Læs Apples egen vejledning</a></p>
+    <h2 id="hvorfor"><span class="s">Hvorfor siger min Mac nej?</span></h2>
+    <p><span class="s">Apple har ikke kontrolleret Baymow.</span> <span class="s">Det kræver et betalt medlemskab, som projektet ikke har endnu.</span></p>
+    <p class="mere"><span class="s">Apple råder dig til kun at gøre det her med programmer, du stoler på.</span> <span class="s">Det er et godt råd.</span> <span class="s">Du kan <a href="https://github.com/JensPhillip/baymow">se hele koden</a>, og du kan <a href="https://github.com/JensPhillip/baymow#byg-selv">bygge Baymow selv</a>.</span></p>
+    <p class="mere"><span class="s"><a href="https://support.apple.com/da-dk/guide/mac-help/mh40616/mac">Læs Apples egen vejledning</a></span></p>
   </section>
 
   <section aria-labelledby="senere">
-    <h2 id="senere">Når du har Baymow</h2>
-    <details><summary>Der er kommet en ny udgave</summary><p>Hent den nye, og træk den over den gamle. Gør så trin 3 til 6 igen. Åbn til sidst Systemindstillinger. Vælg Anonymitet &amp; sikkerhed og så Tilgængelighed. Fjern Baymow med minus, og tilføj den igen med plus.</p></details>
-    <details><summary>Slet Baymow</summary><p>Træk Baymow fra Programmer til papirkurven.</p></details>
-    <details><summary>Er min fil den rigtige?</summary><p>Ved siden af filen på GitHub ligger dens fingeraftryk. Det slutter på .sha256. Skriv linjen her i programmet Terminal, og se, om de to er ens:<br><code>shasum -a 256 ~/Downloads/Baymow-*.dmg</code></p></details>
+    <h2 id="senere"><span class="s">Når du har Baymow</span></h2>
+    <details><summary><span class="s">Der er kommet en ny udgave</span></summary><p><span class="s">Hent den nye, og træk den over den gamle.</span> <span class="s">Gør så trin 3 til 6 igen.</span> <span class="s">Åbn til sidst Systemindstillinger.</span> <span class="s">Vælg Anonymitet &amp; sikkerhed og så Tilgængelighed.</span> <span class="s">Fjern Baymow med minus, og tilføj den igen med plus.</span></p></details>
+    <details><summary><span class="s">Slet Baymow</span></summary><p><span class="s">Træk Baymow fra Programmer til papirkurven.</span></p></details>
+    <details><summary><span class="s">Er min fil den rigtige?</span></summary><p><span class="s">Ved siden af filen på GitHub ligger dens fingeraftryk.</span> <span class="s">Det slutter på <span data-say="punktum S H A 256">.sha256</span>.</span> <span class="s">Skriv linjen her i programmet Terminal, og se, om de to er ens:</span><br><code>shasum -a 256 ~/Downloads/Baymow-*.dmg</code></p></details>
     <ul class="links under" role="list">
       <li><a href="/spoergsmaal">Spørgsmål og svar</a></li>
       <li><a href="/">Forsiden</a></li>
@@ -74,6 +83,11 @@
     </ul>
   </section>
 </main>
+
+<!-- Som på forsiden: beskeden står ved Stop, og skærmlæseren får den kun ét sted -->
+<p id="lydstatus" class="skjult" role="status"></p>
+<p id="lydbesked" class="kun-js" aria-hidden="true" hidden></p>
+<button type="button" id="stop" class="knap stor kun-js" hidden><svg class="ikon" aria-hidden="true"><use href="#i-stop"/></svg>Stop<span class="boelger" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 
 </body>
 </html>

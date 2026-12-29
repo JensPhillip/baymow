@@ -1,6 +1,8 @@
 // Baymows hjemmeside: Hør-knapper, gult ord, Stop, valg af stemme og eksamenskontakten.
 // Læser kun efter et tryk og kun med en dansk stemme, som ligger på enheden, eller med sidens egen lydprøve.
 // Intet gemmes, og teksten sendes ingen steder. js/proev.js styrer eksemplerne under Funktioner.
+// Undersiderne bruger den samme fil, men har kun "Hør hele siden" og Stop. Pladen, stemmerne, gåsen, eksemplerne og eksamenskontakten
+// findes kun på forsiden, så koden her skal altid tåle, at de mangler.
 (() => {
   'use strict';
 
@@ -43,7 +45,7 @@
   // ---- Sidens dele -----------------------------------------------------------------------------
   const find = v => document.querySelector(v), alle = v => [...document.querySelectorAll(v)];
   const html = document.documentElement, status = find('#lydstatus'), stop = find('#stop'), plade = find('#plade'), besked = find('#lydbesked');
-  const hoer = find('#hoer'), hoerAlt = find('#hoer-alt'), gaas = find('#gaas'), knapper = alle('[data-laes]');
+  const hoerAlt = find('#hoer-alt'), hoer = find('#hoer') || hoerAlt, gaas = find('#gaas'), knapper = alle('[data-laes]');
   const navneskilt = k => k.querySelector('.knap-tekst');
   const skrevet = new Map(knapper.map(k => [k, navneskilt(k)?.textContent]));
   const roligt = matchMedia('(prefers-reduced-motion: reduce)');
@@ -64,10 +66,10 @@
     if (status.dataset.tilstand === navn) return;
     status.dataset.tilstand = navn;
     status.textContent = STATUS[navn];
-    // Kan linjen under Hør ikke ses, står den samme besked ved Stop
+    // Kan linjen under Hør ikke ses, står den samme besked ved Stop. På undersiderne er linjen kun til skærmlæsere
     const kasse = status.getBoundingClientRect(), vigtig = !/^(klar|laeser|slut|stoppet)$/.test(navn);
     besked.textContent = STATUS[navn];
-    besked.hidden = !vigtig || (kasse.top >= 0 && kasse.top + 54 <= innerHeight - 80);
+    besked.hidden = !vigtig || (kasse.height > 1 && kasse.top >= 0 && kasse.top + 54 <= innerHeight - 80);
     clearTimeout(beskedUr);
     beskedUr = setTimeout(() => { besked.hidden = true; }, MS.besked);
   }
@@ -87,6 +89,7 @@
   // Kortene under "Hør stemmerne": hvilke stemmer har browseren, og hvilken læser siden?
   function opdaterStemmer() {
     const fundne = danske(), liste = find('#stemmeliste');
+    if (!liste) return;
     fundne.filter(v => slags(v) === 'anden').slice(0, 2).forEach(v => {
       if (alle('.stemme').some(k => k.dataset.uri === v.voiceURI)) return;
       const kort = liste.lastElementChild.cloneNode(true), knappen = kort.querySelector('button');
@@ -188,7 +191,7 @@
       if (felt.textContent !== tekst) felt.textContent = tekst;
     }
     html.classList.toggle('laeser-linje', knap?.dataset.laes === 'linje');
-    find('#skrivefelt').classList.toggle('laeses', knap?.dataset.laes === 'skrevet');
+    find('#skrivefelt')?.classList.toggle('laeses', knap?.dataset.laes === 'skrevet');
   }
 
   // Stop-knappen forsvinder, når der er stille. Stod fokus på den, flyttes det til den nærmeste Hør-knap.
@@ -205,7 +208,7 @@
   function ryd() {
     if (ytring) { ytring = null; optagelse?.pause(); tale?.cancel(); }
     medScene(() => scene?.taler(false));
-    gaas.classList.remove('taler');
+    gaas?.classList.remove('taler');
     venter = sentKald = ordNu = false;
     ure.forEach(clearTimeout); ure = []; vaekkeure = [];
     mal('saetning'); mal('ord'); aktivtPar();
@@ -249,9 +252,11 @@
     if (koe[i]) aabn(koe[i].closest('.panel'));           // står sætningen under en anden funktion, vises den først
     while (koe[i] && !(synlig(koe[i]) && (tekst = byg(koe[i])).ord.trim())) aabn(koe[++i]?.closest('.panel'));
     if (!koe[i]) return slut('slut');
+    const fold = koe[i].closest('summary')?.parentElement;
+    if (fold?.contains(koe[i + 1])) fold.open = true;     // læses overskriften, foldes afsnittet ud, så resten også kan høres
     const ruller = rul(koe[i]);
     mal('ord'); mal('saetning', hele(tekst)); aktivtPar(koe[i]);
-    const begynd = () => { medScene(() => scene?.taler(true)); gaas.classList.toggle('taler', afsnit === gaas); medOptagelse ? spil(tekst, i) : udenLyd ? vis(tekst, i) : sig(tekst, i); };
+    const begynd = () => { medScene(() => scene?.taler(true)); gaas?.classList.toggle('taler', afsnit === gaas); medOptagelse ? spil(tekst, i) : udenLyd ? vis(tekst, i) : sig(tekst, i); };
     if (ruller && i) ur(begynd, MS.rul); else begynd();   // den første sætning skal siges direkte i trykket
   }
 
@@ -397,13 +402,15 @@
   // ---- Pladen ----------------------------------------------------------------------------------
   let scene = null;
   function medScene(f) {                                  // siden virker også, når scenen mangler eller fejler
-    try { f(); } catch { scene = null; plade.classList.remove('har-3d'); }
+    try { f(); } catch { scene = null; plade?.classList.remove('har-3d'); }
   }
   function trykPladen() {
+    if (!plade) return;
     plade.dataset.billede = 'lyd';
     medScene(() => scene?.tryk());
   }
   function startScene() {
+    if (!plade) return;
     medScene(() => {
       scene = window.BaymowScene?.start(plade) || null;
       if (plade.dataset.billede === 'lyd') scene?.tilLyd();
@@ -451,7 +458,7 @@
 
   // ---- Eksamenskontakten -----------------------------------------------------------------------
   const kontakt = find('#eksamen-kontakt');
-  kontakt.addEventListener('click', e => {
+  kontakt?.addEventListener('click', e => {
     if (e.detail > 1) return;
     const til = kontakt.getAttribute('aria-checked') !== 'true';
     kontakt.setAttribute('aria-checked', til);
@@ -461,7 +468,7 @@
   });
 
   // ---- Start: gør klar, men sig ingenting ------------------------------------------------------
-  plade.dataset.billede = 'tekst';
+  if (plade) plade.dataset.billede = 'tekst';
   findStemme();
   opdaterKnapper();
   opdaterStemmer();

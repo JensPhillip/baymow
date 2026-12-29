@@ -12,11 +12,15 @@
 <meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/img/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/ikon-180.png">
+<script src="/js/start.js"></script>
 <link rel="stylesheet" href="/css/site.css">
+<script src="/js/baymow.js" defer></script>
 </head>
 <body>
 
 <svg class="ikonlager" aria-hidden="true" focusable="false">
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-oeje" viewBox="0 0 24 24"><path d="M2.5 12C4.7 8 8.1 6 12 6s7.3 2 9.5 6c-2.2 4-5.6 6-9.5 6s-7.3-2-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
   <symbol id="i-hoer" viewBox="0 0 24 24"><path d="M3.5 9.5v5H7l4.8 4v-13L7 9.5zM15.6 9a4.2 4.2 0 0 1 0 6M18.5 6a8.4 8.4 0 0 1 0 12"/></symbol>
   <symbol id="i-tal" viewBox="0 0 24 24"><path d="M9.5 4L7.5 20M16.5 4l-2 16M4 9h16.5M3.5 15H20"/></symbol>
   <symbol id="i-ja" viewBox="0 0 24 24"><path d="M4.5 12.8l5 5 10-11"/></symbol>
@@ -38,33 +42,41 @@
 
 <!-- Får hjemmesiden en ny side, skal den have et punkt her. Scripts/lav-sitemap.sh siger til, hvis den mangler -->
 <main class="indre oversigt">
-  <h1>Oversigt</h1>
+  <h1><span class="s">Oversigt</span></h1>
+  <div class="knapper kun-js">
+    <button type="button" class="knap stor gul" id="hoer-alt" data-laes="alt"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør hele siden</span></button>
+  </div>
   <section aria-labelledby="paa-siden">
-    <h2 id="paa-siden">På baymow.com</h2>
+    <h2 id="paa-siden"><span class="s">På baymow.com</span></h2>
     <ul class="loefter" role="list">
-      <li><span class="flise orange"><svg class="ikon" aria-hidden="true"><use href="#i-hoer"/></svg></span><p><a href="/">Hør, hvad Baymow er</a></p></li>
-      <li><span class="flise lilla"><svg class="ikon" aria-hidden="true"><use href="#i-tal"/></svg></span><p><a href="/#tal">Tal og forkortelser</a></p></li>
-      <li><span class="flise groen"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg></span><p><a href="/#funktioner">Det, Baymow kan</a></p></li>
-      <li><span class="flise orange"><svg class="ikon" aria-hidden="true"><use href="#i-stemme"/></svg></span><p><a href="/#stemmer">Hør stemmerne</a></p></li>
-      <li><span class="flise roed"><svg class="ikon" aria-hidden="true"><use href="#i-hue"/></svg></span><p><a href="/#eksamen">Eksamen</a></p></li>
-      <li><span class="flise groen"><svg class="ikon" aria-hidden="true"><use href="#i-laas"/></svg></span><p><a href="/#privatliv">Privatliv</a></p></li>
-      <li><span class="flise indigo"><svg class="ikon" aria-hidden="true"><use href="#i-gaas"/></svg></span><p><a href="/#gaas">Hvorfor en gås?</a></p></li>
-      <li><span class="flise cyan"><svg class="ikon" aria-hidden="true"><use href="#i-haender"/></svg></span><p><a href="/#hjaelp">Hjælp os</a></p></li>
-      <li><span class="flise blaa"><svg class="ikon" aria-hidden="true"><use href="#i-hent"/></svg></span><p><a href="/hent">Hent prøveudgaven</a></p></li>
-      <li><span class="flise lilla"><svg class="ikon" aria-hidden="true"><use href="#i-svar"/></svg></span><p><a href="/spoergsmaal">Spørgsmål og svar</a></p></li>
+      <li><span class="flise orange"><svg class="ikon" aria-hidden="true"><use href="#i-hoer"/></svg></span><p><span class="s"><a href="/">Hør, hvad Baymow er</a></span></p></li>
+      <li><span class="flise lilla"><svg class="ikon" aria-hidden="true"><use href="#i-tal"/></svg></span><p><span class="s"><a href="/#tal">Tal og forkortelser</a></span></p></li>
+      <li><span class="flise groen"><svg class="ikon" aria-hidden="true"><use href="#i-ja"/></svg></span><p><span class="s"><a href="/#funktioner">Det, Baymow kan</a></span></p></li>
+      <li><span class="flise orange"><svg class="ikon" aria-hidden="true"><use href="#i-stemme"/></svg></span><p><span class="s"><a href="/#stemmer">Hør stemmerne</a></span></p></li>
+      <li><span class="flise roed"><svg class="ikon" aria-hidden="true"><use href="#i-hue"/></svg></span><p><span class="s"><a href="/#eksamen">Eksamen</a></span></p></li>
+      <li><span class="flise groen"><svg class="ikon" aria-hidden="true"><use href="#i-laas"/></svg></span><p><span class="s"><a href="/#privatliv">Privatliv</a></span></p></li>
+      <li><span class="flise indigo"><svg class="ikon" aria-hidden="true"><use href="#i-gaas"/></svg></span><p><span class="s"><a href="/#gaas">Hvorfor en gås?</a></span></p></li>
+      <li><span class="flise cyan"><svg class="ikon" aria-hidden="true"><use href="#i-haender"/></svg></span><p><span class="s"><a href="/#hjaelp">Hjælp os</a></span></p></li>
+      <li><span class="flise blaa"><svg class="ikon" aria-hidden="true"><use href="#i-hent"/></svg></span><p><span class="s"><a href="/hent">Hent prøveudgaven</a></span></p></li>
+      <li><span class="flise lilla"><svg class="ikon" aria-hidden="true"><use href="#i-svar"/></svg></span><p><span class="s"><a href="/spoergsmaal">Spørgsmål og svar</a></span></p></li>
     </ul>
   </section>
   <section aria-labelledby="paa-github">
-    <h2 id="paa-github">På GitHub</h2>
-    <p>Her ligger appen og koden.</p>
+    <h2 id="paa-github"><span class="s">På GitHub</span></h2>
+    <p><span class="s">Her ligger appen og koden.</span></p>
     <ul class="loefter" role="list">
-      <li><span class="flise teal"><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg></span><p><a href="https://github.com/JensPhillip/baymow/issues/new?template=fejl.yml">Meld en fejl</a></p></li>
-      <li><span class="flise orange"><svg class="ikon" aria-hidden="true"><use href="#i-paere"/></svg></span><p><a href="https://github.com/JensPhillip/baymow/issues/new?template=ide.yml">Fortæl din idé</a></p></li>
-      <li><span class="flise cyan"><svg class="ikon" aria-hidden="true"><use href="#i-haender"/></svg></span><p><a href="https://github.com/JensPhillip/baymow/blob/main/CONTRIBUTING.md">Sådan hjælper du</a></p></li>
-      <li><span class="flise graa"><svg class="ikon" aria-hidden="true"><use href="#i-kode"/></svg></span><p><a href="https://github.com/JensPhillip/baymow">Se koden</a></p></li>
+      <li><span class="flise teal"><svg class="ikon" aria-hidden="true"><use href="#i-stavning"/></svg></span><p><span class="s"><a href="https://github.com/JensPhillip/baymow/issues/new?template=fejl.yml">Meld en fejl</a></span></p></li>
+      <li><span class="flise orange"><svg class="ikon" aria-hidden="true"><use href="#i-paere"/></svg></span><p><span class="s"><a href="https://github.com/JensPhillip/baymow/issues/new?template=ide.yml">Fortæl din idé</a></span></p></li>
+      <li><span class="flise cyan"><svg class="ikon" aria-hidden="true"><use href="#i-haender"/></svg></span><p><span class="s"><a href="https://github.com/JensPhillip/baymow/blob/main/CONTRIBUTING.md">Sådan hjælper du</a></span></p></li>
+      <li><span class="flise graa"><svg class="ikon" aria-hidden="true"><use href="#i-kode"/></svg></span><p><span class="s"><a href="https://github.com/JensPhillip/baymow">Se koden</a></span></p></li>
     </ul>
   </section>
 </main>
+
+<!-- Som på forsiden: beskeden står ved Stop, og skærmlæseren får den kun ét sted -->
+<p id="lydstatus" class="skjult" role="status"></p>
+<p id="lydbesked" class="kun-js" aria-hidden="true" hidden></p>
+<button type="button" id="stop" class="knap stor kun-js" hidden><svg class="ikon" aria-hidden="true"><use href="#i-stop"/></svg>Stop<span class="boelger" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 
 </body>
 </html>

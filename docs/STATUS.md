@@ -1,10 +1,13 @@
 # Status
 
 Opdateres af den, der sidst har arbejdet på projektet. Kort og faktuelt.
-Sidst opdateret: 2026-12-28 af udfører (Claude Opus 5.6).
+Sidst opdateret: 2026-12-29 af udfører (Claude Opus 5.6).
 
 ## Lige nu
 
+- **AP-102 Undersiderne kan læses højt (brugerens ja 29. december):** Oversigt, Hent og Spørgsmål og svar har fået "Hør hele siden" og Stop. De bruger
+  `site/js/baymow.js` ligesom forsiden; den tåler nu, at forsidens dele mangler.
+  Ny tekst på en underside skal stå i `<span class="s">`, ellers bliver den ikke læst. Se `afleveringer/AP-102.md`.
 - **AP-101 To nye sider på hjemmesiden (brugerens ja 28. december):** `site/hent.html` (vejledningen fra `HENT.md`) og `site/spoergsmaal.html`
   (otte spørgsmål med korte svar). Hent-knappen på forsiden åbner nu `/hent`. Vejledningen til at hente står både i `HENT.md` og
   `site/hent.html`: ændres den ene, skal den anden også. Udgivet og kontrolleret på baymow.com. Se `afleveringer/AP-101.md`.

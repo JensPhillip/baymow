@@ -1,6 +1,10 @@
 # Tjekliste: det, du skal teste eller beslutte
 
-Opdateret 28. december 2026.
+Opdateret 29. december 2026.
+
+## Godkendt: Undersiderne kan læses højt (AP-102)
+- [x] Hør-knapperne må komme på nettet (29. december).
+- [ ] Åbn https://baymow.com/hent i Safari, og tryk **Hør hele siden**. Lyder det rigtigt dér?
 
 ## Godkendt: De to nye sider (AP-101)
 - [x] Siderne Hent og Spørgsmål og svar må komme på nettet (28. december).
