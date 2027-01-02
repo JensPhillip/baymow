@@ -2,6 +2,9 @@
 
 Opdateret 2. januar 2027.
 
+## Forsiden linker til de andre sider (AP-107)
+- [ ] Se udkastet til forsiden. Må det komme på nettet?
+
 ## Flere stemmer fra hjemmesiden (AP-105 og AP-106)
 Freja og Søren er allerede på din Mac. Siden er på nettet: https://baymow.com/stemmer
 - [x] Stemmefilen må ligge på GitHub (2. januar).

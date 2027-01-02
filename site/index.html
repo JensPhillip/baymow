@@ -66,6 +66,8 @@
   <symbol id="i-maerke" viewBox="0 0 100 100"><rect width="100" height="100" rx="22.5" fill="#17264A" class="maerkebund"/><g transform="translate(10 10) scale(0.8)" stroke="none"><path d="M46.19 23.00C46.19 37.58 37.93 48.11 27.40 52.16L24.16 45.68C30.64 42.44 33.88 38.39 34.53 33.61A10.692 10.692 0 1 1 46.19 23.00ZM78.19 23.00C78.19 37.58 69.93 48.11 59.40 52.16L56.16 45.68C62.64 42.44 65.88 38.39 66.53 33.61A10.692 10.692 0 1 1 78.19 23.00Z" fill="#fff"/><path d="M50 53C56 53 60 58.500 66 60.800C72.500 63.300 80.500 60.500 83 65.500C85 78.500 68.500 87.500 50 87.500C31.500 87.500 15 78.500 17 65.500C19.500 60.500 27.500 63.300 34 60.800C40 58.500 44 53 50 53Z" fill="#F58A2B"/></g></symbol>
   <symbol id="i-hoer" viewBox="0 0 24 24"><path d="M3.5 9.5v5H7l4.8 4v-13L7 9.5zM15.6 9a4.2 4.2 0 0 1 0 6M18.5 6a8.4 8.4 0 0 1 0 12"/></symbol>
   <symbol id="i-hent" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-stemme" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-svar" viewBox="0 0 24 24"><path d="M5.5 4h13c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2h-6l-4.5 3.5V17H5.5c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M9.7 8.8a2.4 2.4 0 1 1 3.3 2.2c-.7.3-1 .7-1 1.3"/><path d="M12 14.3h.01" stroke-width="2.8"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></symbol>
   <symbol id="i-oeje" viewBox="0 0 24 24"><path d="M2.5 12C4.7 8 8.1 6 12 6s7.3 2 9.5 6c-2.2 4-5.6 6-9.5 6s-7.3-2-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
   <symbol id="i-firkant" viewBox="0 0 24 24"><path d="M4 8V6c0-1.1.9-2 2-2h2M16 4h2c1.1 0 2 .9 2 2v2M20 16v2c0 1.1-.9 2-2 2h-2M8 20H6c-1.1 0-2-.9-2-2v-2M8.5 10h7M8.5 14h4"/></symbol>
@@ -316,6 +318,8 @@
     </li>
   </ul>
   <p class="under"><span class="s">Hver browser har sine egne stemmer.</span> <span class="s">Derfor lyder siden ikke ens alle steder.</span> <span class="s">I Baymow vælger du selv stemmen.</span> <span class="s">Engelske ord kan lyde forkert.</span></p>
+  <p class="under"><span class="s">Du kan også tilføje flere stemmer til Baymow.</span></p>
+  <p class="hent"><a class="knap stor" href="/stemmer"><svg class="ikon" aria-hidden="true"><use href="#i-stemme"/></svg><span class="s">Flere stemmer</span></a></p>
 </section>
 
 <section id="eksamen" class="indre" data-for="skole studie">
@@ -326,7 +330,7 @@
     <button type="button" class="knap rund hoer kun-js" data-laes="afsnit" aria-label="Hør afsnittet: Skal du til eksamen?"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
   </div>
       <p><span class="s">Slå eksamenstilstand til.</span> <span class="s">Så spærrer Baymow for AI og internet.</span> <span class="s">Læs op virker stadig.</span></p>
-      <p class="mere"><span class="s">Du kan selv tillade AI og internet igen.</span> <span class="s">Spørg din skole, hvad du må bruge.</span></p>
+      <p class="mere"><span class="s">Du kan selv tillade AI og internet igen.</span> <span class="s">Spørg din skole, hvad du må bruge.</span> <span class="s"><a href="/spoergsmaal">Se spørgsmål og svar</a></span></p>
     </div>
     <div class="kort-flade proeve-kort">
       <button type="button" id="eksamen-kontakt" class="kun-js" role="switch" aria-checked="false" aria-label="Eksamenstilstand"><span class="flise roed"><svg class="ikon" aria-hidden="true"><use href="#i-hue"/></svg></span><span class="kontakt-navn s"><span data-say="Eksamenstilstand er slået fra.">Eksamens&shy;tilstand</span></span><span class="kontakt-hoejre"><span class="kontakt-ord" aria-hidden="true">Fra</span><span class="kontakt-spor"><span class="kontakt-knop"></span></span></span></button>
@@ -353,6 +357,21 @@
   </ul>
   <p class="under"><span class="s">Vælger du hjælp til mail, bliver mailen sendt ud af din Mac.</span></p>
   <details><summary>Godt at vide</summary><p><span class="s">I nogle programmer kopierer Baymow teksten et kort øjeblik.</span> <span class="s">Har du et program, der gemmer alt, du kopierer?</span> <span class="s">Så kan det nå at gemme teksten.</span> <span class="s">Retter du stavning via internet, bliver teksten sendt til ChatGPT eller Claude.</span></p></details>
+</section>
+
+<!-- Kommer der en ny side, skal den have en knap her eller et link et andet sted på forsiden -->
+<section id="videre" class="indre">
+  <div class="hoved">
+    <h2><span class="s">Vil du prøve Baymow?</span></h2>
+    <button type="button" class="knap rund hoer kun-js" data-laes="afsnit" aria-label="Hør afsnittet: Vil du prøve Baymow?"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør</span></button>
+  </div>
+  <p><span class="s">Hent den nu, eller læs lidt mere først.</span></p>
+  <ul class="taster" role="list">
+    <li><a class="tast" href="/hent"><svg class="ikon" aria-hidden="true"><use href="#i-hent"/></svg><span class="s">Hent Baymow</span></a></li>
+    <li><a class="tast" href="/stemmer"><svg class="ikon" aria-hidden="true"><use href="#i-stemme"/></svg><span class="s">Flere stemmer</span></a></li>
+    <li><a class="tast" href="/spoergsmaal"><svg class="ikon" aria-hidden="true"><use href="#i-svar"/></svg><span class="s">Spørgsmål og svar</span></a></li>
+  </ul>
+  <p class="under"><span class="s"><a href="/oversigt">Se alle sider i oversigten</a></span></p>
 </section>
 
 <section id="gaas" class="indre">
