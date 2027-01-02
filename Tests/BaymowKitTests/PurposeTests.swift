@@ -155,7 +155,10 @@ final class PurposeTests: XCTestCase {
         XCTAssertEqual(exceptions(), [.localAI, .voiceDownload])
         purposes.spelling.cloudEnabled = true
         purposes.setAll(true)
+        XCTAssertEqual(exceptions(), ExamFeature.allCases.filter { $0 != .aiVoice }, "AI-stemmer vises først, når der er hentet en")
+        purposes.hasAIVoice = { true }
         XCTAssertEqual(exceptions(), ExamFeature.allCases)
+        purposes.hasAIVoice = { false }
         purposes.setAll(false)
         XCTAssertEqual(exceptions(Set(ExamFeature.allCases)), ExamFeature.allCases, "en tilladt undtagelse vises altid")
     }

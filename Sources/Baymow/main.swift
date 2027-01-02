@@ -39,7 +39,12 @@ MainActor.assumeIsolated {
                                        overrides: !arguments.contains("--no-overrides")))
     }
     if let index = arguments.firstIndex(of: "--install-voice"), arguments.count > index + 1 {
-        exit(DeveloperTools.installVoice(id: arguments[index + 1]))
+        exit(DeveloperTools.installVoice(id: arguments[index + 1], archive: arguments.count > index + 2 ? arguments[index + 2] : nil))
+    }
+    if arguments.contains("--quit-selftest") { exit(DeveloperTools.quitSelfTest(skipPreparation: arguments.contains("uden"))) }
+    if let index = arguments.firstIndex(of: "--synthesize-pack"), arguments.count > index + 3 {
+        exit(DeveloperTools.synthesizePack(voiceID: arguments[index + 1], textFile: arguments[index + 2],
+                                           outputDirectory: arguments[index + 3]))
     }
     if let index = arguments.firstIndex(of: "--synthesize-text"), arguments.count > index + 3 {
         exit(DeveloperTools.synthesizeText(voiceDirectory: arguments[index + 1], textFile: arguments[index + 2],

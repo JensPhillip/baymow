@@ -49,7 +49,7 @@ Alle tasterne kan skiftes.
   dem ("kl. 14.30" → "klokken fjorten tredive"). Oplæsningen kontrolleres med 36 faste testsætninger.
 - **Din tekst bliver på din Mac.** Den tekst, du får læst op, sendes ingen steder hen og gemmes ikke – heller ikke i
   logfiler.
-- **Intet internet uden dit valg.** Baymow bruger kun internettet, når du selv trykker "Hent" på en stemme, eller når
+- **Intet internet uden dit valg.** Baymow bruger kun internettet, når du selv tilføjer en stemme, eller når
   du selv har slået hjælp via internet til (stavning eller mail) med din egen nøgle til ChatGPT eller Claude. Så står
   det tydeligt, hvad der sendes.
 - **Eksamen er eksamen.** Med eksamenstilstand slået til bruger Baymow hverken AI eller internet. Spørg din skole, hvad du må bruge.

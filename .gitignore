@@ -8,6 +8,8 @@ Vendor/piper-da-test/
 # Optagelser af Apples stemmer må ikke offentliggøres. De bliver kun på denne Mac.
 stemmeproever/*apple*
 stemmeproever/engelske-ord/*.wav
+# Lydprøverne fra forsøget med Plapre 4 nano fylder 18 MB og bliver på denne Mac (AP-105)
+stemmeproever/plapre-4-nano*
 # Python-miljøer til stemmetesten
 tools/**/env/
 tools/**/__pycache__/

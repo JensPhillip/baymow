@@ -16,7 +16,7 @@ struct ExamModeSettingsPage: View {
         Section {
             OptionRow(symbol: "graduationcap.fill", color: .red, title: "Eksamenstilstand",
                       subtitle: exam.isOn ? "Slået til: ingen AI og intet internet." : "Spærrer al AI og alt internet i Baymow.",
-                      help: "Når eksamenstilstand er slået til, bruger Baymow hverken AI eller internet. Oplæsning, tekst fra skærmen, skrivehjælp og Macens almindelige stavekontrol virker stadig. Du kan tillade enkelte funktioner nedenfor.",
+                      help: "Når eksamenstilstand er slået til, bruger Baymow hverken AI eller internet. Oplæsning med Macens egne stemmer, tekst fra skærmen, skrivehjælp og Macens almindelige stavekontrol virker stadig. Du kan tillade enkelte funktioner nedenfor.",
                       isOn: Binding(get: { exam.isOn }, set: { on in
                           if on { exam.isOn = true } else { confirmOff = true }
                       }))
@@ -52,7 +52,7 @@ struct ExamModeSettingsPage: View {
         }
 
         Section {
-            ForEach(["Oplæsning", "Tekst fra skærmen", "Skrivehjælp", "Macens almindelige stavekontrol"], id: \.self) { name in
+            ForEach(["Oplæsning med Macens stemmer", "Tekst fra skærmen", "Skrivehjælp", "Macens almindelige stavekontrol"], id: \.self) { name in
                 Label(name, systemImage: "checkmark.circle.fill").foregroundStyle(.green)
             }
         } header: {

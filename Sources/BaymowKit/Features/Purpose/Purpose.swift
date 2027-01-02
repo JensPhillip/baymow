@@ -192,6 +192,9 @@ final class PurposeSettings: ObservableObject {
     /// Er eksamenstilstand slået til, vises siden altid – ellers kunne den ikke slås fra.
     func offersExam(examIsOn: Bool) -> Bool { examIsOn || showsExamPage }
 
+    /// Har brugeren hentet en stemme, der er lavet med AI? Sættes af `AppShell` (AP-105).
+    var hasAIVoice: () -> Bool = { false }
+
     /// En undtagelse i eksamenstilstand vises kun for det, der er slået til.
     func offersException(for feature: ExamFeature) -> Bool {
         switch feature {
@@ -199,6 +202,7 @@ final class PurposeSettings: ObservableObject {
         case .spellingCloud: return spelling.isEnabled && spelling.cloudEnabled
         case .mailReply: return mail.isEnabled
         case .sparring: return mail.sparringEnabled
+        case .aiVoice: return hasAIVoice()
         case .voiceDownload: return true
         }
     }

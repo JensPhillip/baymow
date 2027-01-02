@@ -3,7 +3,22 @@ import CryptoKit
 import Combine
 import BaymowCore
 
-/// En stemme, der kan hentes til appen. Listen er fast og kontrolleret: hver post har en kontrolsum,
+/// En stemme i en pakke, der kan hentes.
+public struct PackVoice: Hashable, Sendable {
+    public let id: String
+    public let name: String
+    /// Det, stemmen siger, når brugeren trykker på "Hør stemmen". Nil = sprogets almindelige prøve.
+    public var sampleText: String?
+}
+
+/// Hvem der har lavet en stemme, og på hvilke vilkår. Vises ved stemmen og i "Om Baymow" (AP-105).
+public struct VoiceCredit: Hashable, Sendable {
+    public let creator: String
+    public let license: String
+    public let url: URL
+}
+
+/// En stemme eller en lille pakke af stemmer, der kan hentes til appen. Listen er fast og kontrolleret: hver post har en kontrolsum,
 /// så appen kun installerer præcis den fil, der er afprøvet.
 public struct DownloadableVoice: Identifiable, Hashable, Sendable {
     public let id: String
@@ -17,6 +32,26 @@ public struct DownloadableVoice: Identifiable, Hashable, Sendable {
     public let licenseNote: String
     /// Har stemmen bestået stemmeporten? Ellers vælges den aldrig automatisk.
     public let isApprovedDefault: Bool
+    /// Stemmerne i pakken, når der er flere end én. Ellers er pakken selv stemmen.
+    public var voices: [PackVoice] = []
+    /// Lavet med AI, og det skal stå ved stemmen. Sådan en stemme følger eksamenstilstand.
+    public var isAI = false
+    /// Kort advarsel, der altid står ved stemmen.
+    public var caution: String?
+    public var credit: VoiceCredit?
+
+    /// Den korte linje ved stemmen, fx "Lavet med AI · Kan lave flere fejl end Sara". Skrevet roligt, men altid synlig.
+    public var note: String? {
+        let parts = [isAI ? "Lavet med AI" : nil, caution].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
+    public var members: [PackVoice] { voices.isEmpty ? [PackVoice(id: id, name: name)] : voices }
+
+    /// Det, en hentet stemme siger om sig selv i en prøve.
+    public static func sampleText(forVoiceID id: String) -> String? {
+        catalog.flatMap(\.members).first { $0.id == id }?.sampleText
+    }
 
     public static let catalog: [DownloadableVoice] = [
         DownloadableVoice(
@@ -31,7 +66,33 @@ public struct DownloadableVoice: Identifiable, Hashable, Sendable {
             licenseNote: "Forsøgsstemme (Piper). Ikke godkendt som standard: brugertest fandt den svær at forstå.",
             isApprovedDefault: false
         ),
+        // Freja og Søren (AP-105). Lavet med `tools/plapre4/`. Et tilvalg: Sara er stadig hovedstemmen (B7).
+        DownloadableVoice(
+            id: "plapre-4-nano",
+            name: "Freja og Søren",
+            language: .danish,
+            locale: "da-DK",
+            engineID: PlapreBackend.engineID,
+            url: URL(string: "https://github.com/JensPhillip/baymow/releases/download/stemmer-1/plapre-4-nano-baymow-1.tar.bz2")!,
+            sha256: "d1ed7453dc2cd11a783f6663df4b642aefb0b9ce172da6da78ebe1522e1ccdf2",
+            sizeMB: 141,
+            licenseNote: "CC BY 4.0. Lavet af syv.ai, bygget på Pocket TTS fra Kyutai. Lavet om af Baymow, så den kan køre på din Mac.",
+            isApprovedDefault: false,
+            voices: [
+                PackVoice(id: "plapre-4-nano-freja", name: "Freja", sampleText: sample("Freja")),
+                PackVoice(id: "plapre-4-nano-soren", name: "Søren", sampleText: sample("Søren")),
+            ],
+            isAI: true,
+            caution: "Kan lave flere fejl end Sara",
+            credit: VoiceCredit(creator: "syv.ai og Kyutai", license: "CC BY 4.0",
+                                url: URL(string: "https://huggingface.co/syvai/plapre-4-nano")!)
+        ),
     ]
+
+    /// Kan man ikke læse mærket ved stemmen, skal man kunne høre det.
+    private static func sample(_ name: String) -> String {
+        "Hej! Jeg hedder \(name). Min stemme er lavet med kunstig intelligens, og jeg kan lave flere fejl end Sara."
+    }
 }
 
 /// Mappen med hentede stemmer: `~/Library/Application Support/Baymow/Voices/<id>/`.
@@ -55,7 +116,7 @@ public struct VoiceStore: Sendable {
 }
 
 /// Henter, kontrollerer, installerer og sletter stemmer. Dette er appens eneste netværksadgang,
-/// og den sker kun, når brugeren selv trykker "Hent".
+/// og den sker kun, når brugeren selv trykker "Tilføj".
 ///
 /// En installation er alt eller intet: arkivet hentes, kontrolleres og pakkes ud i en midlertidig mappe,
 /// som først flyttes på plads, når alt er gået godt. Afbrydes noget, ryddes der op, og brugeren kan prøve igen.

@@ -1,10 +1,16 @@
 # Status
 
 Opdateres af den, der sidst har arbejdet på projektet. Kort og faktuelt.
-Sidst opdateret: 2026-12-29 af udfører (Claude Opus 5.6).
+Sidst opdateret: 2027-01-02 af udfører (Claude Opus 5.6).
 
 ## Lige nu
 
+- **AP-106 Flere stemmer fra hjemmesiden (brugerens ønske 2. januar 2027):** appen viser kun de stemmer, man har, og et link. På
+  baymow.com/stemmer trykker man "Tilføj til Baymow", og Baymow spørger, før den henter. Mærkerne er blevet rolig grå tekst. Siden er lavet, men
+  **ikke på nettet**, og knappen kræver en nyere Baymow end 0.2.0. Rækkefølge: ny prøveudgave først, så hjemmesiden. Se `afleveringer/AP-106.md`.
+- **AP-105 Freja og Søren (brugerens ja 2. januar 2027):** to danske AI-stemmer, man selv tilføjer. De viser skaber og licens og er spærret i
+  eksamenstilstand (`ExamFeature.aiVoice`). Sara er stadig hovedstemmen og vælges aldrig fra automatisk. Stemmefilen ligger i udgivelsen
+  `stemmer-1` på GitHub. Afventer brugerens afprøvning. Se `afleveringer/AP-105.md`.
 - **AP-102 Undersiderne kan læses højt (brugerens ja 29. december):** Oversigt, Hent og Spørgsmål og svar har fået "Hør hele siden" og Stop. De bruger
   `site/js/baymow.js` ligesom forsiden; den tåler nu, at forsidens dele mangler.
   Ny tekst på en underside skal stå i `<span class="s">`, ellers bliver den ikke læst. Udgivet og kontrolleret på baymow.com.
@@ -21,6 +27,10 @@ Sidst opdateret: 2026-12-29 af udfører (Claude Opus 5.6).
 - **AP-88 Bedre stemmer:** lytteside med 11 nye danske stemmer ved siden af Sara (`tools/lytteprove/nye-stemmer.html`).
   Brugeren lyttede 26. december: ingen er bedre end Sara. Intet er hentet. Brugeren overvejer nu stemmer via internettet som et
   alternativ ved siden af Sara (ElevenLabs, Google eller Microsoft) med egen nøgle. Noteret som mulig videreudvikling (I18); nu holder vi os til kernen.
+  **2. januar 2027:** en ny fri dansk stemme, Plapre 4 nano (Freja og Søren), er målt uden for appen. Den består stemmeportens krav 1–3 og gentager ikke ord.
+  Brugeren: bedre at høre på end Sara, men kun lidt. **Sara forbliver hovedstemmen** (brugerens valg). Brugerens idé: stemmer og
+  funktioner, man selv kan hente, med kredit til skaberne (I19). Drøftes. Et forsøg samme dag viste, at Freja og Søren kan køre med Baymows eget
+  stemmebibliotek uden Python (`tools/plapre4/`). Bygget ind i AP-105. Se `TEKNISK-VURDERING.md`.
 - **AP-90 Baymow mod Macens egen oplæsning (målt):** på almindelige sætninger læser Macen lige så rigtigt som Baymow med samme
   stemme (29 mod 27 af 36 uden fejl). På svær tekst (brøker, §, romertal, valuta, links) laver Baymow omkring halvt så mange
   fejl. Sig derfor ikke, at Baymow læser bedre end Macen. Se `TEKNISK-VURDERING.md`.

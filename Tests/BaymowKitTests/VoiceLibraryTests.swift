@@ -24,14 +24,13 @@ final class VoiceLibraryTests: XCTestCase {
     func testRowsShowTypeSizeAndChoice() {
         let rows = VoiceLibrary.rows(for: .danish, installed: [enhancedSara, magnus, compactSara, samantha],
                                      downloadable: [piper], isDownloaded: { _ in false }, chosenID: enhancedSara.id)
-        XCTAssertEqual(rows.map(\.id), [enhancedSara.id, magnus.id, compactSara.id, piper.id], "kun danske stemmer, hentbare til sidst")
+        XCTAssertEqual(rows.map(\.id), [enhancedSara.id, magnus.id, compactSara.id], "kun danske stemmer, og kun dem, der er på Macen")
         XCTAssertEqual(rows[0].kind, .system)
         XCTAssertTrue(rows[0].isChosen)
-        XCTAssertEqual(rows[0].details, "Forbedret · fra macOS")
+        XCTAssertEqual(rows[0].details, "Anbefalet · Forbedret · fra macOS")
+        XCTAssertEqual(rows[1].details, "Ikke anbefalet · Forbedret · fra macOS")
+        XCTAssertEqual(rows[2].details, "Standard · fra macOS")
         XCTAssertFalse(rows[1].isApproved, "Magnus bestod ikke stemmeporten")
-        XCTAssertEqual(rows[3].kind, .downloaded)
-        XCTAssertNil(rows[3].installed, "en stemme, der ikke er hentet, kan ikke prøves eller vælges")
-        XCTAssertEqual(rows[3].details, "\(piper.sizeMB) MB · ikke hentet")
     }
 
     func testDownloadedVoiceAppearsOnceAsInstalled() {
@@ -44,6 +43,6 @@ final class VoiceLibraryTests: XCTestCase {
         XCTAssertEqual(piperRows[0].kind, .downloaded)
         XCTAssertNotNil(piperRows[0].installed)
         XCTAssertNotNil(piperRows[0].downloadable, "en hentet stemme kan fjernes")
-        XCTAssertEqual(piperRows[0].details, "Neural · \(piper.sizeMB) MB")
+        XCTAssertEqual(piperRows[0].details, "Ikke anbefalet · Neural · \(piper.sizeMB) MB")
     }
 }

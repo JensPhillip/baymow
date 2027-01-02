@@ -2,7 +2,7 @@ import Foundation
 import Darwin
 import BaymowCore
 
-/// `--memory-selftest <apple|piper>` (AP-21): læser 20.000 tegn lydløst, skifter til en ny tekst midt i,
+/// `--memory-selftest <apple|piper|plapre>` (AP-21): læser 20.000 tegn lydløst, skifter til en ny tekst midt i,
 /// lukker og måler appens hukommelse før, under og efter. Består, hvis hukommelsen efter luk er højst
 /// 10 MB over udgangspunktet.
 @MainActor
@@ -21,6 +21,7 @@ public enum MemorySelfTest {
     }
 
     public static func run(engineName: String) -> Int32 {
+        if engineName == "plapre" { return runPlapre() }
         let suite = "baymow.memory-selftest"
         let defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
@@ -100,6 +101,29 @@ public enum MemorySelfTest {
         print("  oplæste: \(allSpoke ? "ja" : "nej") · ny tekst erstattede den gamle: \(allReplaced ? "ja" : "nej") · session frigivet: \(allReleased ? "ja" : "nej")")
         print(passed ? "  BESTÅET (ingen vækst over 10 MB fra gennemløb til gennemløb)" : "  IKKE BESTÅET")
         print(firstCost <= 10 ? "  Også inden for 10 MB af udgangspunktet." : "  Bemærk: første gennemløb er over 10 MB af udgangspunktet.")
+        return passed ? 0 : 1
+    }
+
+    /// Freja og Søren (AP-105): henter modellen, læser og slipper den igen, fire gange. macOS giver hukommelsen tilbage nogle
+    /// sekunder efter, at modellen er sluppet, så der ventes op til 40 sekunder, før der måles.
+    private static func runPlapre() -> Int32 {
+        let before = footprintMB()
+        let backend = PlapreBackend()
+        guard let voice = backend.installedVoices().first else { print("Freja og Søren er ikke hentet"); return 1 }
+        var peak = before
+        for _ in 0..<4 {
+            _ = try? backend.synthesize("Kommunen åbner et nyt bibliotek ved havnen til foråret.", voice: voice, rate: 1)
+            peak = max(peak, footprintMB())
+            backend.unload()
+        }
+        let released = !backend.holdsModel
+        let begin = Date()
+        while footprintMB() > before + 50, Date().timeIntervalSince(begin) < 40 { Thread.sleep(forTimeInterval: 1) }
+        let after = footprintMB()
+        let passed = released && after <= before + 50
+        print(String(format: "plapre: før %.0f MB · top %.0f MB · %.0f s efter sidste sætning %.0f MB · model sluppet: %@",
+                     before, peak, Date().timeIntervalSince(begin), after, released ? "ja" : "nej"))
+        print(passed ? "  BESTÅET" : "  IKKE BESTÅET")
         return passed ? 0 : 1
     }
 

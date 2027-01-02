@@ -14,8 +14,11 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let voiceStore = VoiceStore()
     private lazy var piperBackend = PiperBackend(store: voiceStore)
     private lazy var piper = BackendSpeechEngine(backend: piperBackend)
+    /// Freja og Søren (AP-105). Findes først, når brugeren selv har hentet dem.
+    private lazy var plapreBackend = PlapreBackend(store: voiceStore)
+    private lazy var plapre = BackendSpeechEngine(backend: plapreBackend)
     private lazy var downloader = ModelDownloader(store: voiceStore)
-    private lazy var catalog = VoiceCatalog(engines: [piper, AppleSpeechEngine()], settings: settings)
+    private lazy var catalog = VoiceCatalog(engines: [piper, plapre, AppleSpeechEngine()], settings: settings)
     private lazy var sessions = ReadingSessionManager(catalog: catalog, settings: settings, diagnostics: diagnostics)
     private lazy var player = FloatingPlayer(sessions: sessions, settings: settings)
     private lazy var notices = NoticePresenter(settings: settings)
@@ -24,12 +27,14 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
     /// Fremhævning direkte i teksten (I1). Gør intet, før brugeren slår den til.
     private lazy var inPlaceHighlighter = InPlaceHighlighter(sessions: sessions, settings: settings)
     private lazy var windowModel = MainWindowModel(settings: settings, catalog: catalog, downloader: downloader,
-                                                       sampleEngines: [AppleSpeechEngine(), BackendSpeechEngine(backend: piperBackend)])
+                                                       sampleEngines: [AppleSpeechEngine(), BackendSpeechEngine(backend: piperBackend),
+                                                                       BackendSpeechEngine(backend: plapreBackend)])
 
     /// Stavehjælp (I12, AP-63). Gør intet, før brugeren slår den til.
     private let spellingSettings = SpellingSettings()
     private let spellingShortcut = GlobalShortcutManager()
-    private lazy var spellingVoices: [SpeechEngine] = [AppleSpeechEngine(), BackendSpeechEngine(backend: piperBackend)]
+    private lazy var spellingVoices: [SpeechEngine] = [AppleSpeechEngine(), BackendSpeechEngine(backend: piperBackend),
+                                                       BackendSpeechEngine(backend: plapreBackend)]
     private lazy var spelling = SpellingController(
         capture: capture, settings: spellingSettings,
         speak: { [weak self] text, language, done in self?.speakSpelling(text, language: language, done: done) },
@@ -114,6 +119,7 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var statusItem: NSStatusItem?
     private var readMenuItem: NSMenuItem?
     private var mainWindow: NSWindow?
+    private var isReady = false
     private var cancellables: Set<AnyCancellable> = []
     private var isCapturing = false
     private var shortcutRegistrationFailed = false
@@ -134,12 +140,19 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         downloader.onChange = { [weak self] in
             guard let self else { return }
             for voice in DownloadableVoice.catalog where !self.downloader.isInstalled(voice) {
+                if voice.engineID == self.plapreBackend.backendID { self.plapreBackend.unload() }
                 self.piperBackend.unload(voiceID: voice.id)
             }
             self.catalog.refresh()
             self.prepareNeuralVoices()
         }
         prepareNeuralVoices()
+
+        // AI-stemmer følger eksamenstilstand (AP-105): slås den til, går oplæsningen straks tilbage til Macens stemme.
+        // `receive(on:)`, fordi indstillingen først er gemt, når `sink` ellers ville være kaldt.
+        examSettings.$isOn.combineLatest(examSettings.$allowed).dropFirst().receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.catalog.refresh() }.store(in: &cancellables)
+        purposes.hasAIVoice = { [voiceStore] in voiceStore.installed().contains(where: \.isAI) }
 
         // Henter brugeren en systemstemme (fx Sara (forbedret)), skal den kunne bruges uden genstart.
         NotificationCenter.default.addObserver(forName: AVSpeechSynthesizer.availableVoicesDidChangeNotification,
@@ -215,7 +228,20 @@ public final class AppShell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         } else if !TextCaptureService.hasPermission {
             showMainWindow()
         }
+        isReady = true
+        if windowModel.voiceOffer != nil { openMainWindow(on: .voices) }
     }
+
+    /// Et tryk på "Tilføj til Baymow" på hjemmesiden (AP-106). Viser kun spørgsmålet; intet hentes, før brugeren svarer ja.
+    /// Starter linket selve Baymow, kan det komme, før appen er klar, og så venter det.
+    public func application(_ application: NSApplication, open urls: [URL]) {
+        guard let offer = urls.lazy.compactMap({ VoiceLink.offer(for: $0) }).first else { return }
+        windowModel.voiceOffer = offer
+        if isReady { openMainWindow(on: .voices) }
+    }
+
+    /// Uden dette kan Baymow "lukke uventet", hvis man afslutter midt i en oplæsning med Freja eller Søren (AP-105).
+    public func applicationWillTerminate(_ notification: Notification) { plapreBackend.prepareForQuit() }
 
     /// Appen fortsætter i menulinjen og lytter efter genvejen, når hovedvinduet lukkes.
     public func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }

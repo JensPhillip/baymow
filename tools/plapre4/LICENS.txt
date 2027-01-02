@@ -1,0 +1,16 @@
+Freja og Søren (Plapre 4 nano), omlagt til Baymow
+
+Stemmerne er lavet med AI. De kan sige et forkert ord.
+
+Lavet af:      syv.ai, https://huggingface.co/syvai/plapre-4-nano (udgave e6f18e8c826a6023d92d9960c1ec05d845834f83)
+Bygget på:     Pocket TTS fra Kyutai, https://huggingface.co/kyutai/pocket-tts
+Licens:        Creative Commons Navngivelse 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/deed.da
+Ændret af Baymow: Modellen er lavet om til ONNX-format og pakket sammen (int8), så den kan køre med sherpa-onnx. De to stemmer og
+modellens lydfilter er bygget ind i filerne. Modellen er ikke trænet om. syv.ai og Kyutai har ikke godkendt ændringerne.
+
+---
+
+Freja and Søren (Plapre 4 nano), converted for Baymow. These voices are AI-generated and can misread words.
+Made by syv.ai, based on Pocket TTS by Kyutai. Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Changes: converted to ONNX, int8 weights, both voices and the treble filter built into the files. Not retrained.
+Not endorsed by syv.ai or Kyutai. Provided as is, without warranty.

@@ -83,6 +83,37 @@ public enum ScreenshotTool {
                            purposes: PurposeSettings(defaults: defaults, spelling: pageSpelling, writing: pageWriting,
                                                      screenText: pageScreenText, mail: pageMail, alreadySetUp: true)))
         }
+        // Siden Stemmer, når man kommer fra "Tilføj til Baymow" på hjemmesiden (AP-106).
+        if let pack = DownloadableVoice.catalog.first(where: \.isAI) {
+            for (name, offer) in [("tilfoej", VoiceLink.Offer.pack(pack)), ("ukendt", .unknown)] {
+                let offerModel = MainWindowModel(settings: settings, catalog: catalog, downloader: downloader, sampleEngines: [])
+                offerModel.page = .voices
+                offerModel.voiceOffer = offer
+                shoot("hovedvindue-voices-\(name)", size: NSSize(width: 780, height: 600),
+                      MainView(model: offerModel, settings: settings, catalog: catalog, downloader: downloader,
+                               spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults), screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), exam: demoExam, shortcutRegistrationFailed: false))
+            }
+        }
+        // Siden Stemmer, når Freja og Søren er hentet, og når eksamenstilstand spærrer dem (AP-105). Kun et mærke i den
+        // midlertidige mappe; der er ingen rigtig model.
+        if let pack = DownloadableVoice.catalog.first(where: \.isAI) {
+            let packStore = VoiceStore(directory: temp.appendingPathComponent("voices-hentet"))
+            try? FileManager.default.createDirectory(at: packStore.directory(for: pack.id), withIntermediateDirectories: true)
+            try? Data().write(to: packStore.directory(for: pack.id).appendingPathComponent("installed"))
+            let packVoices = pack.members.map {
+                Voice(id: $0.id, name: $0.name, language: pack.language, locale: pack.locale, quality: .neural, engineID: pack.engineID,
+                      isApprovedDefault: false)
+            }
+            for (name, voices) in [("hentet", packVoices), ("eksamen", [])] {
+                let packCatalog = VoiceCatalog(engines: [engines[0], SilentEngine(engineID: pack.engineID, voices: voices)], settings: settings)
+                let packDownloader = ModelDownloader(store: packStore)
+                let packModel = MainWindowModel(settings: settings, catalog: packCatalog, downloader: packDownloader, sampleEngines: [])
+                packModel.page = .voices
+                shoot("hovedvindue-voices-\(name)", size: NSSize(width: 780, height: 900),
+                      MainView(model: packModel, settings: settings, catalog: packCatalog, downloader: packDownloader,
+                               spelling: SpellingSettings(defaults: defaults, ai: demoAI), ai: demoAI, mail: MailReplySettings(defaults: defaults), screenText: ScreenTextSettings(defaults: defaults), controls: demoControls, writing: WritingHelpSettings(defaults: defaults), exam: demoExam, shortcutRegistrationFailed: false))
+            }
+        }
         // Siden Stavning med "Bedre hjælp via internet" slået til (AP-64).
         defaults.set(true, forKey: "spellingCloudEnabled")
         defaults.set(true, forKey: "spellingHelpEnabled")

@@ -27,6 +27,7 @@ enum AboutBaymow {
         lines += [
             "",
             "Stemmer: Apples systemstemmer (del af macOS) og Piper-stemmen \"talesyntese\" (træningsdata CC0), som du selv kan hente.",
+            "Freja og Søren er lavet med AI af syv.ai og bygget på Pocket TTS fra Kyutai (CC BY 4.0). Baymow har lavet dem om, så de kan køre på din Mac. Du kan selv hente dem.",
         ]
         return lines.joined(separator: "\n")
     }

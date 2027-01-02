@@ -62,7 +62,8 @@ bad=""
 for file in $hits; do echo "$allow" | grep -qx "$file" || bad="$bad $file"; done
 if [ -z "$bad" ]; then ok "netværk bruges kun i godkendte filer"; else fail "netværk i filer, der ikke står på Scripts/network-allowlist.txt:$bad"; fi
 # Eksamenstilstand (AP-80): hver fil, der bruger netværk eller en sprogmodel, skal spørge ExamGate.
-ai_hits=$( (grep -rlE 'URLSession|URLRequest|NWConnection|WKWebView|FoundationModels|LanguageModelSession|SystemLanguageModel' Sources || true) | sort -u)
+# `model.pocket` er AI-stemmerne (AP-105).
+ai_hits=$( (grep -rlE 'URLSession|URLRequest|NWConnection|WKWebView|FoundationModels|LanguageModelSession|SystemLanguageModel|model\.pocket' Sources || true) | sort -u)
 unguarded=""
 for file in $ai_hits; do grep -q 'ExamGate\.permits' "$file" || unguarded="$unguarded $file"; done
 if [ -z "$unguarded" ]; then ok "al AI og alt internet går gennem eksamenstilstand (ExamGate)"; else fail "AI eller internet uden ExamGate.permits (eksamenstilstand):$unguarded"; fi

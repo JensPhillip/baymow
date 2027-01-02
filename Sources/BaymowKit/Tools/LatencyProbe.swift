@@ -46,5 +46,36 @@ public enum LatencyProbe {
             let list = samples.map { "\($0) ms" }.joined(separator: ", ")
             print("\(language.rawValue) · \(voice.name) (\(voice.quality.displayName)): første kald, derefter varme kald: \(list)")
         }
+        measureAIVoices()
+    }
+
+    /// Freja og Søren (AP-105): hele den første sætning skal være klar, før der kommer lyd, så længden betyder noget. "Kold" er
+    /// første oplæsning efter en pause, hvor modellen skal indlæses igen.
+    private static func measureAIVoices() {
+        let sentences = [
+            "Hun cyklede hjem gennem regnen.",
+            "Vi skal huske at sende ansøgningen, inden fristen udløber på fredag.",
+            "Mange oplever, at en tekst bliver lettere at forstå, når den bliver læst højt i et roligt tempo, og når man selv kan følge med.",
+            "Som et biprodukt frigiver planten ilt gennem bittesmå spalteåbninger på bladets underside, og det er den ilt, som mennesker og dyr indånder, når de trækker vejret hver dag, både inde og ude, sommer og vinter.",
+        ]
+        for voice in PlapreBackend().installedVoices() {
+            for sentence in sentences {
+                let backend = PlapreBackend()   // ny hver gang, så første måling er kold
+                let engine = BackendSpeechEngine(backend: backend)
+                engine.volume = 0
+                let samples = (0..<4).map { _ -> Int in
+                    var startedAfter: TimeInterval?
+                    let begin = Date()
+                    engine.speak(sentence, voice: voice, rate: 1) { if case .started = $0 { startedAfter = Date().timeIntervalSince(begin) } }
+                    while startedAfter == nil, Date().timeIntervalSince(begin) < 15 { RunLoop.main.run(until: Date().addingTimeInterval(0.005)) }
+                    engine.stop()
+                    // Næste stykke er allerede ved at blive lavet; vent, så det ikke tæller med i næste måling.
+                    RunLoop.main.run(until: Date().addingTimeInterval(sentence.count > 100 ? 1.5 : 0.1))
+                    return Int((startedAfter ?? 15) * 1000)
+                }
+                backend.prepareForQuit()
+                print("\(voice.name), \(sentence.count) tegn: kold \(samples[0]) ms, varm \(samples.dropFirst().sorted()[1]) ms")
+            }
+        }
     }
 }

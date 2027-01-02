@@ -27,6 +27,8 @@ forståelighed og mindst **3** i naturlighed (stemmeporten, `PROJEKTPLAN.md` afs
 | Apple Sara (Enhanced) – `apple-sara-enhanced/` | 2026-11-17 | ikke givet | ikke givet | ikke givet | Valgt som den bedste efter lytning → hovedstemme (B7) |
 | Apple Magnus (Enhanced) – `apple-magnus-enhanced/` | 2026-11-17 | ikke givet | ikke givet | ikke givet | Hørt; ikke valgt |
 | Piper talesyntese – `piper-talesyntese/` | 2026-11-16 | ikke givet | ikke givet | ikke givet | Til at forstå på almindelig tekst (svar på direkte spørgsmål efter lyttepakken) |
+| Plapre 4 nano, Freja – `plapre-4-nano-freja/` | 2027-01-02 | ikke givet | ikke givet | ikke givet | Bedre at høre på end Sara, "men … kun en marginal forbedring" |
+| Plapre 4 nano, Søren – `plapre-4-nano-soren/` | 2027-01-02 | ikke givet | ikke givet | ikke givet | Bedre at høre på end Sara, "men … kun en marginal forbedring" |
 
 ## Tidligere domme (før lyttepakken fandtes)
 

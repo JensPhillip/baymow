@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flere stemmer til Baymow</title>
+<meta name="description" content="Hør de danske stemmer Freja og Søren, og tilføj dem til Baymow, appen til Mac, der læser tekst højt.">
+<link rel="canonical" href="https://baymow.com/stemmer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/ikon-180.png">
+<script src="/js/start.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/baymow.js" defer></script>
+<script src="/js/stemmer.js" defer></script>
+</head>
+<body>
+
+<svg class="ikonlager" aria-hidden="true" focusable="false">
+  <symbol id="i-hoer" viewBox="0 0 24 24"><path d="M3.5 9.5v5H7l4.8 4v-13L7 9.5zM15.6 9a4.2 4.2 0 0 1 0 6M18.5 6a8.4 8.4 0 0 1 0 12"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-oeje" viewBox="0 0 24 24"><path d="M2.5 12C4.7 8 8.1 6 12 6s7.3 2 9.5 6c-2.2 4-5.6 6-9.5 6s-7.3-2-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-hent" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-mac" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="2"/><path d="M2.5 19h19"/></symbol>
+  <symbol id="i-taske" viewBox="0 0 24 24"><path d="M6 20.5h12c.8 0 1.5-.7 1.5-1.5v-7.5a7.5 7.5 0 0 0-15 0V19c0 .8.7 1.5 1.5 1.5zM9.5 4.3V3.5c0-.8.7-1.5 1.5-1.5h2c.8 0 1.5.7 1.5 1.5v.8M8.5 9.5h7M8 20.5V16c0-.8.7-1.5 1.5-1.5h5c.8 0 1.5.7 1.5 1.5v4.5"/></symbol>
+</svg>
+
+<header class="indre toplinje">
+  <a class="navn" href="/"><img class="maerke" src="/img/ikon.svg" width="40" height="40" alt="">Baymow</a>
+</header>
+
+<!-- Knappen åbner Baymow med baymow://stemme/<navn>. Navnet og størrelsen skal passe med DownloadableVoice.catalog i appen (VoiceLinkTests ser efter) -->
+<main class="indre oversigt">
+  <h1><span class="s">Flere stemmer</span></h1>
+  <div class="knapper kun-js">
+    <button type="button" class="knap stor gul" id="hoer-alt" data-laes="alt"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg><span class="knap-tekst">Hør hele siden</span></button>
+  </div>
+  <p class="under"><span class="s">Baymow bruger de stemmer, der er på din Mac.</span> <span class="s">Her kan du tilføje flere, hvis du har lyst.</span></p>
+
+  <section aria-labelledby="freja-soren">
+    <h2 id="freja-soren"><span class="s">Freja og Søren</span></h2>
+    <p><span class="s">To danske stemmer.</span> <span class="s">Tryk på en af dem, og lyt.</span></p>
+    <ul class="stemmer" role="list">
+      <li class="stemme">
+        <button type="button" class="kugle k-lilla kun-js" data-proeve="/lyd/freja.m4a" aria-label="Hør Freja"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg></button>
+        <div><h3><span class="s">Freja</span></h3></div>
+      </li>
+      <li class="stemme">
+        <button type="button" class="kugle k-blaa kun-js" data-proeve="/lyd/soren.m4a" aria-label="Hør Søren"><svg class="ikon ikon-hoer" aria-hidden="true"><use href="#i-hoer"/></svg><svg class="ikon ikon-stop" aria-hidden="true"><use href="#i-stop"/></svg></button>
+        <div><h3><span class="s">Søren</span></h3></div>
+      </li>
+    </ul>
+    <p class="hent under"><a class="knap stor" href="baymow://stemme/plapre-4-nano"><svg class="ikon" aria-hidden="true"><use href="#i-hent"/></svg><span class="s">Tilføj til Baymow</span></a></p>
+    <p class="note"><span class="s">141 MB.</span> <span class="s">Lavet med AI.</span> <span class="s">Kan lave flere fejl end Sara.</span></p>
+    <p class="note"><span class="s">Lavet af <a href="https://huggingface.co/syvai/plapre-4-nano">syv.ai</a> og <a href="https://huggingface.co/kyutai/pocket-tts">Kyutai</a>.</span> <span class="s">Tilpasset af Baymow.</span> <span class="s">Licens: <a href="https://creativecommons.org/licenses/by/4.0/deed.da" data-say="C C BY 4">CC BY 4.0</a>.</span></p>
+  </section>
+
+  <section aria-labelledby="trin">
+    <h2 id="trin"><span class="s">Sådan gør du</span></h2>
+    <ol class="punkter" role="list">
+      <li><span class="flise blaa nummer"><span class="s" data-say="Trin 1.">1</span></span><h3><span class="s">Tryk på Tilføj til Baymow</span></h3>
+        <p><span class="s">Din browser spørger, om den må åbne Baymow.</span> <span class="s">Sig ja.</span></p></li>
+      <li><span class="flise blaa nummer"><span class="s" data-say="Trin 2.">2</span></span><h3><span class="s">Tryk på Tilføj i Baymow</span></h3>
+        <p><span class="s">Så henter Baymow stemmerne.</span> <span class="s">Det kan tage et par minutter.</span></p></li>
+      <li><span class="flise blaa nummer"><span class="s" data-say="Trin 3.">3</span></span><h3><span class="s">Vælg din stemme</span></h3>
+        <p><span class="s">Tryk på <strong>Vælg</strong> ved den, du vil bruge.</span></p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="hjaelp">
+    <h2 id="hjaelp"><span class="s">Hvis det driller</span></h2>
+    <details><summary><span class="s">Der sker ikke noget</span></summary><p><span class="s">Så mangler du Baymow, eller også er din Baymow for gammel.</span> <span class="s"><a href="/hent">Hent den nyeste Baymow</a>, og prøv igen.</span></p></details>
+    <details><summary><span class="s">Jeg skal til eksamen</span></summary><p><span class="s">Freja og Søren er lavet med AI.</span> <span class="s">Derfor er de spærret, når eksamenstilstand er slået til.</span> <span class="s">Macens egne stemmer virker stadig.</span></p></details>
+    <details><summary><span class="s">Jeg vil af med dem igen</span></summary><p><span class="s">Åbn <strong>Stemmer</strong> i Baymow.</span> <span class="s">Tryk på skraldespanden ved stemmen.</span></p></details>
+    <ul class="links under" role="list">
+      <li><a href="/">Forsiden</a></li>
+      <li><a href="/hent">Hent Baymow</a></li>
+      <li><a href="/oversigt">Oversigt</a></li>
+    </ul>
+  </section>
+</main>
+
+<!-- Som på forsiden: beskeden står ved Stop, og skærmlæseren får den kun ét sted -->
+<p id="lydstatus" class="skjult" role="status"></p>
+<p id="lydbesked" class="kun-js" aria-hidden="true" hidden></p>
+<button type="button" id="stop" class="knap stor kun-js" hidden><svg class="ikon" aria-hidden="true"><use href="#i-stop"/></svg>Stop<span class="boelger" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+
+</body>
+</html>

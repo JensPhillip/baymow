@@ -14,16 +14,55 @@ public enum DeveloperTools {
             print("Kunne ikke indlæse stemme eller tekst")
             return 1
         }
+        return writeLines(of: text, sampleRate: model.sampleRate, outputDirectory: outputDirectory) {
+            // raw: uden tekstforberedelse, til afprøvning af stavemåder.
+            model.synthesize(raw ? $0 : prepare($0, engineID: "piper", overrides: overrides), speed: 1.0)
+        }
+    }
+
+    /// `--synthesize-pack <stemme-id> <tekstfil> <ud-mappe>`: som `--synthesize`, men med en hentet stemme, fx
+    /// `plapre-4-nano-freja`, og gennem samme motor, forberedelse og deling som i appen.
+    public static func synthesizePack(voiceID: String, textFile: String, outputDirectory: String) -> Int32 {
+        let backend = PlapreBackend()
+        guard let voice = backend.installedVoices().first(where: { $0.id == voiceID }),
+              let text = try? String(contentsOfFile: textFile, encoding: .utf8) else {
+            print("Stemmen er ikke hentet, eller teksten kan ikke læses")
+            return 1
+        }
+        return writeLines(of: text, sampleRate: 24_000, outputDirectory: outputDirectory) { line in
+            BackendSpeechEngine.sentences(in: prepare(line, engineID: backend.backendID, overrides: true), maxLength: backend.maxSentenceLength)
+                .flatMap { (try? backend.synthesize($0.text, voice: voice, rate: 1).samples) ?? [] }
+        }
+    }
+
+    /// `--quit-selftest [uden]`: lukker programmet midt i en sætning med en AI-stemme, som når brugeren lukker Baymow under
+    /// oplæsning. Skal slutte stille med kode 0. Med "uden" springes `prepareForQuit` over, så man kan se fejlen.
+    public static func quitSelfTest(skipPreparation: Bool) -> Int32 {
+        let backend = PlapreBackend()
+        guard let voice = backend.installedVoices().first else { print("Ingen AI-stemme er hentet"); return 1 }
+        let engine = BackendSpeechEngine(backend: backend)
+        engine.volume = 0
+        var started = false
+        let text = Array(repeating: "Når man læser en lang tekst på skærmen, er det rart at få den læst højt i et roligt tempo af en god stemme.", count: 4).joined(separator: " ")
+        engine.speak(text, voice: voice, rate: 1) { if case .started = $0 { started = true } }
+        while !started { RunLoop.main.run(until: Date().addingTimeInterval(0.005)) }
+        RunLoop.main.run(until: Date().addingTimeInterval(.random(in: 0.02...0.25)))
+        engine.stop()
+        if !skipPreparation { backend.prepareForQuit() }
+        return 0
+    }
+
+    /// Skriver én lydfil pr. linje, og hvor lang tid det tog.
+    private static func writeLines(of text: String, sampleRate: Double, outputDirectory: String, synthesize: (String) -> [Float]) -> Int32 {
         try? FileManager.default.createDirectory(atPath: outputDirectory, withIntermediateDirectories: true)
         let lines = text.split(separator: "\n").map(String.init)
         let begin = Date()
         var seconds = 0.0
         for (index, line) in lines.enumerated() {
-            // raw: uden tekstforberedelse, til afprøvning af stavemåder.
-            let samples = model.synthesize(raw ? line : prepare(line, engineID: "piper", overrides: overrides), speed: 1.0)
-            seconds += Double(samples.count) / model.sampleRate
+            let samples = synthesize(line)
+            seconds += Double(samples.count) / sampleRate
             let path = "\(outputDirectory)/\(String(format: "%02d", index)).wav"
-            _ = samples.withUnsafeBufferPointer { SherpaOnnxWriteWave($0.baseAddress, Int32(samples.count), Int32(model.sampleRate), path) }
+            _ = samples.withUnsafeBufferPointer { SherpaOnnxWriteWave($0.baseAddress, Int32(samples.count), Int32(sampleRate), path) }
         }
         let elapsed = Date().timeIntervalSince(begin)
         print(String(format: "%d sætninger, %.1f s lyd lavet på %.2f s (faktor %.3f)", lines.count, seconds, elapsed, elapsed / max(seconds, 0.001)))
@@ -49,13 +88,21 @@ public enum DeveloperTools {
         return ok == 1 ? 0 : 1
     }
 
-    /// `--install-voice <id>`: henter og installerer en stemme med samme kode som knappen "Hent".
-    public static func installVoice(id: String) -> Int32 {
+    /// `--install-voice <id> [arkiv]`: henter og installerer en stemme med samme kode som knappen "Hent". Med et arkiv
+    /// bruges en fil på Macen i stedet for nettet; den skal stadig have den rigtige kontrolsum.
+    public static func installVoice(id: String, archive: String? = nil) -> Int32 {
         guard let voice = DownloadableVoice.catalog.first(where: { $0.id == id }) else {
             print("Ukendt stemme. Mulige: \(DownloadableVoice.catalog.map(\.id))")
             return 1
         }
-        let downloader = ModelDownloader()
+        let local: ModelDownloader.Fetcher? = archive.map { path in
+            { _, _ in
+                let copy = FileManager.default.temporaryDirectory.appendingPathComponent("baymow-\(UUID().uuidString)")
+                try FileManager.default.copyItem(at: URL(fileURLWithPath: path), to: copy)
+                return copy
+            }
+        }
+        let downloader = ModelDownloader(fetch: local)
         var done = false
         downloader.onChange = { done = true }
         downloader.download(voice)
@@ -168,7 +215,8 @@ public enum DeveloperTools {
     static func prepare(_ text: String, engineID: String, overrides: Bool) -> String {
         let prepared = DanishTextNormalizer.normalize(text)
         guard overrides else { return prepared }
-        let list = engineID == "piper" ? PiperBackend.danishOverrides : AppleSpeechEngine.danishOverrides
+        let list = engineID == "piper" ? PiperBackend.danishOverrides
+            : engineID == PlapreBackend.engineID ? [:] : AppleSpeechEngine.danishOverrides
         return PronunciationOverrides.apply(list, to: prepared)
     }
 }

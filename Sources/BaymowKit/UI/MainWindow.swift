@@ -18,6 +18,8 @@ final class MainWindowModel: ObservableObject {
     }
     /// Den indstillingsside, "Indstillinger" nederst i sidebjælken åbner (den, brugeren sidst var på).
     private(set) var lastSettingsPage: MainPage = .features
+    /// En stemme, man har trykket "Tilføj til Baymow" ved på hjemmesiden (AP-106).
+    @Published var voiceOffer: VoiceLink.Offer?
 
     let settings: SettingsStore
     let catalog: VoiceCatalog
@@ -87,7 +89,7 @@ final class MainWindowModel: ObservableObject {
     }
 
     func playSample(_ voice: Voice, id: String? = nil) {
-        toggle(id ?? "sample:\(voice.id)", text: voice.language.sampleText, voice: voice)
+        toggle(id ?? "sample:\(voice.id)", text: DownloadableVoice.sampleText(forVoiceID: voice.id) ?? voice.language.sampleText, voice: voice)
     }
 
     /// Læser en af Baymows egne forklaringer op med den valgte danske stemme ("Hør"-knappen). Et tryk mere stopper.
@@ -267,7 +269,7 @@ enum MainPage: String, CaseIterable, Identifiable {
         case .display:
             return "Baymow kan vise dig, hvilket ord der bliver læst lige nu. Enten i et vindue med stor skrift, eller med et gult felt direkte i teksten. Du kan slå dem til og fra hver for sig."
         case .voices:
-            return "Her vælger du en stemme til hvert sprog. Tryk på afspil for at høre en stemme. Tryk på vælg for at bruge den."
+            return "Her vælger du en stemme til hvert sprog. Tryk på afspil for at høre en stemme. Tryk på vælg for at bruge den. Vi anbefaler Sara. Vil du have flere stemmer, så tryk på Åbn ved Flere stemmer. Så kan du vælge dem på Baymows hjemmeside."
         case .spelling:
             return "Stavehjælpen retter den tekst, du selv har skrevet. Markér teksten, og tryk på \(spelling.shortcut.spokenKeys) på samme tid. Baymow viser rettelserne med farver. Grøn er rettet. Orange skal du selv tjekke. Tryk på et ord for at vælge det og høre det. Tryk til sidst på Brug rettelsen." + (spelling.cloudEnabled ? " Du har slået bedre hjælp via internet til, så teksten bliver sendt til \(spelling.cloudProvider.title)." : " Din tekst bliver på din Mac.")
         case .mail:
@@ -792,6 +794,9 @@ struct MainView: View {
     // MARK: Stemmer
 
     @ViewBuilder private var voicesPage: some View {
+        if let offer = model.voiceOffer {
+            Section { VoiceOfferCard(offer: offer, model: model, downloader: downloader) }
+        }
         ForEach(Language.allCases) { language in
             Section {
                 if language == .danish, VoiceLibrary.needsMainVoiceGuide(installed: catalog.voices) {
@@ -816,6 +821,17 @@ struct MainView: View {
                 IconTile(symbol: "plus", color: .gray, size: 28)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Flere stemmer").font(.headline)
+                    Text("Vælg dem på baymow.com.").foregroundStyle(.secondary)
+                }
+                Spacer()
+                Link(destination: VoiceLink.website) { Label("Åbn", systemImage: "globe") }
+                    .buttonStyle(.bordered)
+                    .help("Åbner hjemmesiden i din browser. Tryk Tilføj til Baymow ved en stemme, så kommer den her.")
+            }
+            HStack(spacing: 12) {
+                IconTile(symbol: "desktopcomputer", color: .gray, size: 28)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Macens egne stemmer").font(.headline)
                     Text("Hentes i Systemindstillinger.").foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -824,7 +840,7 @@ struct MainView: View {
             }
             Label("Stemmerne virker uden internet.", systemImage: "wifi.slash")
                 .font(.callout).foregroundStyle(.secondary)
-                .help("Baymow bruger kun nettet, når du selv trykker Hent.")
+                .help("Baymow bruger kun nettet, når du selv trykker Tilføj.")
         }
     }
 
@@ -1157,12 +1173,18 @@ private struct MainVoiceGuide: View {
     }
 }
 
-/// Én stemme i biblioteket: navn, mærke, og knapper med ikoner.
+/// Én stemme i biblioteket: navn, en rolig linje om den, og knapper med ikoner.
 private struct VoiceRowView: View {
     let row: VoiceLibrary.Row
     @ObservedObject var model: MainWindowModel
     @ObservedObject var settings: SettingsStore
     @ObservedObject var downloader: ModelDownloader
+    @State private var confirmRemoval = false
+
+    /// En pakke med flere stemmer fjernes samlet, og det skal man vide først.
+    private func remove(_ entry: DownloadableVoice) {
+        if entry.members.count > 1 { confirmRemoval = true } else { downloader.remove(entry) }
+    }
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
@@ -1171,20 +1193,17 @@ private struct VoiceRowView: View {
                 .foregroundStyle(row.isChosen ? Color.accentColor : Color.secondary.opacity(0.5))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 6) {
-                    Text(row.name).font(.body.weight(row.isChosen ? .semibold : .regular))
-                    if row.id == VoiceLibrary.mainDanishVoiceID {
-                        Badge(text: "Anbefalet", symbol: "star.fill", color: .green)
-                    } else if !row.isApproved {
-                        Badge(text: "Ikke anbefalet", symbol: "exclamationmark.triangle.fill", color: .orange)
-                    }
-                }
-                Label(row.details, systemImage: row.kind == .system ? "desktopcomputer" : "arrow.down.circle")
+                Text(row.name).font(.body.weight(row.isChosen ? .semibold : .regular))
+                Label(row.details, systemImage: row.isBlockedByExam ? "lock.fill"
+                      : row.kind == .system ? "desktopcomputer" : "arrow.down.circle")
                     .font(.caption).foregroundStyle(.secondary)
-                    .help(row.kind.displayName)
-                if let entry = row.downloadable, let error = downloader.errors[entry.id] {
-                    Label(error, systemImage: "exclamationmark.triangle.fill")
-                        .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+                    .help(row.help)
+                if let credit = row.downloadable?.credit {
+                    Link(destination: credit.url) {
+                        Label("Lavet af \(credit.creator) · \(credit.license)", systemImage: "person").foregroundStyle(Color(nsColor: .secondaryLabelColor))
+                    }
+                    .font(.caption)
+                        .help(row.downloadable?.licenseNote ?? "")
                 }
             }
             Spacer()
@@ -1208,22 +1227,19 @@ private struct VoiceRowView: View {
                 .frame(minWidth: 64)
             }
             if let entry = row.downloadable {
-                if let fraction = downloader.progress[entry.id] {
-                    ProgressView(value: fraction).frame(width: 90)
-                } else if downloader.isInstalled(entry) {
-                    Button { downloader.remove(entry) } label: { Image(systemName: "trash") }
-                        .help("Fjern stemmen")
-                        .accessibilityLabel("Fjern \(row.name)")
-                } else {
-                    Button { downloader.download(entry) } label: {
-                        Label(downloader.errors[entry.id] == nil ? "Hent" : "Prøv igen", systemImage: "arrow.down.circle")
+                Button { remove(entry) } label: { Image(systemName: "trash") }
+                    .help(entry.members.count > 1 ? "Fjern \(entry.name)" : "Fjern stemmen")
+                    .accessibilityLabel("Fjern \(entry.members.count > 1 ? entry.name : row.name)")
+                    .alert("Fjern \(entry.name)?", isPresented: $confirmRemoval) {
+                        Button("Fjern begge", role: .destructive) { downloader.remove(entry) }
+                        Button("Behold", role: .cancel) {}
+                    } message: {
+                        Text("De hører sammen, så begge bliver fjernet. Du kan tilføje dem igen fra baymow.com.")
                     }
-                    .help("Henter \(entry.sizeMB) MB fra nettet")
-                }
             }
         }
         .padding(.vertical, 3)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("\(row.name), \(row.kind.displayName)\(row.isChosen ? ", valgt" : "")")
+        .accessibilityLabel("\(row.name), \(row.details)\(row.isChosen ? ", valgt" : "")")
     }
 }

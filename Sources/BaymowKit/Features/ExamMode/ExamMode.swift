@@ -10,7 +10,7 @@ import Combine
 
 /// En funktion, der bruger AI eller internet, og som eksamenstilstand derfor spærrer.
 enum ExamFeature: String, CaseIterable, Identifiable, Sendable {
-    case localAI, spellingCloud, mailReply, sparring, voiceDownload
+    case localAI, spellingCloud, mailReply, sparring, aiVoice, voiceDownload
 
     var id: String { rawValue }
 
@@ -20,6 +20,7 @@ enum ExamFeature: String, CaseIterable, Identifiable, Sendable {
         case .spellingCloud: return "Stavehjælp via internet"
         case .mailReply: return "Mail-svar"
         case .sparring: return "Sparring om mail"
+        case .aiVoice: return "AI-stemmer"
         case .voiceDownload: return "Hent stemmer"
         }
     }
@@ -30,6 +31,7 @@ enum ExamFeature: String, CaseIterable, Identifiable, Sendable {
         case .spellingCloud: return "Sender din tekst til ChatGPT eller Claude for at rette den."
         case .mailReply: return "Sender mailen til ChatGPT eller Claude og skriver et svar."
         case .sparring: return "Sender mailen til ChatGPT eller Claude, så du kan stille spørgsmål til den."
+        case .aiVoice: return "Freja og Søren er lavet med AI. Uden dem læser Macens egen stemme."
         case .voiceDownload: return "Henter nye stemmer fra internettet."
         }
     }
@@ -40,12 +42,13 @@ enum ExamFeature: String, CaseIterable, Identifiable, Sendable {
         case .spellingCloud: return "textformat.abc.dottedunderline"
         case .mailReply: return "envelope.fill"
         case .sparring: return "bubble.left.and.text.bubble.right.fill"
+        case .aiVoice: return "person.wave.2.fill"
         case .voiceDownload: return "arrow.down.circle.fill"
         }
     }
 
     var usesAI: Bool { self != .voiceDownload }
-    var usesInternet: Bool { self != .localAI }
+    var usesInternet: Bool { self != .localAI && self != .aiVoice }
 }
 
 /// Den ene spærre, som al AI og alt internet i Baymow skal igennem. Læser indstillingerne direkte, så den kan

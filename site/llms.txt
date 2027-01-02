@@ -18,6 +18,7 @@ Baymow er en prøveudgave. Den er ikke færdig, og den kan have fejl. Apple har 
 - [Forsiden](https://baymow.com/): prøv funktionerne, og hør stemmerne
 - [Spørgsmål og svar](https://baymow.com/spoergsmaal): korte svar om pris, skole, eksamen og privatliv
 - [Hent prøveudgaven](https://baymow.com/hent): trin for trin
+- [Flere stemmer](https://baymow.com/stemmer): hør Freja og Søren, og tilføj dem til Baymow. De er lavet med AI og kan lave flere fejl end Macens stemme Sara
 - [Oversigt](https://baymow.com/oversigt): links til det hele
 
 ## Kode og hjælp

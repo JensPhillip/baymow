@@ -32,6 +32,8 @@ public protocol SynthesisBackend: AnyObject, Sendable {
     /// `true` for cloud-tjenester. Sådan en backend må kun bruges efter brugerens udtrykkelige tilvalg.
     var requiresNetwork: Bool { get }
     func installedVoices() -> [Voice]
+    /// Længste sætning i tegn, motoren kan læse i ét stykke. Længere sætninger deles, helst ved et komma. Nil = ingen grænse.
+    var maxSentenceLength: Int? { get }
     /// Som `SpeechEngine.pronunciationOverrides(for:)`. Tom som standard.
     func pronunciationOverrides(for language: Language) -> [String: String]
     /// Indlæser det, stemmen skal bruge, så første sætning ikke skal vente. Må blokere.
@@ -42,6 +44,7 @@ public protocol SynthesisBackend: AnyObject, Sendable {
 }
 
 public extension SynthesisBackend {
+    var maxSentenceLength: Int? { nil }
     func pronunciationOverrides(for language: Language) -> [String: String] { [:] }
     func prepare(_ voice: Voice) {}
 }
@@ -130,7 +133,7 @@ public final class BackendSpeechEngine: SpeechEngine {
 
     public func speak(_ text: String, voice: Voice, rate: Double, onEvent: @escaping (SpeechEvent) -> Void) {
         stop()
-        let sentences = Self.sentences(in: text)
+        let sentences = Self.sentences(in: text, maxLength: backend.maxSentenceLength)
         guard !sentences.isEmpty else {
             onEvent(.finished)
             return
@@ -243,8 +246,54 @@ public final class BackendSpeechEngine: SpeechEngine {
         job.handler(event)
     }
 
-    /// Sætninger med deres UTF-16-startposition i teksten.
-    static func sentences(in text: String) -> [(text: String, utf16Offset: Int)] {
+    /// Sætninger med deres UTF-16-startposition i teksten. Med `maxLength` deles de længste i flere stykker, og en lang
+    /// første sætning begynder med et kort stykke, så lyden kommer hurtigt, mens resten laves bagved.
+    static func sentences(in text: String, maxLength: Int? = nil) -> [(text: String, utf16Offset: Int)] {
+        let whole = sentences(in: text)
+        guard let maxLength else { return whole }
+        return whole.enumerated().flatMap { index, sentence -> [(text: String, utf16Offset: Int)] in
+            var offset = sentence.utf16Offset
+            let opening = index == 0 ? shortOpening(of: sentence.text, maxLength: maxLength / 2) : ""
+            let rest = pieces(of: String(sentence.text.dropFirst(opening.count)), maxLength: maxLength)
+            return ((opening.isEmpty ? [] : [opening]) + rest).map { piece in
+                defer { offset += piece.utf16.count }
+                return (piece, offset)
+            }
+        }
+    }
+
+    /// Begyndelsen af en lang sætning, til og med et komma eller lignende. Tom, hvis sætningen er kort, eller der ikke er et
+    /// godt sted at dele den; midt i et led deles der aldrig for fartens skyld.
+    static func shortOpening(of sentence: String, maxLength: Int) -> String {
+        guard sentence.count > maxLength else { return "" }
+        let window = sentence.prefix(maxLength)
+        let earliest = window.index(window.startIndex, offsetBy: maxLength / 4)
+        let cut = window.indices.last { $0 >= earliest && ",;:–—".contains(sentence[$0]) && sentence[sentence.index(after: $0)].isWhitespace }
+        return cut.map { String(sentence[...$0]) } ?? ""
+    }
+
+    /// Deler en lang sætning i omtrent lige lange stykker: efter et komma, semikolon, kolon eller en tankestreg, ellers
+    /// ved et mellemrum. Intet tegn går tabt.
+    static func pieces(of sentence: String, maxLength: Int) -> [String] {
+        var result: [String] = []
+        var rest = Substring(sentence)
+        while rest.count > maxLength {
+            let parts = (rest.count + maxLength - 1) / maxLength
+            // Lidt længere end gennemsnittet, så der er noget at vælge imellem, og det sidste stykke ikke bliver meget kort.
+            let window = rest.prefix(min(maxLength, rest.count / parts + maxLength / 5))
+            let earliest = window.index(window.startIndex, offsetBy: window.count / 4)
+            let candidates = window.indices.filter { $0 >= earliest && rest.index(after: $0) < rest.endIndex }
+            let cut = candidates.last { ",;:–—".contains(rest[$0]) && rest[rest.index(after: $0)].isWhitespace }
+                ?? candidates.last { rest[$0].isWhitespace } ?? window.index(before: window.endIndex)
+            let end = rest.index(after: cut)
+            result.append(String(rest[..<end]))
+            rest = rest[end...]
+        }
+        if !rest.isEmpty { result.append(String(rest)) }
+        return result
+    }
+
+    private static func sentences(in text: String) -> [(text: String, utf16Offset: Int)] {
         let tokenizer = NLTokenizer(unit: .sentence)
         tokenizer.string = text
         var result: [(String, Int)] = []

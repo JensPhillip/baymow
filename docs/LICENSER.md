@@ -20,7 +20,7 @@ hinanden, og `GPL-3.0.txt` er Baymows egen `LICENSE` (samme tekst som eSpeak NG'
 
 | Del | Bruges til | Licens | Fuld tekst i appen | Hentet fra |
 |---|---|---|---|---|
-| sherpa-onnx 1.13.8 | Afvikling af Piper-stemmer | Apache-2.0 | `Apache-2.0.txt` | k2-fsa/sherpa-onnx, `v1.13.8` |
+| sherpa-onnx 1.13.8 | Afvikling af Piper-stemmer og af Freja og Søren | Apache-2.0 | `Apache-2.0.txt` | k2-fsa/sherpa-onnx, `v1.13.8` |
 | ONNX Runtime 1.28.2 | Kører stemmemodellen | MIT | `ONNX-Runtime.txt` og `ONNX-Runtime-dele.txt` (de dele, den selv er bygget af, bl.a. Eigen under MPL-2.0) | microsoft/onnxruntime, `v1.28.2` |
 | eSpeak NG (inkl. ucd-tools) | Udtale (tekst til lyde) for Piper | GPL-3.0-or-later | `GPL-3.0.txt` og `Unicode-data.txt` (tabellerne i ucd-tools) | csukuangfj/espeak-ng, `ed530aa` |
 | piper-phonemize | Bindeled mellem eSpeak NG og Piper | MIT | `piper-phonemize.txt` | csukuangfj/piper-phonemize, `f3ff95a` |
@@ -44,6 +44,7 @@ ender i den færdige app, så de kræver ingen licenstekst.
 | Del | Hentes hvor | Licens |
 |---|---|---|
 | Apples stemmer (Sara m.fl.) | Systemindstillinger, af brugeren | Del af macOS; distribueres ikke af Baymow |
+| Freja og Søren (Plapre 4 nano fra syv.ai, bygget på Pocket TTS fra Kyutai) | "Tilføj til Baymow" på baymow.com/stemmer (pakken fra `tools/plapre4/pak.sh`, udgivelsen `stemmer-1`), og prøverne `site/lyd/freja.m4a` og `soren.m4a` | CC BY 4.0. Må bruges og ændres, når skaberne nævnes, og det fremgår, at stemmerne er ændret. Det står ved stemmen, i "Om Baymow" og i pakkens `LICENS.txt`. Pakken er data, man henter for sig, og er ikke en del af Baymows GPL-kode. Lavet med AI |
 | Piper-stemmen "talesyntese" | Knappen "Hent" i Baymow (fra sherpa-onnx' udgivelser) | Stemmesamlingen er MIT; træningsdata CC0 ifølge modelkortet (kilden er dog anfægtet, se `TEKNISK-VURDERING.md`) |
 
 ## Det, der ligger på hjemmesiden
@@ -74,6 +75,7 @@ Apples stemmer må ikke optages og lægges på siden eller i kodearkivet (`.giti
 |---|---|---|
 | Apples symboler (SF Symbols) | Ikoner på knapper og i menuer | Hører til macOS. Apple forbyder dem, og noget der ligner, som app-ikon, logo eller varemærke. Baymows logo og det diskrete ikon er derfor vores egne tegninger |
 | Lydprøver med Plapre 3 (syv.ai) | `stemmeproever/5-`, `6-` og `7-` | CC BY 4.0. Nr. 7 bruger en stemme udledt af Røst |
+| Lydprøver med Plapre 4 nano (syv.ai, bygget på Pocket TTS fra Kyutai) | `stemmeproever/plapre-4-nano-*`, kun på udviklerens Mac | CC BY 4.0. Stemmerne er lavet af AI. "Efter" er lavet med en udgave, Baymow har omlagt (`tools/plapre4/`) |
 | Lydprøver med Røst v3 (Alexandra Instituttet) | `stemmeproever/3-` og `4-` | OpenRAIL |
 | Lydprøver med Piper "talesyntese" | `stemmeproever/2-`, `8-` og `piper-talesyntese/` | Som Piper-stemmen ovenfor |
 

@@ -586,6 +586,94 @@ almindelig tekst.
   "82 sider" blev hørt som "tre sider" og "fire sider": s'et i "tres" og "firs" flyder sammen med det næste ord. Sådan siger
   stemmen det også uden Baymow.
 
+### Plapre 4 nano: ny dansk stemme (målt 2. januar 2027)
+
+syv.ai lagde [Plapre 4 nano](https://huggingface.co/syvai/plapre-4-nano) ud 28. december 2026. Den er bygget på Kyutais Pocket TTS, har to stemmer
+(Freja og Søren), fylder 0,45 GB og er CC BY 4.0. Hentet med brugerens ja og kørt uden for appen med `pocket-tts` 4.0.1 på en M3 Pro.
+Sara (Enhanced) er målt samme dag på samme måde. Teksten er forberedt af Baymow, medmindre andet står.
+
+| Måling | Freja | Søren | Sara (Enhanced) |
+|---|---|---|---|
+| 36 danske sætninger, fejlfri (tre kørsler; Sara én, hun lyder ens hver gang) | 29, 30, 30 | 31, 30, 31 | 28 |
+| Tegnfejl | 2,0 / 1,6 / 1,4 % | 1,9 / 2,1 / 1,6 % | 1,6 % |
+| Gentagelser eller udeladelser | 0 | 0 | 0 |
+| 30 med engelske ord (én kørsel) | 21, 5,5 % | 24, 2,9 % | 19, 5,9 % |
+| Lytteteksterne (nyhed, mail, fagtekst), tegnfejl (én kørsel) | 0,7 % | 1,2 % | 1,9 % |
+| Med Plapres egen tekstforberedelse i stedet for Baymows | 26, 5,1 % | 26, 3,6 % | – |
+| Første lyd, kort sætning (midterste af fem) | 71–81 ms | 96–97 ms | ca. 10 ms (AP-11) |
+| Hastighedsfaktor | 0,19–0,26 | 0,21–0,25 | – |
+
+- **Stemmeporten:** krav 1, 2 og 3 er bestået. Krav 4: brugeren finder dem bedre at høre på end Sara, men kun lidt (tal er
+  ikke givet). Krav 5 er ikke gennemgået til ende.
+- **Den gentager ikke ord**, som Plapre 3 gjorde i vores målinger (10–23 % tegnfejl).
+- **Den kan sige et forkert ord, og det skifter fra gang til gang:** "fristen" blev hørt som "festen" (Freja, i to af de tre kørsler),
+  "renten" som "vanden" og "født" som "følt" (Søren, én gang hver). Sara laver også fejl, men de samme hver gang.
+- **Tre af de faste fejl ligner målefejl:** talegenkendelsen skriver "1250", "745" og "9.", og Baymow læser dem som "tolv hundrede og
+  halvtreds", "syv hundrede og femogfyrre" og "niende". Det rammer 06, 17 og 19.
+- **Hukommelse:** højst ca. 1 GB i Python. Indlæsning tog 2–8 sekunder. Ældre Mac-computere er ikke målt.
+- Modelkortet beder om, at lytteren får at vide, at stemmen er lavet af AI.
+
+**Forsøg: uden Python, med Baymows eget bibliotek (2. januar 2027). Det lykkedes.** Modellen er lavet om til det format, `sherpa-onnx` 1.13.8
+bruger, og kørt fra et lille prøveprogram bygget mod `Vendor/sherpa-onnx/lib`. Der er ikke hentet noget nyt, og appen, kernen og `Vendor/` er
+ikke rørt. Opskriften ligger i `tools/plapre4/`.
+
+| Måling | Freja | Søren |
+|---|---|---|
+| 36 danske sætninger, fejlfri (tre kørsler) | 29, 31, 31 | 30, 30, 30 |
+| Tegnfejl | 1,6 / 1,4 / 1,4 % | 2,2 / 2,2 / 2,1 % |
+| Gentagelser eller udeladelser | 0 | 0 |
+| 30 med engelske ord (én kørsel) | 20, 5,1 % | 22, 4,0 % |
+| Lytteteksterne, tegnfejl (én kørsel) | 1,2 % | 1,0 % |
+| Første lyd, 61 sætninger, to tråde: midterste / 95 % under / værst | 173 / 270 / 354 ms | 171 / 286 / 349 ms |
+| Første lyd, én meget lang sætning (322 tegn) | 684 ms | 1179 ms |
+| Hastighedsfaktor, to tråde / én tråd | 0,09 / 0,14 | 0,09 / 0,14 |
+
+- **Omlægningen er rigtig:** uden tilfældighed giver den upakkede udgave samme bølgeform som originalen (korrelation 1,0000 for begge stemmer),
+  og teksten deles i de samme ordstykker. Den pakkede udgave (int8) lyder ikke helt ens, men klarer stemmetesten lige så godt.
+- **Mindre og lettere:** begge stemmer fylder tilsammen 178 MB (143 MB som zip) mod 438 MB før. Hukommelse højst ca. 500 MB mod ca. 1 GB.
+  Indlæsning 0,2–0,3 sekund mod 2–8.
+- **Første lyd kommer senere end i Python** (71–97 ms), fordi biblioteket regner hele sætningen færdig, før det laver lyd. Almindelige sætninger er
+  klart under kravet på 1 sekund, men en sætning på over 300 tegn kan komme lige over (0,7–1,2 s i tre forsøg). De bør deles ved et komma. Et tryk på stop midt i en sætning virker af samme grund først inde i motoren, når første lyd er klar; appen skal selv tie med det samme.
+- **Farten er målt, mens Mac'en var næsten i ro** (66–76 % ledig). Var den hårdt belastet af andre programmer, kom første lyd typisk efter 0,3–0,5 s og
+  i værste fald 4,7 s (én tråd).
+- **17 (Søren, "ni tre") er en målefejl:** afspilles kun sidste halvdel af optagelsen, høres "den 3. maj".
+- **Ikke gjort:** ikke prøvet på ældre Mac-computere eller Windows. Sætningsfremhævning i stedet for ordfremhævning gælder stadig.
+- Den omlagte model skal ligge et sted, brugerne kan hente den fra, med syv.ai og Kyutai nævnt og besked om, at den er ændret (CC BY 4.0).
+
+**I appen (AP-105, samme dag).** Målt gennem appens egen motor og forberedelse, med fast seed, så samme sætning lyder ens hver gang:
+
+| Måling | Freja | Søren |
+|---|---|---|
+| 36 danske sætninger, fejlfri, tegnfejl | 30, 1,9 % | 30, 2,2 % |
+| 30 med engelske ord | 24, 3,2 % | 21, 3,6 % |
+| Første lyd efter en pause, 31 / 68 / 127 tegn (travl Mac) | 0,42 / 0,54 / 0,87 s | 0,39 / 0,65 / 0,61 s |
+| Det samme, 208 tegn | 0,84 s | 1,73 s |
+| Første lyd lige efter en anden oplæsning, 31 / 68 tegn | 0,19 / 0,42 s | 0,25 / 0,35 s |
+| Hukommelse, højst / 12 s efter at modellen er sluppet | 445 / 16 MB | samme model |
+
+- Starttiderne er målt, mens Macen var travl med andet arbejde. En måling på en rolig Mac mangler.
+- Første lyd er senere i appen end i biblioteket alene, fordi `BackendSpeechEngine` venter på hele den første sætning. En lang første sætning
+  begynder derfor med et kort stykke til og med et komma.
+- **Flere fejl end Sara?** På de 36 sætninger har Sara 28 fejlfri og 1,6 % tegnfejl. Freja og Søren har altså lidt flere tegnfejl og lidt færre
+  sætninger med fejl. Teksten i appen siger "Kan lave flere fejl end Sara", ikke at de gør det.
+- **Klammer:** "[laughs]" og "[sad]" er ordrer til modellen og fjernes. "(2)" blev læst "tog"; uden parentes læses det rigtigt.
+- **Lydstyrke:** Freja var halvt så høj som Sara (0,080 mod 0,181) og løftes 1,8 gange; 0,09 % af lyden bøjes blødt af.
+- **Luk under oplæsning:** programmet gik ned 6 af 12 gange, fordi biblioteket ryddede op, mens det regnede. Med `prepareForQuit` 0 af 12.
+
+**Beslutning (brugeren, 2. januar 2027):** Sara forbliver hovedstemmen. Freja og Søren bygges ind som et tilvalg, man selv henter, med tydelig besked om
+AI og fejl (AP-105).
+
+**Anbefaling:** ikke som standard i Mac-appen. Gevinsten for øret er lille, og prisen er, at
+ordfremhævningen bliver til sætningsfremhævning (`SynthesisBackend` melder kun sætninger, Apple melder hvert ord), skiftende ordfejl og 0,18 GB at hente.
+Efter forsøget kræver den ikke et nyt bibliotek, så den er oplagt som et tilvalg. Gem den som førstevalg dér, hvor Sara ikke kan bruges: Windows og faste optagelser til hjemmesiden, som kan
+kontrolleres, før de lægges ud. Tag den op igen til Mac, hvis den kan melde hvert ord, eller hvis nye brugere ikke får hentet Sara (Enhanced).
+
+Resultater: `tools/stemmetest/resultater/plapre4-nano-*` (uden Python: `plapre4-nano-sherpa-*`) og `sara-nu*`. Lydprøver: `stemmeproever/plapre-4-nano-freja/` og `-soren/`.
+
+**Egen stemme og VoiceStudio (undersøgt samme dag):** VoiceStudio kopierer en stemme ud fra et kort klip, og dets standardmodel (OmniVoice) må kun
+bruges ikke-kommercielt, så den passer ikke til Baymow. ElevenLabs forbyder at træne andre modeller på deres lyd, og en stemmekopi kan ikke hentes
+ned. En egen lille stemme trænet på CoRal-tts (CC0) er stadig en mulighed på sigt.
+
 ## 4. Udviklingsplan og godkendelse
 
 | Milepæl | Indhold | Godkendes ved |
