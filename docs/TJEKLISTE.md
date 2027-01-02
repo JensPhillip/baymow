@@ -3,14 +3,13 @@
 Opdateret 2. januar 2027.
 
 ## Flere stemmer fra hjemmesiden (AP-105 og AP-106)
-Freja og Søren er allerede på din Mac. Den nye side på hjemmesiden er ikke på nettet endnu.
+Freja og Søren er allerede på din Mac. Siden er på nettet: https://baymow.com/stemmer
 - [x] Stemmefilen må ligge på GitHub (2. januar).
-- [ ] Se den nye side **Flere stemmer**. Er den let at forstå? Må den komme på nettet?
+- [x] Siden **Flere stemmer** og prøveudgave 0.3.0 må komme på nettet (2. januar).
 - [ ] Åbn Baymow → **Indstillinger** → **Stemmer**. Er teksten ved Freja og Søren rolig nok nu?
 - [ ] Tryk på afspil ved dem begge. Tryk **Vælg** ved en af dem, markér en tekst, og tryk ⌃⌥S. Starter den hurtigt nok?
 - [ ] Fjern dem med skraldespanden, og tilføj dem igen fra siden **Flere stemmer**. Var det let?
 - [ ] Slå **eksamenstilstand** til. Læser Sara i stedet? Slå den fra igen.
-- [ ] Sig ja til en ny prøveudgave af Baymow. Den skal ud før hjemmesiden, ellers virker knappen ikke for andre.
 
 ## Godkendt: Undersiderne kan læses højt (AP-102)
 - [x] Hør-knapperne må komme på nettet (29. december).
@@ -94,7 +93,7 @@ Den nye udgave af hjemmesiden er på nettet siden 28. december.
   ```bash
   open ~/baymow/build/deling/se-det-hele.html
   ```
-- [ ] Log ind som test på din Mac, eller lån en anden, og følg `docs/HENT.md` med filen `build/deling/Baymow-0.2.0.dmg`. Passer trinnene?
+- [ ] Log ind som test på din Mac, eller lån en anden, og følg `docs/HENT.md` med filen `build/deling/Baymow-0.3.0.dmg`. Passer trinnene?
 
 ## Afgjort: Hør nye stemmer (AP-88)
 Ingen af de 11 er bedre end Sara (26. december). Næste: lyt til Googles og Microsofts danske stemmer på deres egne sider.

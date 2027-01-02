@@ -6,8 +6,9 @@ Sidst opdateret: 2027-01-02 af udfører (Claude Opus 5.6).
 ## Lige nu
 
 - **AP-106 Flere stemmer fra hjemmesiden (brugerens ønske 2. januar 2027):** appen viser kun de stemmer, man har, og et link. På
-  baymow.com/stemmer trykker man "Tilføj til Baymow", og Baymow spørger, før den henter. Mærkerne er blevet rolig grå tekst. Siden er lavet, men
-  **ikke på nettet**, og knappen kræver en nyere Baymow end 0.2.0. Rækkefølge: ny prøveudgave først, så hjemmesiden. Se `afleveringer/AP-106.md`.
+  baymow.com/stemmer trykker man "Tilføj til Baymow", og Baymow spørger, før den henter. Mærkerne er blevet rolig grå tekst. Udgivet og
+  kontrolleret 2. januar 2027 efter brugerens ja: prøveudgave 0.3.0 på GitHub og siden på baymow.com. Knappen virker ikke i 0.2.0 og ældre.
+  Afventer brugerens afprøvning. Se `afleveringer/AP-106.md`.
 - **AP-105 Freja og Søren (brugerens ja 2. januar 2027):** to danske AI-stemmer, man selv tilføjer. De viser skaber og licens og er spærret i
   eksamenstilstand (`ExamFeature.aiVoice`). Sara er stadig hovedstemmen og vælges aldrig fra automatisk. Stemmefilen ligger i udgivelsen
   `stemmer-1` på GitHub. Afventer brugerens afprøvning. Se `afleveringer/AP-105.md`.
