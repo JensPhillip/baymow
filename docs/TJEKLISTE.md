@@ -2,8 +2,8 @@
 
 Opdateret 2. januar 2027.
 
-## Forsiden linker til de andre sider (AP-107)
-- [ ] Se udkastet til forsiden. Må det komme på nettet?
+## Godkendt: Forsiden linker til de andre sider (AP-107)
+- [x] Den nye forside må komme på nettet (2. januar).
 
 ## Flere stemmer fra hjemmesiden (AP-105 og AP-106)
 Freja og Søren er allerede på din Mac. Siden er på nettet: https://baymow.com/stemmer

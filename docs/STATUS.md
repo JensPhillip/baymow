@@ -6,7 +6,8 @@ Sidst opdateret: 2027-01-02 af udfører (Claude Opus 5.6).
 ## Lige nu
 
 - **AP-107 Forsiden linker til de andre sider (brugerens ønske 2. januar 2027):** knappen "Flere stemmer" under stemmerne, et link til Spørgsmål
-  og svar ved eksamen og et nyt afsnit, "Vil du prøve Baymow?", med store knapper. **Ikke på nettet.** Afventer brugerens ja. Se `afleveringer/AP-107.md`.
+  og svar ved eksamen og et nyt afsnit, "Vil du prøve Baymow?", med store knapper. Udgivet og kontrolleret på
+  baymow.com 2. januar 2027 efter brugerens ja. Se `afleveringer/AP-107.md`.
 - **AP-106 Flere stemmer fra hjemmesiden (brugerens ønske 2. januar 2027):** appen viser kun de stemmer, man har, og et link. På
   baymow.com/stemmer trykker man "Tilføj til Baymow", og Baymow spørger, før den henter. Mærkerne er blevet rolig grå tekst. Udgivet og
   kontrolleret 2. januar 2027 efter brugerens ja: prøveudgave 0.3.0 på GitHub og siden på baymow.com. Knappen virker ikke i 0.2.0 og ældre.
